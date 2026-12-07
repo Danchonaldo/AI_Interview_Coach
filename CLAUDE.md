@@ -9,15 +9,26 @@ level, answers 6–8 generated questions, and gets rubric-based AI scores (Relev
 
 ## Architecture
 - `backend/` — FastAPI + SQLModel (SQLite). Entry: `app/main.py` (`create_app()` factory).
-  - `app/llm.py` — **the only place that talks to an LLM.** Providers: `mock`, `anthropic`, `openai`.
+  - `app/llm.py` — **the only place that talks to an LLM.** Providers: `mock`, `groq` (team default,
+    free plan, OpenAI-compatible SDK), `anthropic`, `openai`. Errors are typed (`LLMRateLimitError`,
+    `LLMTimeoutError`, `LLMBadOutputError`, `LLMConfigError`) and mapped to HTTP codes in `main.py`.
   - `app/rubric.py` — rubric text used by the grader prompt and by human raters.
+  - `app/interview_engine.py` — session creation, answer submission, follow-up rules and limits;
+    `AppError` (non-AI error codes).
+  - `app/resume.py` — local PDF validation/extraction and PII masking (nothing leaves the machine unmasked).
+  - `app/db.py` — engine + additive migration (`MIGRATIONS`): backup first, one transaction, never drop.
   - `app/schemas.py` — API schemas · `app/models.py` — tables · `app/summary.py` — final report.
   - `app/question_bank.py` — static questions used **only** by the mock provider.
-  - `tests/` — pytest (always mock provider, temp DB).
+  - `tests/` — pytest (always mock provider, temp DB; `conftest.py` also redirects the import-time
+    app's `DATABASE_URL`). Fictional CV fixtures in `tests/fixtures/` (regenerate with
+    `make_resume_fixtures.py`, needs `fpdf2`, not a project dependency).
 - `frontend/` — React + Vite + Tailwind. `src/App.jsx` (views), `src/components.jsx`, `src/api.js`.
   Calls `/api/*`, proxied by Vite to the backend. No secrets in the frontend, ever.
 - `eval/` — grader evaluation harness (`run_eval.py`, `metrics.py`, dataset format in README).
 - `scripts/ui_smoke.py` — Playwright smoke test of the real UI.
+- `scripts/personal_interview_check.py` — end-to-end resume → questions → follow-up check via the API.
+- `scripts/modes_check.py` — training/simulation check (RU, fictional CV); simulation must never
+  return evaluation data before finish — keep every serialiser behind `evaluations_hidden()`.
 - `agent-logs/` — genuine records of agent sessions. Never fabricate entries.
 
 ## Commands
@@ -36,7 +47,9 @@ python -m pytest eval -q
 
 ## Conventions
 - Python: type hints, Pydantic for every input/output boundary, small functions, no globals beyond config.
-- New LLM capability = new function in `llm.py` with a Pydantic output model + tests using a fake provider.
+- New LLM capability = new function in `llm.py` with a Pydantic output model + tests using a fake provider;
+  for Groq also add its strict schema to `JSON_SCHEMAS` and an SDK-level test (`tests/test_groq.py`).
+- Live Groq calls only with fictional data and only when needed (free-plan quota); tests never call the network.
 - Validate all LLM output; on invalid output retry once, then raise `LLMError` (→ HTTP 502).
   **Never silently fall back from a real provider to the mock.**
 - Mock output must stay visibly labelled (`[MOCK ...]`, `is_mock`, UI badge). Never present mock

@@ -1,5 +1,6 @@
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -9,6 +10,10 @@ BACKEND = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND))
 # Tests must never hit a real provider or the developer's database.
 os.environ["LLM_PROVIDER"] = "mock"
+# `app.main` builds a module-level app on import, which opens (and migrates) DATABASE_URL.
+# Point it at a throw-away file so test runs never touch backend/data/interview_coach.db.
+_IMPORT_DB_DIR = tempfile.mkdtemp(prefix="interview_coach_tests_")
+os.environ["DATABASE_URL"] = f"sqlite:///{Path(_IMPORT_DB_DIR, 'import.db').as_posix()}"
 
 from app.llm import MockProvider  # noqa: E402
 from app.main import create_app  # noqa: E402

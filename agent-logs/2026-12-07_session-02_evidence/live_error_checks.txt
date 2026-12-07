@@ -1,0 +1,6 @@
+$ python live_error_checks.py   (real Groq API, error paths)
+1 invalid key: LLMConfigError -> HTTP 503 AI_NOT_CONFIGURED | public: 'LLM provider not configured: groq: API key was rejected (HTTP 401); check GROQ_API_KEY' | 3.15 s
+2 unknown model: LLMConfigError -> HTTP 503 AI_NOT_CONFIGURED | public: 'LLM provider not configured: groq: model not found (HTTP 404); check the model name' | 0.15 s
+3 timeout 0.05 s: LLMTimeoutError -> HTTP 504 AI_TIMEOUT | public: 'The AI provider did not respond in time. Please try again.' | 0.18 s
+4 json_object mode: OK R3 S1 Sp1 | tokens 1047 | 1.21 s
+5 reasoning_effort omitted: OK R4 S1 Sp2 | tokens 1766 | 2.26 s

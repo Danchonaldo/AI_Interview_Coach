@@ -4,26 +4,38 @@ Local single-user demo mode: there is no authentication. Do not deploy publicly 
 """
 from __future__ import annotations
 
+import json
 import logging
+import re
 from typing import Callable, Optional
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, File, Form, Request, Response, UploadFile
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from sqlalchemy.engine import Engine
 from sqlmodel import Session, select
 
+from app import interview_engine as engine_rules
 from app.config import get_settings
 from app.db import init_db, make_engine
-from app.llm import LLMConfigError, LLMError, LLMProvider, get_provider
-from app.models import Answer, InterviewSession, Question, utcnow
+from app.interview_engine import AppError, evaluations_hidden, follow_ups_used, load_questions, next_question_id
+from app.llm import LLMConfigError, LLMError, LLMProvider, LLMRateLimitError, get_provider, recommend_for_session
+from app.models import Answer, InterviewSession, Question, Resume, utcnow
+from app.resume import MAX_BYTES, PREVIEW_CHARS, ResumeError, mask_contacts, prepare_resume
 from app.schemas import (
     ROLE_LABELS,
     AnswerCreate,
     AnswerOut,
+    AnswerSubmitOut,
     EvaluationOut,
     FinalSummary,
     HealthOut,
+    Progress,
     QuestionOut,
+    ResumeOut,
+    ResumeProfile,
     SessionCreate,
     SessionListItem,
     SessionOut,
@@ -33,13 +45,13 @@ from app.summary import build_summary
 log = logging.getLogger("interview_coach")
 
 
-def _answer_out(a: Answer) -> AnswerOut:
+def _answer_out(a: Answer, hidden: bool = False) -> AnswerOut:
     return AnswerOut(
         id=a.id,
         question_id=a.question_id,
         text=a.text,
         created_at=a.created_at,
-        evaluation=EvaluationOut(
+        evaluation=None if hidden else EvaluationOut(
             relevance=a.relevance,
             structure=a.structure,
             specificity=a.specificity,
@@ -56,17 +68,49 @@ def _answer_out(a: Answer) -> AnswerOut:
 def _load(db: Session, session_id: int):
     s = db.get(InterviewSession, session_id)
     if s is None:
-        raise HTTPException(404, "session not found")
-    questions = db.exec(
-        select(Question).where(Question.session_id == session_id).order_by(Question.position)
-    ).all()
-    qids = [q.id for q in questions]
-    answers = (
-        {a.question_id: a for a in db.exec(select(Answer).where(Answer.question_id.in_(qids))).all()}
-        if qids
-        else {}
-    )
+        raise AppError(404, "NOT_FOUND", "session not found")
+    questions, answers = load_questions(db, session_id)
     return s, questions, answers
+
+
+def _question_out(q: Question, answers: dict[int, Answer], hidden: bool = False) -> QuestionOut:
+    return QuestionOut(
+        id=q.id,
+        position=q.position,
+        text=q.text,
+        category=q.category,
+        kind=q.kind,
+        parent_question_id=q.parent_question_id,
+        source=q.source,
+        project_ref=q.project_ref,
+        answer=_answer_out(answers[q.id], hidden) if q.id in answers else None,
+    )
+
+
+def _resume_out(r: Resume) -> ResumeOut:
+    return ResumeOut(
+        id=r.id, created_at=r.created_at, language=r.language, pages=r.pages, char_count=r.char_count,
+        pii_found=json.loads(r.pii_found_json), masked_preview=r.masked_text[:PREVIEW_CHARS],
+        profile=ResumeProfile.model_validate_json(r.profile_json), provider=r.provider,
+        is_mock=r.provider == "mock",
+    )
+
+
+def _guess_language(text: str) -> str:
+    letters = re.findall(r"[A-Za-zА-Яа-яЁё]", text)
+    cyr = sum(1 for ch in letters if "А" <= ch <= "я" or ch in "Ёё")
+    return "ru" if letters and cyr / len(letters) > 0.3 else "en"
+
+
+def _scrub_profile(p: ResumeProfile) -> ResumeProfile:
+    """Second line of defence: contact data must not survive into the stored profile."""
+    data = p.model_dump()
+    data["skills"] = [mask_contacts(x) for x in data["skills"]]
+    for proj in data["projects"]:
+        for k in ("name", "summary", "own_role"):
+            proj[k] = mask_contacts(proj[k])
+        proj["stack"] = [mask_contacts(x) for x in proj["stack"]]
+    return ResumeProfile.model_validate(data)
 
 
 def _session_out(db: Session, session_id: int) -> SessionOut:
@@ -82,16 +126,13 @@ def _session_out(db: Session, session_id: int) -> SessionOut:
         is_mock=s.provider == "mock",
         created_at=s.created_at,
         finished_at=s.finished_at,
-        questions=[
-            QuestionOut(
-                id=q.id,
-                position=q.position,
-                text=q.text,
-                category=q.category,
-                answer=_answer_out(answers[q.id]) if q.id in answers else None,
-            )
-            for q in questions
-        ],
+        mode=s.mode or "training",
+        evaluations_hidden=evaluations_hidden(s),
+        resume_id=s.resume_id,
+        max_follow_ups=s.max_follow_ups or 0,
+        follow_ups_used=follow_ups_used(questions),
+        current_question_id=next_question_id(questions, answers),
+        questions=[_question_out(q, answers, evaluations_hidden(s)) for q in questions],
         summary=FinalSummary.model_validate_json(s.summary_json) if s.summary_json else None,
     )
 
@@ -108,20 +149,44 @@ def create_app(
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.cors_origins),
-        allow_methods=["GET", "POST"],
+        allow_methods=["GET", "POST", "DELETE"],
         allow_headers=["Content-Type"],
     )
     app.state.engine = engine
+
+    @app.exception_handler(LLMError)
+    async def llm_error_handler(request: Request, exc: LLMError):
+        # Full reason goes to the server log; the client gets a code and a safe message.
+        log.warning("%s %s -> %s %s: %s", request.method, request.url.path, exc.http_status, exc.code, exc)
+        body = {"detail": exc.public_message, "code": exc.code}
+        headers = {}
+        if isinstance(exc, LLMRateLimitError):
+            body["retry_after_seconds"] = exc.retry_after_seconds
+            headers["Retry-After"] = str(exc.retry_after_seconds)
+        return JSONResponse(status_code=exc.http_status, content=body, headers=headers)
+
+    @app.exception_handler(AppError)
+    async def app_error_handler(request: Request, exc: AppError):
+        return JSONResponse(status_code=exc.http_status, content={"detail": exc.detail, "code": exc.code})
+
+    @app.exception_handler(ResumeError)
+    async def resume_error_handler(request: Request, exc: ResumeError):
+        return JSONResponse(status_code=exc.http_status, content={"detail": str(exc), "code": exc.code})
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error_handler(request: Request, exc: RequestValidationError):
+        # FastAPI's list format is kept in `detail` (v1 clients read it); `code` is added.
+        return JSONResponse(
+            status_code=422,
+            content={"detail": jsonable_encoder(exc.errors()), "code": "VALIDATION_ERROR"},
+        )
 
     def get_db():
         with Session(engine) as db:
             yield db
 
     def provider() -> LLMProvider:
-        try:
-            return provider_factory()
-        except LLMConfigError as e:
-            raise HTTPException(503, f"LLM provider not configured: {e}")
+        return provider_factory()  # LLMConfigError -> 503 AI_NOT_CONFIGURED via the handler
 
     @app.get("/health", response_model=HealthOut)
     def health():
@@ -132,19 +197,52 @@ def create_app(
         except LLMConfigError as e:
             return HealthOut(status="ok", llm_provider=name, is_mock=False, llm_ready=False, detail=str(e))
 
+    @app.post("/resumes", response_model=ResumeOut, status_code=201)
+    def upload_resume(
+        file: UploadFile = File(...),
+        language: Optional[str] = Form(None),
+        db: Session = Depends(get_db),
+        llm: LLMProvider = Depends(provider),
+    ):
+        # The PDF is processed in memory and never written to disk or the database.
+        data = file.file.read(MAX_BYTES + 1)
+        masked, pages = prepare_resume(data, file.filename)  # ResumeError -> 413/415/422
+        lang = language if language in ("en", "ru") else _guess_language(masked.text)
+        profile = _scrub_profile(llm.extract_profile(masked.text, lang))  # LLMError -> handler
+        r = Resume(
+            language=lang, pages=pages, char_count=len(masked.text), masked_text=masked.text,
+            profile_json=profile.model_dump_json(), pii_found_json=json.dumps(masked.pii_found),
+            provider=llm.name,
+        )
+        db.add(r)
+        db.commit()
+        db.refresh(r)
+        return _resume_out(r)
+
+    @app.get("/resumes/{resume_id}", response_model=ResumeOut)
+    def get_resume(resume_id: int, db: Session = Depends(get_db)):
+        r = db.get(Resume, resume_id)
+        if r is None:
+            raise AppError(404, "NOT_FOUND", "resume not found")
+        return _resume_out(r)
+
+    @app.delete("/resumes/{resume_id}", status_code=204)
+    def delete_resume(resume_id: int, db: Session = Depends(get_db)):
+        # User-initiated removal of their own resume data; sessions and questions are kept.
+        r = db.get(Resume, resume_id)
+        if r is None:
+            raise AppError(404, "NOT_FOUND", "resume not found")
+        for s in db.exec(select(InterviewSession).where(InterviewSession.resume_id == resume_id)).all():
+            s.resume_id = None
+            db.add(s)
+        db.delete(r)
+        db.commit()
+        return Response(status_code=204)
+
     @app.post("/sessions", response_model=SessionOut, status_code=201)
     def create_session(body: SessionCreate, db: Session = Depends(get_db), llm: LLMProvider = Depends(provider)):
-        try:
-            qs = llm.generate_questions(body.role, body.language, body.level, body.num_questions)
-        except LLMError as e:
-            log.warning("question generation failed: %s", e)
-            raise HTTPException(502, f"question generation failed: {e}")
-        s = InterviewSession(role=body.role, language=body.language, level=body.level, provider=llm.name)
-        db.add(s)
-        db.flush()
-        for i, q in enumerate(qs.questions, start=1):
-            db.add(Question(session_id=s.id, position=i, text=q.text, category=q.category))
-        db.commit()
+        # LLMError subclasses become 429/502/503/504 responses in llm_error_handler; nothing is saved.
+        s = engine_rules.create_session(db, llm, body, settings.max_follow_ups)
         return _session_out(db, s.id)
 
     @app.get("/sessions", response_model=list[SessionListItem])
@@ -158,6 +256,8 @@ def create_app(
                     id=s.id, role=s.role, role_label=ROLE_LABELS[s.role][s.language],
                     language=s.language, level=s.level, status=s.status, provider=s.provider,
                     created_at=s.created_at, finished_at=s.finished_at,
+                    mode=s.mode or "training", is_mock=s.provider == "mock",
+                    used_resume=any(q.source == "resume" for q in questions),
                     answered=len(answers), total_questions=len(questions),
                     overall=summary.overall if summary else None,
                 )
@@ -168,35 +268,23 @@ def create_app(
     def get_session(session_id: int, db: Session = Depends(get_db)):
         return _session_out(db, session_id)
 
-    @app.post("/questions/{question_id}/answers", response_model=AnswerOut, status_code=201)
+    @app.post("/questions/{question_id}/answers", response_model=AnswerSubmitOut, status_code=201)
     def submit_answer(
         question_id: int,
         body: AnswerCreate,
         db: Session = Depends(get_db),
         llm: LLMProvider = Depends(provider),
     ):
-        q = db.get(Question, question_id)
-        if q is None:
-            raise HTTPException(404, "question not found")
-        s = db.get(InterviewSession, q.session_id)
-        if s.status == "finished":
-            raise HTTPException(409, "session already finished")
-        try:
-            ev = llm.evaluate_answer(s.role, s.language, s.level, q.text, body.text)
-        except LLMError as e:
-            log.warning("evaluation failed: %s", e)
-            raise HTTPException(502, f"evaluation failed: {e}")
-        a = db.exec(select(Answer).where(Answer.question_id == question_id)).first()
-        if a is None:
-            a = Answer(question_id=question_id, text=body.text, provider=llm.name, **ev.model_dump())
-        else:  # re-answering a question replaces the previous attempt
-            a.text, a.provider, a.created_at = body.text, llm.name, utcnow()
-            for k, v in ev.model_dump().items():
-                setattr(a, k, v)
-        db.add(a)
-        db.commit()
-        db.refresh(a)
-        return _answer_out(a)
+        res = engine_rules.submit_answer(db, llm, question_id, body.text)  # errors: see handlers
+        return AnswerSubmitOut(
+            **_answer_out(res.answer, res.hidden).model_dump(),
+            follow_up=_question_out(res.follow_up, res.answers) if res.follow_up else None,
+            next_question_id=next_question_id(res.questions, res.answers, res.answered_position),
+            progress=Progress(
+                answered=len(res.answers), total_questions=len(res.questions),
+                follow_ups_used=follow_ups_used(res.questions),
+            ),
+        )
 
     @app.post("/sessions/{session_id}/finish", response_model=SessionOut)
     def finish_session(session_id: int, db: Session = Depends(get_db)):
@@ -204,8 +292,16 @@ def create_app(
         if s.status == "finished":
             return _session_out(db, session_id)  # idempotent
         if not answers:
-            raise HTTPException(400, "answer at least one question before finishing")
+            raise AppError(400, "NOTHING_ANSWERED", "answer at least one question before finishing")
         summary = build_summary(questions, answers)
+        # One recommend() call per session. Any AI failure (not configured, 429, bad output...)
+        # must not block finishing: the deterministic summary is kept and recommendations stay [].
+        try:
+            llm = provider_factory()
+            summary.recommendations = recommend_for_session(llm, s, questions, answers)
+            summary.recommendations_is_mock = llm.is_mock
+        except LLMError as e:
+            log.warning("recommend() failed for session %s: %s %s", s.id, e.code, e)
         s.status, s.finished_at, s.summary_json = "finished", utcnow(), summary.model_dump_json()
         db.add(s)
         db.commit()

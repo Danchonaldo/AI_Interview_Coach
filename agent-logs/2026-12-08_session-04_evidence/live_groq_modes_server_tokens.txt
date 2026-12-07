@@ -1,0 +1,24 @@
+2026-12-08 00:08:38,368 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=711 completion=296 (reasoning=82) 1.50s remaining_tokens=6997 remaining_requests=997
+2026-12-08 00:08:40,500 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=709 completion=590 (reasoning=146) 2.09s remaining_tokens=6116 remaining_requests=996
+2026-12-08 00:08:41,748 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=1016 completion=357 (reasoning=66) 1.20s remaining_tokens=5347 remaining_requests=995
+2026-12-08 00:08:43,249 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=1021 completion=482 (reasoning=192) 1.45s remaining_tokens=4135 remaining_requests=994
+2026-12-08 00:08:44,286 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=1026 completion=373 (reasoning=51) 1.00s remaining_tokens=3014 remaining_requests=993
+2026-12-08 00:08:46,313 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=1024 completion=498 (reasoning=188) 1.99s remaining_tokens=2289 remaining_requests=992
+2026-12-08 00:08:47,744 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=1018 completion=342 (reasoning=51) 1.40s remaining_tokens=1495 remaining_requests=991
+2026-12-08 00:08:49,288 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=1025 completion=417 (reasoning=105) 1.50s remaining_tokens=324 remaining_requests=990
+2026-12-08 00:08:49,672 httpx2 INFO HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-08 00:08:59,542 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=1030 completion=400 (reasoning=56) 10.22s remaining_tokens=123 remaining_requests=989
+2026-12-08 00:08:59,778 httpx2 INFO HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-08 00:09:09,996 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=1084 completion=350 (reasoning=58) 10.40s remaining_tokens=119 remaining_requests=988
+2026-12-08 00:09:10,168 httpx2 INFO HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-08 00:09:17,214 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=1080 completion=462 (reasoning=136) 7.18s remaining_tokens=75 remaining_requests=987
+2026-12-08 00:09:17,700 httpx2 INFO HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-08 00:09:29,184 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=1736 completion=455 (reasoning=98) 11.90s remaining_tokens=28 remaining_requests=986
+2026-12-08 00:09:29,357 httpx2 INFO HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-08 00:09:37,056 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=420 completion=513 (reasoning=108) 7.84s remaining_tokens=178 remaining_requests=985
+2026-12-08 00:09:37,267 httpx2 INFO HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-08 00:09:48,342 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=1003 completion=361 (reasoning=56) 11.24s remaining_tokens=143 remaining_requests=984
+2026-12-08 00:09:48,692 httpx2 INFO HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-08 00:09:55,359 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=1076 completion=471 (reasoning=156) 6.98s remaining_tokens=187 remaining_requests=983
+2026-12-08 00:09:55,782 httpx2 INFO HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-08 00:09:58,976 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=623 completion=280 (reasoning=63) 3.56s remaining_tokens=89 remaining_requests=982

@@ -1,0 +1,4 @@
+$ python scripts/groq_live_check.py   (GROQ_API_KEY not set yet)
+provider=groq model=openai/gpt-oss-120b response_format=json_schema reasoning_effort=low
+NOT CONFIGURED: GROQ_API_KEY is not set (or still the .env.example placeholder)
+exit=2

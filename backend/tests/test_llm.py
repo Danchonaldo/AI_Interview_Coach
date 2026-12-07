@@ -106,7 +106,8 @@ def test_mock_is_deterministic_and_labelled():
 def test_get_provider_config_errors(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     assert get_provider("mock").is_mock
-    for name in ("anthropic", "openai", "unknown"):
+    for name in ("anthropic", "openai", "groq", "unknown"):
         with pytest.raises(LLMConfigError):
             get_provider(name)

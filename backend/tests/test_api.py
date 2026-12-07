@@ -36,8 +36,12 @@ def test_full_flow(client):
         assert 1 <= ev[k] <= 5
     assert ev["feedback"] and ev["improved_answer"] and ev["top_fix"]
 
-    weak = client.post(f"/questions/{q2['id']}/answers", json={"text": "I like data."}).json()["evaluation"]
+    weak_resp = client.post(f"/questions/{q2['id']}/answers", json={"text": "I like data."}).json()
+    weak = weak_resp["evaluation"]
     assert weak["average"] < ev["average"], "mock grader should rank a vague answer lower"
+    # v2: the vague answer gets one adaptive follow-up inserted right after it
+    assert weak_resp["follow_up"]["parent_question_id"] == q2["id"]
+    assert weak_resp["next_question_id"] == weak_resp["follow_up"]["id"]
 
     got = client.get(f"/sessions/{s['id']}").json()
     assert got["questions"][0]["answer"]["text"] == GOOD_ANSWER
@@ -46,7 +50,7 @@ def test_full_flow(client):
     assert fin.status_code == 200, fin.text
     summary = fin.json()["summary"]
     assert fin.json()["status"] == "finished"
-    assert summary["answered"] == 2 and summary["total_questions"] == 7
+    assert summary["answered"] == 2 and summary["total_questions"] == 8  # 7 base + 1 follow-up
     assert 1 <= summary["overall"] <= 5
     assert summary["weakest_question_id"] == q2["id"]
     assert summary["priority_fixes"]

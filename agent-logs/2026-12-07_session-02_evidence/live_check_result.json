@@ -1,0 +1,220 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "response_format": "json_schema",
+  "reasoning_effort": "low",
+  "all_passed": true,
+  "cases": [
+    {
+      "lang": "en",
+      "role": "data_analyst",
+      "questions_seconds": 1.94,
+      "questions": [
+        {
+          "category": "behavioral",
+          "text": "Tell me about a time when you had to learn a new data analysis tool quickly to complete a project. What was the situation, what actions did you take, and what was the result?"
+        },
+        {
+          "category": "technical",
+          "text": "Explain the difference between a LEFT JOIN and an INNER JOIN in SQL, and give an example of when you would use each."
+        },
+        {
+          "category": "behavioral",
+          "text": "Describe a situation where you received ambiguous data requirements. How did you clarify them and ensure the analysis met stakeholder expectations?"
+        },
+        {
+          "category": "technical",
+          "text": "You have a dataset with missing values in several columns. What techniques would you use to handle these missing values, and how would you decide which method is appropriate?"
+        },
+        {
+          "category": "situational",
+          "text": "Imagine you are given a large CSV file containing sales data for the past year, and your manager asks for a quick insight on monthly revenue trends. Outline the steps you would take to deliver this insight within a tight deadline."
+        },
+        {
+          "category": "motivation",
+          "text": "What interests you most about a data analyst internship, and how does this role align with your long‑term career goals?"
+        }
+      ],
+      "evaluations": {
+        "strong": {
+          "relevance": 5,
+          "structure": 5,
+          "specificity": 5,
+          "feedback": "You answered the question directly and tied the insight to the intern role. Your response follows a clear STAR flow and includes concrete numbers, tools, and a measurable outcome. To strengthen it further, briefly mention how you communicated the finding to stakeholders and any follow‑up actions. Overall, a solid example that showcases analytical thinking.",
+          "improved_answer": "**Situation:** In my second‑year data‑analysis course, I was given a fictional bike‑rental dataset containing 3,000 rows. **Task:** My assignment was to determine why weekend revenue had declined. **Action:** I loaded the data into pandas, segmented rentals by hour and weather, and discovered that 60% of the revenue drop occurred on rainy Saturday mornings. I visualised this pattern in Power BI and proposed a targeted discount for rainy‑morning rentals. I then ran a simulated A/B test to estimate the impact. **Result:** The simulation showed a revenue rebound of approximately 12%, and I presented the insight and recommendation to the class, receiving positive feedback for the actionable analysis. This experience taught me to drill down into segments before relying on overall averages.",
+          "top_fix": "Add a brief note on how you communicated the insight to stakeholders and any follow‑up steps.",
+          "seconds": 1.03
+        },
+        "weak": {
+          "relevance": 1,
+          "structure": 1,
+          "specificity": 1,
+          "feedback": "Your response does not address the interview question about discovering an unexpected insight, nor does it provide any context, actions, or results. It lacks any STAR structure and offers no concrete details, tools, or metrics. To be considered, you need to describe a specific situation, what you did, and the impact of your insight. Without these elements, the answer cannot be evaluated meaningfully.",
+          "improved_answer": "Situation: While analyzing a sales dataset for a quarterly report, I noticed an unexpected spike in product returns for a specific region. Task: I needed to understand the cause and determine if it indicated a larger issue. Action: I used Excel pivot tables and VLOOKUP functions to cross‑reference return reasons with customer feedback, and I ran a quick regression analysis in Python to test correlations. Result: I discovered that a recent packaging change was causing damage, leading to a 15% increase in returns. I presented the finding to the product team, who reverted the packaging, reducing returns by 12% in the next month.",
+          "top_fix": "Directly answer the question by describing a specific example where you uncovered an insight, including your actions and the outcome.",
+          "seconds": 0.89
+        }
+      }
+    },
+    {
+      "lang": "ru",
+      "role": "python_developer",
+      "questions_seconds": 1.64,
+      "questions": [
+        {
+          "category": "behavioral",
+          "text": "Расскажите о случае, когда вам пришлось быстро изучить новую библиотеку Python для выполнения задачи в проекте. Как вы подошли к обучению и какой результат получили?"
+        },
+        {
+          "category": "technical",
+          "text": "Объясните разницу между списком (list) и кортежем (tuple) в Python. Когда предпочтительно использовать каждый из них?"
+        },
+        {
+          "category": "technical",
+          "text": "Что такое list comprehension и как он отличается от обычного цикла for? Приведите пример, где list comprehension улучшает читаемость кода."
+        },
+        {
+          "category": "situational",
+          "text": "Представьте, что ваш код вызывает исключение в продакшн‑среде, а логирование настроено минимально. Какие шаги вы предпримете, чтобы быстро найти и исправить проблему?"
+        },
+        {
+          "category": "behavioral",
+          "text": "Опишите ситуацию, когда вам пришлось работать в команде над проектом с использованием системы контроля версий Git, и возник конфликт при слиянии. Как вы его разрешили?"
+        },
+        {
+          "category": "motivation",
+          "text": "Почему вы хотите начать карьеру именно как Python‑разработчик и какие аспекты этой технологии вас вдохновляют?"
+        }
+      ],
+      "evaluations": {
+        "strong": {
+          "relevance": 4,
+          "structure": 4,
+          "specificity": 5,
+          "feedback": "Ответ хорошо покрывает запрос, рассказывая о проекте, задаче и вашей роли. Структура STAR присутствует, но могла бы быть чуть более чёткой, особенно в описании результата. Вы привели конкретные инструменты и цифры, что повышает специфичность, однако стоит добавить больше деталей о вашем личном вкладе и сложностях, которые пришлось преодолеть.",
+          "improved_answer": "Ситуация: На учебной практике в вымышленной студии мы использовали Google‑таблицы для записи студентов на занятия, что приводило к задержкам и двойным записям. Задача: Мне поручили автоматизировать процесс записи, сделав его быстрым и надёжным. Действия: Я спроектировал и реализовал Telegram‑бота на aiogram, настроил PostgreSQL для хранения данных и написал набор unit‑тестов с pytest, покрывающих основные сценарии записи и отмены. Я также внедрил проверку уникальности записей на уровне базы данных. Результат: Время записи сократилось с 5 минут до 30 секунд, а количество ошибок двойной записи уменьшилось на 90 %. Проект получил положительные отзывы от преподавателей и был внедрён в рабочий процесс студии.",
+          "top_fix": "Сделайте структуру ответа более чёткой, явно разделяя каждый элемент STAR.",
+          "seconds": 2.69
+        },
+        "weak": {
+          "relevance": 2,
+          "structure": 1,
+          "specificity": 1,
+          "feedback": "Ответ слишком краток и не раскрывает детали проекта, задачи и вашей роли. Нет структуры STAR, нет конкретных действий, инструментов или результатов. Нужно добавить контекст, описать ваш вклад и измеримые результаты.",
+          "improved_answer": "Ситуация: В компании требовалось автоматизировать обработку запросов пользователей в Telegram, чтобы снизить нагрузку на службу поддержки. Задача: Разработать бота, который будет отвечать на часто задаваемые вопросы и выполнять простые операции, такие как проверка статуса заказа. Действия: Я спроектировал архитектуру бота, написал основной код на Python с использованием библиотеки aiogram, интегрировал API внутренней CRM и настроил веб‑хук на сервере с Docker. Результат: Бот обслужил более [number] запросов в месяц, сократив время ответа службы поддержки на [number]% и получив положительные отзывы от пользователей.",
+          "top_fix": "Добавьте в ответ полную структуру STAR с конкретными деталями о проекте, ваших действиях и измеримыми результатами.",
+          "seconds": 1.2
+        }
+      }
+    }
+  ],
+  "api_calls": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "finish_reason": "stop",
+      "prompt_tokens": 322,
+      "completion_tokens": 382,
+      "reasoning_tokens": 75,
+      "total_tokens": 704,
+      "seconds": 1.94,
+      "ratelimit": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "999",
+        "x-ratelimit-remaining-tokens": "7382",
+        "x-ratelimit-reset-requests": "1m26.4s",
+        "x-ratelimit-reset-tokens": "4.635s"
+      }
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "finish_reason": "stop",
+      "prompt_tokens": 891,
+      "completion_tokens": 383,
+      "reasoning_tokens": 87,
+      "total_tokens": 1274,
+      "seconds": 1.03,
+      "ratelimit": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "998",
+        "x-ratelimit-remaining-tokens": "6219",
+        "x-ratelimit-reset-requests": "2m52.8s",
+        "x-ratelimit-reset-tokens": "13.357s"
+      }
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "finish_reason": "stop",
+      "prompt_tokens": 812,
+      "completion_tokens": 334,
+      "reasoning_tokens": 54,
+      "total_tokens": 1146,
+      "seconds": 0.89,
+      "ratelimit": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "997",
+        "x-ratelimit-remaining-tokens": "5160",
+        "x-ratelimit-reset-requests": "4m19.2s",
+        "x-ratelimit-reset-tokens": "21.299s"
+      }
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "finish_reason": "stop",
+      "prompt_tokens": 322,
+      "completion_tokens": 343,
+      "reasoning_tokens": 20,
+      "total_tokens": 665,
+      "seconds": 1.64,
+      "ratelimit": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "996",
+        "x-ratelimit-remaining-tokens": "4656",
+        "x-ratelimit-reset-requests": "5m45.6s",
+        "x-ratelimit-reset-tokens": "25.08s"
+      }
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "finish_reason": "stop",
+      "prompt_tokens": 904,
+      "completion_tokens": 470,
+      "reasoning_tokens": 128,
+      "total_tokens": 1374,
+      "seconds": 2.69,
+      "ratelimit": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "995",
+        "x-ratelimit-remaining-tokens": "3612",
+        "x-ratelimit-reset-requests": "7m12s",
+        "x-ratelimit-reset-tokens": "32.909s"
+      }
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "finish_reason": "stop",
+      "prompt_tokens": 820,
+      "completion_tokens": 340,
+      "reasoning_tokens": 67,
+      "total_tokens": 1160,
+      "seconds": 1.2,
+      "ratelimit": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "994",
+        "x-ratelimit-remaining-tokens": "2597",
+        "x-ratelimit-reset-requests": "8m38.4s",
+        "x-ratelimit-reset-tokens": "40.522s"
+      }
+    }
+  ],
+  "token_totals": {
+    "prompt_tokens": 4071,
+    "completion_tokens": 2252,
+    "reasoning_tokens": 431,
+    "total_tokens": 6323
+  }
+}

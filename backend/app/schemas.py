@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field, field_validator
 
 Role = Literal["data_analyst", "marketing_intern", "python_developer"]
 Language = Literal["en", "ru"]
 Level = Literal["intern", "junior"]
+Mode = Literal["training", "simulation"]
 
 ROLE_LABELS: dict[str, dict[str, str]] = {
     "data_analyst": {"en": "Data Analyst", "ru": "Аналитик данных"},
@@ -17,11 +18,66 @@ ROLE_LABELS: dict[str, dict[str, str]] = {
 }
 
 
+def _clip_list(v: Any, n: int) -> Any:
+    return v[:n] if isinstance(v, list) else v
+
+
+class ResumeProject(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    stack: list[str] = Field(default_factory=list, max_length=12)
+    summary: str = Field(default="", max_length=400)
+    own_role: str = Field(default="", max_length=120)  # "" when the CV does not say
+
+    @field_validator("stack", mode="before")
+    @classmethod
+    def clip_stack(cls, v):
+        return _clip_list(v, 12)
+
+
+class ResumeProfile(BaseModel):
+    """What the interview needs from a CV (LLM output). Built from masked text; no contact data."""
+
+    skills: list[str] = Field(default_factory=list, max_length=30)
+    projects: list[ResumeProject] = Field(default_factory=list, max_length=6)
+    experience_level_hint: Literal["intern", "junior", "unknown"] = "unknown"
+
+    @field_validator("skills", mode="before")
+    @classmethod
+    def clip_skills(cls, v):
+        return _clip_list(v, 30)
+
+    @field_validator("projects", mode="before")
+    @classmethod
+    def clip_projects(cls, v):
+        return _clip_list(v, 6)
+
+    @property
+    def is_empty(self) -> bool:
+        return not self.skills and not self.projects
+
+
+class ResumeOut(BaseModel):
+    id: int
+    created_at: datetime
+    language: str
+    pages: int
+    char_count: int
+    pii_found: list[str]
+    masked_preview: str
+    profile: ResumeProfile
+    provider: str
+    is_mock: bool
+
+
 class SessionCreate(BaseModel):
     role: Role
     language: Language = "en"
     level: Level = "intern"
     num_questions: int = Field(default=7, ge=6, le=8)
+    resume_id: Optional[int] = None  # v2: personalised questions from an uploaded resume
+    # training: evaluation after every answer, re-answer allowed.
+    # simulation: no evaluation until the session is finished, one answer per question.
+    mode: Mode = "training"
 
 
 class AnswerCreate(BaseModel):
@@ -52,22 +108,46 @@ class AnswerOut(BaseModel):
     id: int
     question_id: int
     text: str
-    evaluation: EvaluationOut
+    evaluation: Optional[EvaluationOut]  # null in a simulation session until it is finished
     created_at: datetime
 
 
 class QuestionOut(BaseModel):
     id: int
-    position: int
+    position: int  # 1-based order including inserted follow-ups
     text: str
     category: str
+    kind: str = "base"  # base | follow_up
+    parent_question_id: Optional[int] = None
+    source: str = "general"  # resume | general | follow_up
+    project_ref: Optional[str] = None
     answer: Optional[AnswerOut] = None
+
+
+class Progress(BaseModel):
+    answered: int
+    total_questions: int
+    follow_ups_used: int
+
+
+class AnswerSubmitOut(AnswerOut):
+    """v1 AnswerOut fields unchanged at the top level (v1 clients keep working) + v2 fields."""
+
+    follow_up: Optional[QuestionOut] = None  # the inserted follow-up question, if any
+    next_question_id: Optional[int] = None  # first unanswered question by position; None when done
+    progress: Progress
 
 
 class CriterionAverages(BaseModel):
     relevance: float
     structure: float
     specificity: float
+
+
+class Recommendation(BaseModel):
+    title: str = Field(min_length=1, max_length=120)
+    detail: str = Field(min_length=1, max_length=800)
+    question_ids: list[int] = Field(default_factory=list, max_length=10)
 
 
 class FinalSummary(BaseModel):
@@ -80,6 +160,10 @@ class FinalSummary(BaseModel):
     priority_fixes: list[str]
     best_question_id: Optional[int] = None
     weakest_question_id: Optional[int] = None
+    # v2: personal recommendations from recommend() at finish; [] if that call failed.
+    # Defaults keep summaries stored by v1 sessions readable.
+    recommendations: list[Recommendation] = Field(default_factory=list)
+    recommendations_is_mock: bool = False
 
 
 class SessionOut(BaseModel):
@@ -93,6 +177,12 @@ class SessionOut(BaseModel):
     is_mock: bool
     created_at: datetime
     finished_at: Optional[datetime] = None
+    mode: str = "training"
+    evaluations_hidden: bool = False  # true while a simulation session is in progress
+    resume_id: Optional[int] = None
+    max_follow_ups: int = 0
+    follow_ups_used: int = 0
+    current_question_id: Optional[int] = None  # next unanswered question; None when all answered
     questions: list[QuestionOut]
     summary: Optional[FinalSummary] = None
 
@@ -107,9 +197,12 @@ class SessionListItem(BaseModel):
     provider: str
     created_at: datetime
     finished_at: Optional[datetime] = None
+    mode: str = "training"
+    is_mock: bool = False
+    used_resume: bool = False
     answered: int
     total_questions: int
-    overall: Optional[float] = None
+    overall: Optional[float] = None  # only for finished sessions
 
 
 class HealthOut(BaseModel):

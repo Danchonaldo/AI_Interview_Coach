@@ -1,0 +1,4 @@
+$ python live_stability.py   (same answer graded 3 times, default settings)
+run 1: R3 S1 Sp1 | tokens 1194 | 2.19 s | top_fix: Expand your answer to include a brief scenario, the steps you took, and the result to demonstrate depth and structure.
+run 2: R3 S1 Sp1 | tokens 1183 | 1.89 s | top_fix: Provide a structured explanation with a concrete example that shows when and why you would use each join type.
+run 3: R3 S1 Sp1 | tokens 1200 | 1.21 s | top_fix: Expand your answer to include a concrete example and explain why you would choose each join type in that context.

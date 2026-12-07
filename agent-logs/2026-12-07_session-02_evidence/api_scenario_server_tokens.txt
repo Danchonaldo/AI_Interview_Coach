@@ -1,0 +1,6 @@
+22:58:32,276 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=322 completion=382 (reasoning=75) 1.99s remaining_tokens=7320 remaining_requests=994
+22:58:33,875 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=881 completion=431 (reasoning=134) 1.32s remaining_tokens=6289 remaining_requests=993
+22:58:35,023 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=812 completion=311 (reasoning=59) 1.02s remaining_tokens=5748 remaining_requests=992
+22:58:36,216 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=322 completion=347 (reasoning=20) 0.95s remaining_tokens=5746 remaining_requests=991
+22:58:38,241 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=883 completion=387 (reasoning=59) 1.13s remaining_tokens=4676 remaining_requests=990
+22:58:39,800 interview_coach.llm INFO groq call ok: model=openai/gpt-oss-120b finish=stop prompt=813 completion=318 (reasoning=42) 1.07s remaining_tokens=3713 remaining_requests=989

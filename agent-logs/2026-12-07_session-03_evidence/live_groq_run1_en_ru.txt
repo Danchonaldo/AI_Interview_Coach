@@ -1,0 +1,98 @@
+health: {'status': 'ok', 'llm_provider': 'groq', 'is_mock': False, 'llm_ready': True, 'detail': None}
+
+=== EN resume ===
+  [PASS] en: upload 201
+  pii_found: ['email', 'link', 'date', 'phone', 'labeled_field', 'name']
+  masked_preview: [NAME] | Python Backend Developer — Intern | Email: [REDACTED] | GitHub: [REDACTED] | Date of birth: [REDACTED] | Address: [REDACTED] |  | SUMMARY | Third-year computer science student who likes building reliable APIs. |  | SKILLS | Python, FastAPI, PostgreSQL, SQLAlchemy, Docker, Git, pytest, Redis |  | PROJECTS | - Campus Events Bot: Telegram bot for student club event registration (Python, aiogram, PostgreSQL). Sole | devel
+  profile: {"skills": ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Docker", "Git", "pytest", "Redis"], "projects": [{"name": "Campus Events Bot", "stack": ["Python", "aiogram", "PostgreSQL"], "summary": "Telegram bot for student club event registration with about 300 users.", "own_role": "Sole developer"}, {"name": "Library API", "stack": ["FastAPI", "SQLAlchemy", "Docker"], "summary": "REST API for a university library catalogue.", "own_role": "Developer"}], "experience_level_hint": "intern"}
+  [PASS] en: no personal data in response
+  [PASS] en: profile has projects
+  [PASS] en: session 201
+  questions:
+   1. [behavioral/general/None] Tell me about a time when you had to learn a new Python library quickly to complete a project. What was the situation, what actions did you take, and what was the result?
+   2. [technical/resume/Campus Events Bot] In your Campus Events Bot project, how did you design the data model in PostgreSQL to store event registrations, and why did you choose that structure?
+   3. [technical/resume/Library API] Explain how you used FastAPI and SQLAlchemy in the Library API project to handle database interactions. What patterns or techniques did you apply to keep the code maintainable?
+   4. [behavioral/resume/Campus Events Bot] Describe a situation where a bug in your Telegram bot caused unexpected behavior for users. How did you identify the root cause, what steps did you take to fix it, and what did you learn?
+   5. [situational/general/None] If you were asked to add a caching layer with Redis to the Library API to improve response times, how would you approach the implementation and testing?
+   6. [motivation/general/None] What aspects of Python development excite you the most, and how do you see an internship helping you grow in those areas?
+  [PASS] en: >= 3 of 6 questions from the resume
+  [PASS] en: no 'our company' in questions
+
+  Q (weak, resume, Campus Events Bot): In your Campus Events Bot project, how did you design the data model in PostgreSQL to store event registrations, and why did you choose that structure?
+  A: I made it with Python and it worked fine.
+  scores R/S/Sp = 1/1/1  avg 1.0
+  feedback: Your answer does not address the design of the PostgreSQL data model or the reasoning behind your choices. It lacks any description of tables, relationships, or constraints. There is no STAR structure, and no concrete details about your actions or tools. You need to provide a clear explanation of the schema and why it fits the event registration use case.
+  improved: In the Campus Events Bot project, the situation was that we needed to store user registrations for multiple campus events efficiently. My task was to design a PostgreSQL schema that could handle many-to-many relationships between users and events while ensuring data integrity. I created three tables: events (id, name, date, location), users (id, name, email), and registrations (user_id, event_id, registration_timestamp) with foreign keys linking to events and users and a composite primary key on (user_id, event_id). This structure allowed quick lookups of attendees per event and prevented duplicate registrations. As a result, the bot could retrieve registration lists in under [number] seconds and maintain consistent data without manual cleanup.
+  top_fix: Describe the actual database tables, relationships, and why you chose that design.
+  follow_up: Can you detail the specific tables, columns, and constraints you implemented in PostgreSQL for the registrations?
+  [PASS] en: weak answer scored low (min <= 3)
+  [PASS] en: follow-up inserted after weak answer
+  [PASS] en: improved answer adds no new numbers
+  [PASS] en: improved answer has no Markdown
+  [FAIL] en: follow-up is next and right after parent
+
+  Q (follow-up, follow_up, Campus Events Bot): Can you detail the specific tables, columns, and constraints you implemented in PostgreSQL for the registrations?
+  A: I was the only developer. I wrote the registration handlers in aiogram and stored events and sign-ups in PostgreSQL. The hard part was duplicate sign-ups when students pressed the button twice, so I added a unique constraint and a check in the handler. About 300 students used it and organisers stopped collecting names by hand.
+  scores R/S/Sp = 2/2/2  avg 2.0
+  feedback: You identified the duplicate sign‑up problem and added a unique constraint, which shows problem awareness. However, you did not describe the actual tables, column names, or other constraints you created, and the answer lacks a clear STAR flow. Provide more concrete details about the schema and your specific actions.
+  improved: Situation: In the registration bot project, students could click the sign‑up button multiple times, causing duplicate entries in the database. Task: I needed to design a PostgreSQL schema that prevented duplicates and stored registration data reliably. Action: I created a table called registrations with columns id (primary key), student_id, event_id, and timestamp. I added a UNIQUE constraint on (student_id, event_id) to block duplicate sign‑ups, and defined NOT NULL constraints on student_id and event_id. I also indexed event_id for fast lookups. Result: The constraint eliminated duplicate entries, handling about 300 student registrations smoothly, and organizers no longer had to collect names manually.
+  top_fix: Specify the exact tables, columns, and constraints you implemented.
+  follow_up: None
+  [PASS] en: no follow-up of a follow-up
+  [PASS] en: follow-up answer scores higher than the weak one
+  [PASS] en: improved answer (follow-up) adds no new numbers
+
+  Q (strong, resume, Library API): Explain how you used FastAPI and SQLAlchemy in the Library API project to handle database interactions. What patterns or techniques did you apply to keep the code maintainable?
+  A: In the Library API project my task was to build the catalogue endpoints for a university library. I designed the models with SQLAlchemy, wrote the FastAPI endpoints for search and loans, and packaged it with Docker so the team could run it the same way. I also wrote the pytest suite, which caught a bug in the loan return logic before the demo. As a result the API worked in the demo without errors and I learned how to structure tests around the database.
+  scores R/S/Sp = 3/3/2  avg 2.67
+  feedback: You mentioned using FastAPI and SQLAlchemy and that you built endpoints and wrote tests, which shows some relevance. However, you did not describe the situation or the specific patterns you used to keep the code maintainable, and the result is vague. The answer lacks concrete details about your own actions, tools, or metrics, making it hard to assess your depth of experience.
+  improved: In the Library API project I was tasked with creating catalogue endpoints for a university library (Situation). I designed the database models using SQLAlchemy and implemented FastAPI routes for searching books and managing loans (Task). I applied the repository pattern to separate data access logic, used dependency injection for database sessions, and organized the code into modular routers and services (Action). This structure allowed the team to run the application consistently with Docker, and my pytest suite caught a bug in the loan return logic before the demo, resulting in a stable API demonstration without errors (Result).
+  top_fix: Add specific patterns, tools, and measurable outcomes to demonstrate how you kept the code maintainable.
+  follow_up: Can you describe the specific patterns or techniques you used with FastAPI and SQLAlchemy to ensure maintainability?
+  [FAIL] en: strong answer gets no follow-up or scores >= 4
+  [PASS] en: finish 200
+  summary: {"answered": 3, "total_questions": 8, "averages": {"relevance": 2.0, "structure": 2.0, "specificity": 1.67}, "overall": 1.89, "strongest_criterion": "relevance", "weakest_criterion": "specificity", "priority_fixes": ["Describe the actual database tables, relationships, and why you chose that design.", "Specify the exact tables, columns, and constraints you implemented.", "Add specific patterns, tools, and measurable outcomes to demonstrate how you kept the code maintainable."], "best_question_id": 3, "weakest_question_id": 2}
+
+=== RU resume ===
+  [PASS] ru: upload 201
+  pii_found: ['email', 'link', 'date', 'id_number', 'phone', 'labeled_field', 'name']
+  masked_preview: [NAME] | Аналитик данных — стажёр | Почта: [REDACTED] | Telegram: [REDACTED] | Дата рождения: [REDACTED] | ИИН: [REDACTED] |  | НАВЫКИ | SQL, Python, pandas, Power BI, Excel, A/B-тесты |  | ПРОЕКТЫ | - Анализ оттока клиентов: учебный проект, модель оттока на pandas и дашборд в Power BI для | вымышленного онлайн-сервиса. | - Дашборд продаж кофейни: SQL-запросы к PostgreSQL и визуализация выручки по дням недели в | Power BI. |  | 
+  profile: {"skills": ["SQL", "Python", "pandas", "Power BI", "Excel", "A/B-тесты"], "projects": [{"name": "Анализ оттока клиентов", "stack": ["pandas", "Power BI"], "summary": "Модель оттока клиентов и дашборд в Power BI для вымышленного онлайн‑сервиса.", "own_role": ""}, {"name": "Дашборд продаж кофейни", "stack": ["SQL", "PostgreSQL", "Power BI"], "summary": "SQL‑запросы к PostgreSQL и визуализация выручки по дням недели в Power BI.", "own_role": ""}], "experience_level_hint": "intern"}
+  [PASS] ru: no personal data in response
+  [PASS] ru: profile has projects
+  [PASS] ru: session 201
+  questions:
+   1. [technical/resume/None] Опишите, как вы используете Excel для очистки и подготовки данных: какие функции и инструменты применяете?
+   2. [behavioral/resume/Анализ оттока клиентов] Расскажите о ситуации в проекте «Анализ оттока клиентов», когда вам пришлось быстро решить проблему с данными. Как вы действовали, какие шаги предприняли и каков был результат?
+   3. [technical/resume/Дашборд продаж кофейни] В проекте «Дашборд продаж кофейни» вы писали SQL‑запросы к PostgreSQL. Какие типы JOIN‑ов использовали и как оптимизировали запросы для ускорения построения дашборда?
+   4. [situational/general/None] Если бы вам дали большой набор данных с множеством пропущенных значений и разных форматов дат, какие шаги вы бы предприняли, чтобы подготовить его к анализу?
+   5. [behavioral/resume/None] Опишите случай, когда вам пришлось объяснять результаты анализа, построенного в Power BI, коллегам без технического бэкграунда. Как вы адаптировали презентацию и какова была реакция?
+   6. [motivation/general/None] Что вас привлекает в роли аналитика данных на уровне стажёра и какие навыки вы хотите развить в ближайший год?
+  [PASS] ru: >= 3 of 6 questions from the resume
+  [PASS] ru: no 'our company' in questions
+
+  Q (weak, resume, None): Опишите, как вы используете Excel для очистки и подготовки данных: какие функции и инструменты применяете?
+  A: Я делал анализ в pandas, всё получилось.
+  scores R/S/Sp = 1/1/1  avg 1.0
+  feedback: Ответ не относится к вопросу о работе в Excel, вы упомянули только pandas, без деталей. Нет структуры STAR и отсутствуют конкретные действия, инструменты или результаты. Нужно описать конкретные функции Excel и ваш личный вклад.
+  improved: В проекте по подготовке данных я использовал Excel для очистки набора из [number] строк. Ситуация: данные содержали дубли, пропуски и несоответствия форматов. Задача была привести их к единому виду для дальнейшего анализа. Я применил функции FILTER, REMOVE DUPLICATES, TEXT TO COLUMNS и формулы IFERROR, а также Power Query для автоматизации трансформаций. После очистки я проверил качество с помощью сводных таблиц и подсчётов, что позволило сократить количество ошибок на [percentage] и подготовить данные к загрузке в BI‑систему. Результат: готовый набор данных был передан команде аналитиков без дополнительных правок.
+  top_fix: Опишите конкретные функции и инструменты Excel, которые вы использовали.
+  follow_up: Какие именно функции Excel и инструменты (например, Power Query) вы применяли для очистки данных?
+  [PASS] ru: weak answer scored low (min <= 3)
+  [PASS] ru: follow-up inserted after weak answer
+  [PASS] ru: improved answer adds no new numbers
+  [PASS] ru: improved answer has no Markdown
+  [PASS] ru: follow-up is next and right after parent
+
+  Q (follow-up, follow_up, None): Какие именно функции Excel и инструменты (например, Power Query) вы применяли для очистки данных?
+  A: Я сам загрузил учебные данные, почистил пропуски и посчитал отток по месяцам в pandas. Сложность была в том, что часть клиентов дублировалась, поэтому я убрал дубликаты по ID. Потом я сделал дашборд в Power BI с графиком оттока по сегментам, и на защите проекта преподаватель отметил, что выводы понятны.
+  scores R/S/Sp = 2/2/3  avg 2.33
+  feedback: Вы описали процесс очистки данных, но сосредоточились на pandas и Power BI, а не на функциях Excel и Power Query, как требовалось. Ответ не имеет чёткой структуры STAR и не содержит измеримых результатов. Добавьте конкретные действия, инструменты Excel и результаты вашей работы.
+  improved: Ситуация: в рамках учебного проекта у меня были данные о клиентах с пропусками и дублирующимися записями. Задача: очистить эти данные, используя инструменты Excel, и подготовить аналитический вывод. Действия: я импортировал файл в Excel, использовал функции VLOOKUP и IFERROR для поиска и исправления пропусков, применил Power Query для удаления дубликатов по полю ID и преобразования дат. Затем построил сводную таблицу и график оттока по месяцам. Результат: удалось сократить количество записей на [number]%, подготовить чистый набор данных и представить выводы в дашборде, получив положительную оценку преподавателя.
+  top_fix: Укажите конкретные функции Excel и шаги в Power Query, которые вы использовали.
+  follow_up: None
+  [PASS] ru: no follow-up of a follow-up
+  [PASS] ru: follow-up answer scores higher than the weak one
+  [PASS] ru: improved answer (follow-up) adds no new numbers
+
+28/30 checks passed; 11 HTTP calls

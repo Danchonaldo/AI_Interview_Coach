@@ -17,14 +17,43 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BACKEND_DIR / ".env", override=False)
 
 
+GROQ_DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
+GROQ_DEFAULT_MODEL = "openai/gpt-oss-120b"
+
+
 @dataclass(frozen=True)
 class Settings:
     database_url: str
     llm_provider: str
     anthropic_model: str
     openai_model: str
+    groq_model: str
+    groq_base_url: str
+    groq_response_format: str  # "json_schema" (strict structured output) | "json_object"
+    groq_reasoning_effort: str  # "low" | "medium" | "high" | "" (omit the parameter)
+    groq_max_completion_tokens: int
     llm_timeout_seconds: float
+    llm_max_retries: int  # SDK-level retries for connection errors, 408/409/429/5xx
+    max_follow_ups: int  # adaptive follow-up questions allowed per new session (0-3)
     cors_origins: tuple[str, ...]
+
+
+def is_placeholder_key(value: str | None) -> bool:
+    """True for a missing key or an obvious placeholder such as `your-groq-key-here`.
+
+    Only the shape is inspected; the value is never logged or returned.
+    """
+    v = (value or "").strip().lower()
+    if not v:
+        return True
+    return v.startswith("<") or "your-" in v or "-key-here" in v or v in {"changeme", "xxx", "todo"}
+
+
+def _int_env(name: str, default: int) -> int:
+    try:
+        return int(os.getenv(name, str(default)))
+    except ValueError:
+        return default
 
 
 def get_settings() -> Settings:
@@ -34,7 +63,14 @@ def get_settings() -> Settings:
         llm_provider=os.getenv("LLM_PROVIDER", "mock").strip().lower(),
         anthropic_model=os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
         openai_model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+        groq_model=os.getenv("GROQ_MODEL", GROQ_DEFAULT_MODEL).strip() or GROQ_DEFAULT_MODEL,
+        groq_base_url=os.getenv("GROQ_BASE_URL", GROQ_DEFAULT_BASE_URL).strip() or GROQ_DEFAULT_BASE_URL,
+        groq_response_format=os.getenv("GROQ_RESPONSE_FORMAT", "json_schema").strip().lower(),
+        groq_reasoning_effort=os.getenv("GROQ_REASONING_EFFORT", "low").strip().lower(),
+        groq_max_completion_tokens=_int_env("GROQ_MAX_COMPLETION_TOKENS", 4096),
         llm_timeout_seconds=float(os.getenv("LLM_TIMEOUT_SECONDS", "60")),
+        llm_max_retries=_int_env("LLM_MAX_RETRIES", 1),
+        max_follow_ups=max(0, min(3, _int_env("MAX_FOLLOW_UPS", 3))),
         cors_origins=tuple(
             o.strip()
             for o in os.getenv(

@@ -129,7 +129,12 @@ function Interview({ session, setSession, onFinished }) {
     setError(null);
     try {
       const ans = await api.submitAnswer(q.id, draft);
-      setSession({ ...session, questions: session.questions.map((x) => (x.id === q.id ? { ...x, answer: ans } : x)) });
+      if (ans.follow_up) {
+        // A follow-up was inserted after this question and later positions shifted: re-read the session.
+        setSession(await api.getSession(session.id));
+      } else {
+        setSession({ ...session, questions: session.questions.map((x) => (x.id === q.id ? { ...x, answer: ans } : x)) });
+      }
       setDraft("");
     } catch (e) {
       setError(e.message);
@@ -190,7 +195,8 @@ function Interview({ session, setSession, onFinished }) {
       {q.answer && (
         <>
           <Card className="text-sm"><span className="font-semibold">Your answer: </span>{q.answer.text}</Card>
-          <EvaluationCard evaluation={q.answer.evaluation} />
+          {/* null in a simulation session until it is finished (API contract) */}
+          {q.answer.evaluation && <EvaluationCard evaluation={q.answer.evaluation} />}
         </>
       )}
     </div>
@@ -226,9 +232,9 @@ function Summary({ session, onRestart }) {
       </Card>
       {session.questions.filter((q) => q.answer).map((q) => (
         <details key={q.id} className="rounded-xl border border-slate-200 bg-white p-4">
-          <summary className="cursor-pointer text-sm font-medium">Q{q.position}. {q.text} — {q.answer.evaluation.average}/5</summary>
+          <summary className="cursor-pointer text-sm font-medium">Q{q.position}. {q.text}{q.answer.evaluation ? ` — ${q.answer.evaluation.average}/5` : ""}</summary>
           <p className="mt-3 text-sm"><b>Your answer:</b> {q.answer.text}</p>
-          <div className="mt-3"><EvaluationCard evaluation={q.answer.evaluation} /></div>
+          {q.answer.evaluation && <div className="mt-3"><EvaluationCard evaluation={q.answer.evaluation} /></div>}
         </details>
       ))}
     </div>

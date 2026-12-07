@@ -1,0 +1,48 @@
+$ python scripts/groq_live_check.py --out <evidence>/live_check_result.json
+provider=groq model=openai/gpt-oss-120b response_format=json_schema reasoning_effort=low
+
+== EN · data_analyst · intern
+  [PASS] 6 questions, schema-valid — 1.94 s
+  [PASS] category mix (>=2 behavioral, >=2 technical) — behavioral,technical,behavioral,technical,situational,motivation
+  [PASS] question language — cyrillic share 0.00
+     · (behavioral) Tell me about a time when you had to learn a new data analysis tool quickly to complete a project. What was the situation, what actions did you take, and what was the result?
+     · (technical) Explain the difference between a LEFT JOIN and an INNER JOIN in SQL, and give an example of when you would use each.
+     strong: R5 S5 Sp5 avg 5.00 (1.03 s)
+       top_fix: Add a brief note on how you communicated the insight to stakeholders and any follow‑up steps.
+  [PASS] strong: feedback language — cyrillic share 0.00
+     weak: R1 S1 Sp1 avg 1.00 (0.89 s)
+       top_fix: Directly answer the question by describing a specific example where you uncovered an insight, including your actions and the outcome.
+  [PASS] weak: feedback language — cyrillic share 0.00
+  [PASS] strong answer scored higher than weak — 5.00 > 1.00
+  [PASS] weak answer gets low specificity (<=2)
+
+== RU · python_developer · junior
+  [PASS] 6 questions, schema-valid — 1.64 s
+  [PASS] category mix (>=2 behavioral, >=2 technical) — behavioral,technical,technical,situational,behavioral,motivation
+  [PASS] question language — cyrillic share 0.90
+     · (behavioral) Расскажите о случае, когда вам пришлось быстро изучить новую библиотеку Python для выполнения задачи в проекте. Как вы подошли к обучению и какой результат получили?
+     · (technical) Объясните разницу между списком (list) и кортежем (tuple) в Python. Когда предпочтительно использовать каждый из них?
+     strong: R4 S4 Sp5 avg 4.33 (2.69 s)
+       top_fix: Сделайте структуру ответа более чёткой, явно разделяя каждый элемент STAR.
+  [PASS] strong: feedback language — cyrillic share 0.98
+     weak: R2 S1 Sp1 avg 1.33 (1.2 s)
+       top_fix: Добавьте в ответ полную структуру STAR с конкретными деталями о проекте, ваших действиях и измеримыми результатами.
+  [PASS] weak: feedback language — cyrillic share 0.97
+  [PASS] strong answer scored higher than weak — 4.33 > 1.33
+  [PASS] weak answer gets low specificity (<=2)
+
+== Token usage (6 API calls, including output retries)
+   #  finish  prompt  completion(reasoning)  total   seconds
+   1  stop       322      382 (   75)      704     1.94
+   2  stop       891      383 (   87)     1274     1.03
+   3  stop       812      334 (   54)     1146     0.89
+   4  stop       322      343 (   20)      665     1.64
+   5  stop       904      470 (  128)     1374     2.69
+   6  stop       820      340 (   67)     1160      1.2
+  total: {'prompt_tokens': 4071, 'completion_tokens': 2252, 'reasoning_tokens': 431, 'total_tokens': 6323}
+  rate-limit headers after the last call: {'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '994', 'x-ratelimit-remaining-tokens': '2597', 'x-ratelimit-reset-requests': '8m38.4s', 'x-ratelimit-reset-tokens': '40.522s'}
+
+written to agent-logs\2026-12-07_session-02_evidence\live_check_result.json
+
+LIVE CHECK PASSED
+exit=0

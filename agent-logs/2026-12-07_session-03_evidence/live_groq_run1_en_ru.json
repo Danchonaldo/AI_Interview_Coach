@@ -1,0 +1,686 @@
+{
+  "health": {
+    "status": "ok",
+    "llm_provider": "groq",
+    "is_mock": false,
+    "llm_ready": true,
+    "detail": null
+  },
+  "resume_en": {
+    "id": 1,
+    "created_at": "2026-12-07T18:50:17.169097Z",
+    "language": "en",
+    "pages": 1,
+    "char_count": 630,
+    "pii_found": [
+      "email",
+      "link",
+      "date",
+      "phone",
+      "labeled_field",
+      "name"
+    ],
+    "masked_preview": "[NAME]\nPython Backend Developer — Intern\nEmail: [REDACTED]\nGitHub: [REDACTED]\nDate of birth: [REDACTED]\nAddress: [REDACTED]\n\nSUMMARY\nThird-year computer science student who likes building reliable APIs.\n\nSKILLS\nPython, FastAPI, PostgreSQL, SQLAlchemy, Docker, Git, pytest, Redis\n\nPROJECTS\n- Campus Events Bot: Telegram bot for student club event registration (Python, aiogram, PostgreSQL). Sole\ndeveloper, about 300 users.\n- Library API: REST API for a university library catalogue (FastAPI, SQLAlchemy, Docker). Wrote the\nendpoints and the pytest suite.\n\nEDUCATION\nBSc Computer Science (in progress)",
+    "profile": {
+      "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Docker",
+        "Git",
+        "pytest",
+        "Redis"
+      ],
+      "projects": [
+        {
+          "name": "Campus Events Bot",
+          "stack": [
+            "Python",
+            "aiogram",
+            "PostgreSQL"
+          ],
+          "summary": "Telegram bot for student club event registration with about 300 users.",
+          "own_role": "Sole developer"
+        },
+        {
+          "name": "Library API",
+          "stack": [
+            "FastAPI",
+            "SQLAlchemy",
+            "Docker"
+          ],
+          "summary": "REST API for a university library catalogue.",
+          "own_role": "Developer"
+        }
+      ],
+      "experience_level_hint": "intern"
+    },
+    "provider": "groq",
+    "is_mock": false
+  },
+  "session_en": {
+    "questions": [
+      {
+        "id": 1,
+        "position": 1,
+        "text": "Tell me about a time when you had to learn a new Python library quickly to complete a project. What was the situation, what actions did you take, and what was the result?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 2,
+        "position": 2,
+        "text": "In your Campus Events Bot project, how did you design the data model in PostgreSQL to store event registrations, and why did you choose that structure?",
+        "category": "technical",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Campus Events Bot",
+        "answer": null
+      },
+      {
+        "id": 3,
+        "position": 3,
+        "text": "Explain how you used FastAPI and SQLAlchemy in the Library API project to handle database interactions. What patterns or techniques did you apply to keep the code maintainable?",
+        "category": "technical",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Library API",
+        "answer": null
+      },
+      {
+        "id": 4,
+        "position": 4,
+        "text": "Describe a situation where a bug in your Telegram bot caused unexpected behavior for users. How did you identify the root cause, what steps did you take to fix it, and what did you learn?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Campus Events Bot",
+        "answer": null
+      },
+      {
+        "id": 5,
+        "position": 5,
+        "text": "If you were asked to add a caching layer with Redis to the Library API to improve response times, how would you approach the implementation and testing?",
+        "category": "situational",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 6,
+        "position": 6,
+        "text": "What aspects of Python development excite you the most, and how do you see an internship helping you grow in those areas?",
+        "category": "motivation",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      }
+    ]
+  },
+  "summary_en": {
+    "answered": 3,
+    "total_questions": 8,
+    "averages": {
+      "relevance": 2.0,
+      "structure": 2.0,
+      "specificity": 1.67
+    },
+    "overall": 1.89,
+    "strongest_criterion": "relevance",
+    "weakest_criterion": "specificity",
+    "priority_fixes": [
+      "Describe the actual database tables, relationships, and why you chose that design.",
+      "Specify the exact tables, columns, and constraints you implemented.",
+      "Add specific patterns, tools, and measurable outcomes to demonstrate how you kept the code maintainable."
+    ],
+    "best_question_id": 3,
+    "weakest_question_id": 2
+  },
+  "dialogue_en": [
+    {
+      "question": {
+        "id": 2,
+        "position": 2,
+        "text": "In your Campus Events Bot project, how did you design the data model in PostgreSQL to store event registrations, and why did you choose that structure?",
+        "category": "technical",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Campus Events Bot",
+        "answer": null
+      },
+      "answer": "I made it with Python and it worked fine.",
+      "result": {
+        "id": 1,
+        "question_id": 2,
+        "text": "I made it with Python and it worked fine.",
+        "evaluation": {
+          "relevance": 1,
+          "structure": 1,
+          "specificity": 1,
+          "average": 1.0,
+          "feedback": "Your answer does not address the design of the PostgreSQL data model or the reasoning behind your choices. It lacks any description of tables, relationships, or constraints. There is no STAR structure, and no concrete details about your actions or tools. You need to provide a clear explanation of the schema and why it fits the event registration use case.",
+          "improved_answer": "In the Campus Events Bot project, the situation was that we needed to store user registrations for multiple campus events efficiently. My task was to design a PostgreSQL schema that could handle many-to-many relationships between users and events while ensuring data integrity. I created three tables: events (id, name, date, location), users (id, name, email), and registrations (user_id, event_id, registration_timestamp) with foreign keys linking to events and users and a composite primary key on (user_id, event_id). This structure allowed quick lookups of attendees per event and prevented duplicate registrations. As a result, the bot could retrieve registration lists in under [number] seconds and maintain consistent data without manual cleanup.",
+          "top_fix": "Describe the actual database tables, relationships, and why you chose that design.",
+          "provider": "groq",
+          "is_mock": false
+        },
+        "created_at": "2026-12-07T18:50:20.331730Z",
+        "follow_up": {
+          "id": 7,
+          "position": 3,
+          "text": "Can you detail the specific tables, columns, and constraints you implemented in PostgreSQL for the registrations?",
+          "category": "technical",
+          "kind": "follow_up",
+          "parent_question_id": 2,
+          "source": "follow_up",
+          "project_ref": "Campus Events Bot",
+          "answer": null
+        },
+        "next_question_id": 1,
+        "progress": {
+          "answered": 1,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      }
+    },
+    {
+      "question": {
+        "id": 7,
+        "position": 3,
+        "text": "Can you detail the specific tables, columns, and constraints you implemented in PostgreSQL for the registrations?",
+        "category": "technical",
+        "kind": "follow_up",
+        "parent_question_id": 2,
+        "source": "follow_up",
+        "project_ref": "Campus Events Bot",
+        "answer": null
+      },
+      "answer": "I was the only developer. I wrote the registration handlers in aiogram and stored events and sign-ups in PostgreSQL. The hard part was duplicate sign-ups when students pressed the button twice, so I added a unique constraint and a check in the handler. About 300 students used it and organisers stopped collecting names by hand.",
+      "result": {
+        "id": 2,
+        "question_id": 7,
+        "text": "I was the only developer. I wrote the registration handlers in aiogram and stored events and sign-ups in PostgreSQL. The hard part was duplicate sign-ups when students pressed the button twice, so I added a unique constraint and a check in the handler. About 300 students used it and organisers stopped collecting names by hand.",
+        "evaluation": {
+          "relevance": 2,
+          "structure": 2,
+          "specificity": 2,
+          "average": 2.0,
+          "feedback": "You identified the duplicate sign‑up problem and added a unique constraint, which shows problem awareness. However, you did not describe the actual tables, column names, or other constraints you created, and the answer lacks a clear STAR flow. Provide more concrete details about the schema and your specific actions.",
+          "improved_answer": "Situation: In the registration bot project, students could click the sign‑up button multiple times, causing duplicate entries in the database. Task: I needed to design a PostgreSQL schema that prevented duplicates and stored registration data reliably. Action: I created a table called registrations with columns id (primary key), student_id, event_id, and timestamp. I added a UNIQUE constraint on (student_id, event_id) to block duplicate sign‑ups, and defined NOT NULL constraints on student_id and event_id. I also indexed event_id for fast lookups. Result: The constraint eliminated duplicate entries, handling about 300 student registrations smoothly, and organizers no longer had to collect names manually.",
+          "top_fix": "Specify the exact tables, columns, and constraints you implemented.",
+          "provider": "groq",
+          "is_mock": false
+        },
+        "created_at": "2026-12-07T18:50:21.639642Z",
+        "follow_up": null,
+        "next_question_id": 1,
+        "progress": {
+          "answered": 2,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      }
+    },
+    {
+      "question": {
+        "id": 3,
+        "position": 3,
+        "text": "Explain how you used FastAPI and SQLAlchemy in the Library API project to handle database interactions. What patterns or techniques did you apply to keep the code maintainable?",
+        "category": "technical",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Library API",
+        "answer": null
+      },
+      "answer": "In the Library API project my task was to build the catalogue endpoints for a university library. I designed the models with SQLAlchemy, wrote the FastAPI endpoints for search and loans, and packaged it with Docker so the team could run it the same way. I also wrote the pytest suite, which caught a bug in the loan return logic before the demo. As a result the API worked in the demo without errors and I learned how to structure tests around the database.",
+      "result": {
+        "id": 3,
+        "question_id": 3,
+        "text": "In the Library API project my task was to build the catalogue endpoints for a university library. I designed the models with SQLAlchemy, wrote the FastAPI endpoints for search and loans, and packaged it with Docker so the team could run it the same way. I also wrote the pytest suite, which caught a bug in the loan return logic before the demo. As a result the API worked in the demo without errors and I learned how to structure tests around the database.",
+        "evaluation": {
+          "relevance": 3,
+          "structure": 3,
+          "specificity": 2,
+          "average": 2.67,
+          "feedback": "You mentioned using FastAPI and SQLAlchemy and that you built endpoints and wrote tests, which shows some relevance. However, you did not describe the situation or the specific patterns you used to keep the code maintainable, and the result is vague. The answer lacks concrete details about your own actions, tools, or metrics, making it hard to assess your depth of experience.",
+          "improved_answer": "In the Library API project I was tasked with creating catalogue endpoints for a university library (Situation). I designed the database models using SQLAlchemy and implemented FastAPI routes for searching books and managing loans (Task). I applied the repository pattern to separate data access logic, used dependency injection for database sessions, and organized the code into modular routers and services (Action). This structure allowed the team to run the application consistently with Docker, and my pytest suite caught a bug in the loan return logic before the demo, resulting in a stable API demonstration without errors (Result).",
+          "top_fix": "Add specific patterns, tools, and measurable outcomes to demonstrate how you kept the code maintainable.",
+          "provider": "groq",
+          "is_mock": false
+        },
+        "created_at": "2026-12-07T18:50:22.786989Z",
+        "follow_up": {
+          "id": 8,
+          "position": 5,
+          "text": "Can you describe the specific patterns or techniques you used with FastAPI and SQLAlchemy to ensure maintainability?",
+          "category": "technical",
+          "kind": "follow_up",
+          "parent_question_id": 3,
+          "source": "follow_up",
+          "project_ref": "Library API",
+          "answer": null
+        },
+        "next_question_id": 1,
+        "progress": {
+          "answered": 3,
+          "total_questions": 8,
+          "follow_ups_used": 2
+        }
+      }
+    }
+  ],
+  "resume_ru": {
+    "id": 2,
+    "created_at": "2026-12-07T18:50:23.925783Z",
+    "language": "ru",
+    "pages": 1,
+    "char_count": 491,
+    "pii_found": [
+      "email",
+      "link",
+      "date",
+      "id_number",
+      "phone",
+      "labeled_field",
+      "name"
+    ],
+    "masked_preview": "[NAME]\nАналитик данных — стажёр\nПочта: [REDACTED]\nTelegram: [REDACTED]\nДата рождения: [REDACTED]\nИИН: [REDACTED]\n\nНАВЫКИ\nSQL, Python, pandas, Power BI, Excel, A/B-тесты\n\nПРОЕКТЫ\n- Анализ оттока клиентов: учебный проект, модель оттока на pandas и дашборд в Power BI для\nвымышленного онлайн-сервиса.\n- Дашборд продаж кофейни: SQL-запросы к PostgreSQL и визуализация выручки по дням недели в\nPower BI.\n\nОБРАЗОВАНИЕ\nБакалавриат «Прикладная информатика» (3 курс), Примерный университет, 2022-2026",
+    "profile": {
+      "skills": [
+        "SQL",
+        "Python",
+        "pandas",
+        "Power BI",
+        "Excel",
+        "A/B-тесты"
+      ],
+      "projects": [
+        {
+          "name": "Анализ оттока клиентов",
+          "stack": [
+            "pandas",
+            "Power BI"
+          ],
+          "summary": "Модель оттока клиентов и дашборд в Power BI для вымышленного онлайн‑сервиса.",
+          "own_role": ""
+        },
+        {
+          "name": "Дашборд продаж кофейни",
+          "stack": [
+            "SQL",
+            "PostgreSQL",
+            "Power BI"
+          ],
+          "summary": "SQL‑запросы к PostgreSQL и визуализация выручки по дням недели в Power BI.",
+          "own_role": ""
+        }
+      ],
+      "experience_level_hint": "intern"
+    },
+    "provider": "groq",
+    "is_mock": false
+  },
+  "session_ru": {
+    "questions": [
+      {
+        "id": 9,
+        "position": 1,
+        "text": "Опишите, как вы используете Excel для очистки и подготовки данных: какие функции и инструменты применяете?",
+        "category": "technical",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 10,
+        "position": 2,
+        "text": "Расскажите о ситуации в проекте «Анализ оттока клиентов», когда вам пришлось быстро решить проблему с данными. Как вы действовали, какие шаги предприняли и каков был результат?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Анализ оттока клиентов",
+        "answer": null
+      },
+      {
+        "id": 11,
+        "position": 3,
+        "text": "В проекте «Дашборд продаж кофейни» вы писали SQL‑запросы к PostgreSQL. Какие типы JOIN‑ов использовали и как оптимизировали запросы для ускорения построения дашборда?",
+        "category": "technical",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Дашборд продаж кофейни",
+        "answer": null
+      },
+      {
+        "id": 12,
+        "position": 4,
+        "text": "Если бы вам дали большой набор данных с множеством пропущенных значений и разных форматов дат, какие шаги вы бы предприняли, чтобы подготовить его к анализу?",
+        "category": "situational",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 13,
+        "position": 5,
+        "text": "Опишите случай, когда вам пришлось объяснять результаты анализа, построенного в Power BI, коллегам без технического бэкграунда. Как вы адаптировали презентацию и какова была реакция?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 14,
+        "position": 6,
+        "text": "Что вас привлекает в роли аналитика данных на уровне стажёра и какие навыки вы хотите развить в ближайший год?",
+        "category": "motivation",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      }
+    ]
+  },
+  "dialogue_ru": [
+    {
+      "question": {
+        "id": 9,
+        "position": 1,
+        "text": "Опишите, как вы используете Excel для очистки и подготовки данных: какие функции и инструменты применяете?",
+        "category": "technical",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": null,
+        "answer": null
+      },
+      "answer": "Я делал анализ в pandas, всё получилось.",
+      "result": {
+        "id": 4,
+        "question_id": 9,
+        "text": "Я делал анализ в pandas, всё получилось.",
+        "evaluation": {
+          "relevance": 1,
+          "structure": 1,
+          "specificity": 1,
+          "average": 1.0,
+          "feedback": "Ответ не относится к вопросу о работе в Excel, вы упомянули только pandas, без деталей. Нет структуры STAR и отсутствуют конкретные действия, инструменты или результаты. Нужно описать конкретные функции Excel и ваш личный вклад.",
+          "improved_answer": "В проекте по подготовке данных я использовал Excel для очистки набора из [number] строк. Ситуация: данные содержали дубли, пропуски и несоответствия форматов. Задача была привести их к единому виду для дальнейшего анализа. Я применил функции FILTER, REMOVE DUPLICATES, TEXT TO COLUMNS и формулы IFERROR, а также Power Query для автоматизации трансформаций. После очистки я проверил качество с помощью сводных таблиц и подсчётов, что позволило сократить количество ошибок на [percentage] и подготовить данные к загрузке в BI‑систему. Результат: готовый набор данных был передан команде аналитиков без дополнительных правок.",
+          "top_fix": "Опишите конкретные функции и инструменты Excel, которые вы использовали.",
+          "provider": "groq",
+          "is_mock": false
+        },
+        "created_at": "2026-12-07T18:50:34.513143Z",
+        "follow_up": {
+          "id": 15,
+          "position": 2,
+          "text": "Какие именно функции Excel и инструменты (например, Power Query) вы применяли для очистки данных?",
+          "category": "technical",
+          "kind": "follow_up",
+          "parent_question_id": 9,
+          "source": "follow_up",
+          "project_ref": null,
+          "answer": null
+        },
+        "next_question_id": 15,
+        "progress": {
+          "answered": 1,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      }
+    },
+    {
+      "question": {
+        "id": 15,
+        "position": 2,
+        "text": "Какие именно функции Excel и инструменты (например, Power Query) вы применяли для очистки данных?",
+        "category": "technical",
+        "kind": "follow_up",
+        "parent_question_id": 9,
+        "source": "follow_up",
+        "project_ref": null,
+        "answer": null
+      },
+      "answer": "Я сам загрузил учебные данные, почистил пропуски и посчитал отток по месяцам в pandas. Сложность была в том, что часть клиентов дублировалась, поэтому я убрал дубликаты по ID. Потом я сделал дашборд в Power BI с графиком оттока по сегментам, и на защите проекта преподаватель отметил, что выводы понятны.",
+      "result": {
+        "id": 5,
+        "question_id": 15,
+        "text": "Я сам загрузил учебные данные, почистил пропуски и посчитал отток по месяцам в pandas. Сложность была в том, что часть клиентов дублировалась, поэтому я убрал дубликаты по ID. Потом я сделал дашборд в Power BI с графиком оттока по сегментам, и на защите проекта преподаватель отметил, что выводы понятны.",
+        "evaluation": {
+          "relevance": 2,
+          "structure": 2,
+          "specificity": 3,
+          "average": 2.33,
+          "feedback": "Вы описали процесс очистки данных, но сосредоточились на pandas и Power BI, а не на функциях Excel и Power Query, как требовалось. Ответ не имеет чёткой структуры STAR и не содержит измеримых результатов. Добавьте конкретные действия, инструменты Excel и результаты вашей работы.",
+          "improved_answer": "Ситуация: в рамках учебного проекта у меня были данные о клиентах с пропусками и дублирующимися записями. Задача: очистить эти данные, используя инструменты Excel, и подготовить аналитический вывод. Действия: я импортировал файл в Excel, использовал функции VLOOKUP и IFERROR для поиска и исправления пропусков, применил Power Query для удаления дубликатов по полю ID и преобразования дат. Затем построил сводную таблицу и график оттока по месяцам. Результат: удалось сократить количество записей на [number]%, подготовить чистый набор данных и представить выводы в дашборде, получив положительную оценку преподавателя.",
+          "top_fix": "Укажите конкретные функции Excel и шаги в Power Query, которые вы использовали.",
+          "provider": "groq",
+          "is_mock": false
+        },
+        "created_at": "2026-12-07T18:50:45.320265Z",
+        "follow_up": null,
+        "next_question_id": 10,
+        "progress": {
+          "answered": 2,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      }
+    }
+  ],
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "seconds": 0.02
+    },
+    {
+      "method": "POST",
+      "path": "/resumes",
+      "status": 201,
+      "seconds": 3.02
+    },
+    {
+      "method": "POST",
+      "path": "/sessions",
+      "status": 201,
+      "seconds": 1.54
+    },
+    {
+      "method": "POST",
+      "path": "/questions/2/answers",
+      "status": 201,
+      "seconds": 1.62
+    },
+    {
+      "method": "POST",
+      "path": "/questions/7/answers",
+      "status": 201,
+      "seconds": 1.33
+    },
+    {
+      "method": "POST",
+      "path": "/questions/3/answers",
+      "status": 201,
+      "seconds": 1.1
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/1/finish",
+      "status": 200,
+      "seconds": 0.02
+    },
+    {
+      "method": "POST",
+      "path": "/resumes",
+      "status": 201,
+      "seconds": 1.12
+    },
+    {
+      "method": "POST",
+      "path": "/sessions",
+      "status": 201,
+      "seconds": 2.0
+    },
+    {
+      "method": "POST",
+      "path": "/questions/9/answers",
+      "status": 201,
+      "seconds": 8.59
+    },
+    {
+      "method": "POST",
+      "path": "/questions/15/answers",
+      "status": 201,
+      "seconds": 10.81
+    }
+  ],
+  "checks": [
+    [
+      "en: upload 201",
+      true
+    ],
+    [
+      "en: no personal data in response",
+      true
+    ],
+    [
+      "en: profile has projects",
+      true
+    ],
+    [
+      "en: session 201",
+      true
+    ],
+    [
+      "en: >= 3 of 6 questions from the resume",
+      true
+    ],
+    [
+      "en: no 'our company' in questions",
+      true
+    ],
+    [
+      "en: weak answer scored low (min <= 3)",
+      true
+    ],
+    [
+      "en: follow-up inserted after weak answer",
+      true
+    ],
+    [
+      "en: improved answer adds no new numbers",
+      true
+    ],
+    [
+      "en: improved answer has no Markdown",
+      true
+    ],
+    [
+      "en: follow-up is next and right after parent",
+      false
+    ],
+    [
+      "en: no follow-up of a follow-up",
+      true
+    ],
+    [
+      "en: follow-up answer scores higher than the weak one",
+      true
+    ],
+    [
+      "en: improved answer (follow-up) adds no new numbers",
+      true
+    ],
+    [
+      "en: strong answer gets no follow-up or scores >= 4",
+      false
+    ],
+    [
+      "en: finish 200",
+      true
+    ],
+    [
+      "ru: upload 201",
+      true
+    ],
+    [
+      "ru: no personal data in response",
+      true
+    ],
+    [
+      "ru: profile has projects",
+      true
+    ],
+    [
+      "ru: session 201",
+      true
+    ],
+    [
+      "ru: >= 3 of 6 questions from the resume",
+      true
+    ],
+    [
+      "ru: no 'our company' in questions",
+      true
+    ],
+    [
+      "ru: weak answer scored low (min <= 3)",
+      true
+    ],
+    [
+      "ru: follow-up inserted after weak answer",
+      true
+    ],
+    [
+      "ru: improved answer adds no new numbers",
+      true
+    ],
+    [
+      "ru: improved answer has no Markdown",
+      true
+    ],
+    [
+      "ru: follow-up is next and right after parent",
+      true
+    ],
+    [
+      "ru: no follow-up of a follow-up",
+      true
+    ],
+    [
+      "ru: follow-up answer scores higher than the weak one",
+      true
+    ],
+    [
+      "ru: improved answer (follow-up) adds no new numbers",
+      true
+    ]
+  ]
+}

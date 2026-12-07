@@ -1,0 +1,58 @@
+$ python api_scenario.py   (uvicorn on Groq, temporary DB, fictional answers)
+GET /health -> 200 (0.01 s)
+   {'status': 'ok', 'llm_provider': 'groq', 'is_mock': False, 'llm_ready': True, 'detail': None}
+waiting 45 s so the per-minute token window from the previous check resets
+
+===== EN data_analyst intern
+POST /sessions -> 201 (2.31 s)
+   provider=groq is_mock=False questions=6
+   Q1 [behavioral] Tell me about a time when you had to learn a new data analysis tool quickly to complete a project. What was the situation, what actions did you take, and what was the result?
+   Q2 [technical] Explain the difference between a LEFT JOIN and an INNER JOIN in SQL, and give an example of when you would use each.
+   Q3 [behavioral] Describe a situation where you received ambiguous data requirements. How did you clarify them and ensure the analysis met stakeholder expectations?
+   Q4 [technical] You have a dataset with missing values in several columns. What techniques would you use to handle these missing values, and how would you decide which method is appropriate?
+   Q5 [situational] Imagine you are given a large CSV file containing sales data for the past year, and your manager asks for a quick insight on monthly revenue trends. Outline the steps you would take to deliver this insight within a tight deadline.
+   Q6 [motivation] What interests you most about a data analyst internship, and how does this role align with your long‑term career goals?
+POST /questions/1/answers -> 201 (1.46 s)
+   A1: R4 S5 Sp4 avg 4.33 provider=groq
+       feedback: You answered the question directly and followed a clear STAR flow, which is great. You mentioned the tools (pandas, Tableau) and gave some numbers, showing concrete work. However, the answer lacks depth about the learning process—how quickly you picked up the new tool and any challenges you faced. Adding more detail about your self‑learning steps and the timeline would make it stronger.
+       top_fix: Explain the specific steps you took to learn the new tool quickly and the timeframe involved.
+       improved_answer: **Situation:** In my final semester, my team was tasked with analyzing a fictional sales dataset of about 5,000 rows to investigate a sudden increase in product returns. **Task:** I needed to quickly learn Tableau, a tool I had never used before, to create a visual dashboard that could communicate o…
+POST /questions/2/answers -> 201 (1.18 s)
+   A2: R2 S1 Sp1 avg 1.33 provider=groq
+       feedback: You identified that joins are used to combine tables, which shows basic awareness, but you did not explain the difference between LEFT and INNER joins or provide any example. The response lacks any structured narrative and contains no concrete details, tools, or outcomes.
+       top_fix: Explain the core difference between LEFT and INNER joins and give a concrete usage example.
+POST /sessions/1/finish -> 200 (0.05 s)
+   summary: overall 2.83 averages {'relevance': 3.0, 'structure': 3.0, 'specificity': 2.5} weakest=specificity fixes=['Explain the core difference between LEFT and INNER joins and give a concrete usage example.', 'Explain the specific steps you took to learn the new tool quickly and the timeframe involved.']
+POST /questions/1/answers -> 409 (0.01 s)
+   answer after finish -> 409 {'detail': 'session already finished'}
+GET /sessions/1 -> 200 (0.01 s)
+   reread: status finished answered 2
+
+===== RU python_developer junior
+POST /sessions -> 201 (1.84 s)
+   provider=groq is_mock=False questions=6
+   Q1 [behavioral] Расскажите о случае, когда вам пришлось быстро изучить новую библиотеку Python для выполнения задачи в проекте. Как вы подошли к обучению и какой результат получили?
+   Q2 [technical] Объясните разницу между списком и кортежем в Python. Когда предпочтительно использовать каждый из этих типов?
+   Q3 [technical] Как работает механизм управления памятью в CPython? Опишите роль счётчика ссылок и сборщика мусора.
+   Q4 [situational] Представьте, что ваш код вызывает исключение `KeyError` в продакшн‑сервисе, и вы получаете жалобы от пользователей. Какие шаги вы предпримете, чтобы быстро локализовать и исправить проблему?
+   Q5 [behavioral] Опишите ситуацию, когда вам пришлось работать в команде над проектом с использованием системы контроля версий Git, и возник конфликт при слиянии. Как вы его разрешили и чему научились?
+   Q6 [motivation] Что вас привлекает в работе Python‑разработчиком именно в нашей компании, и какие навыки вы хотите развивать в ближайший год?
+POST /questions/7/answers -> 201 (1.62 s)
+   A1: R1 S1 Sp2 avg 1.33 provider=groq
+       feedback: Ответ не касается вопроса о быстром изучении новой библиотеки, а описывает оптимизацию API. Нет чёткой структуры STAR и отсутствуют детали о процессе обучения. Нужно сфокусироваться на том, как вы изучали библиотеку, какие ресурсы использовали и какой результат получили.
+       top_fix: Сосредоточьтесь на описании процесса изучения новой библиотеки и его результата.
+       improved_answer: Ситуация: На стажировке в вымышленной компании мне поручили добавить в проект новую библиотеку pandas для обработки больших CSV‑файлов, с которой я не был знаком. Задача: быстро освоить pandas и реализовать скрипт, который преобразует данные и загружает их в базу. Действия: я изучил официальную доку…
+POST /questions/8/answers -> 201 (1.09 s)
+   A2: R1 S1 Sp1 avg 1.0 provider=groq
+       feedback: Ответ не содержит объяснения различий между списком и кортежем, а также не описывает ситуации их применения. Нет структуры STAR и отсутствуют конкретные детали о вашем опыте. Нужно дать чёткое сравнение и привести пример из практики.
+       top_fix: Сразу дайте чёткое сравнение списка и кортежа и объясните, в каких ситуациях каждый из них предпочтителен.
+POST /sessions/2/finish -> 200 (0.03 s)
+   summary: overall 1.17 averages {'relevance': 1.0, 'structure': 1.0, 'specificity': 1.5} weakest=relevance fixes=['Сразу дайте чёткое сравнение списка и кортежа и объясните, в каких ситуациях каждый из них предпочтителен.', 'Сосредоточьтесь на описании процесса изучения новой библиотеки и его результата.']
+POST /questions/7/answers -> 409 (0.01 s)
+   answer after finish -> 409 {'detail': 'session already finished'}
+GET /sessions/2 -> 200 (0.01 s)
+   reread: status finished answered 2
+GET /sessions -> 200 (0.02 s)
+   history: [(2, 'python_developer', 'finished', 1.17, 'groq'), (1, 'data_analyst', 'finished', 2.83, 'groq')]
+
+HTTP latency (client side): {'create_session': [2.31, 1.84], 'answer': [1.46, 1.18, 1.62, 1.09]}

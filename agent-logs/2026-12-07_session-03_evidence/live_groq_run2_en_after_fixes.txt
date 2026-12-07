@@ -1,0 +1,56 @@
+health: {'status': 'ok', 'llm_provider': 'groq', 'is_mock': False, 'llm_ready': True, 'detail': None}
+
+=== EN resume ===
+  [PASS] en: upload 201
+  pii_found: ['email', 'link', 'date', 'phone', 'labeled_field', 'name']
+  masked_preview: [NAME] | Python Backend Developer — Intern | Email: [REDACTED] | GitHub: [REDACTED] | Date of birth: [REDACTED] | Address: [REDACTED] |  | SUMMARY | Third-year computer science student who likes building reliable APIs. |  | SKILLS | Python, FastAPI, PostgreSQL, SQLAlchemy, Docker, Git, pytest, Redis |  | PROJECTS | - Campus Events Bot: Telegram bot for student club event registration (Python, aiogram, PostgreSQL). Sole | devel
+  profile: {"skills": ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Docker", "Git", "pytest", "Redis"], "projects": [{"name": "Campus Events Bot", "stack": ["Python", "aiogram", "PostgreSQL"], "summary": "Telegram bot for student club event registration.", "own_role": "Sole developer"}, {"name": "Library API", "stack": ["FastAPI", "SQLAlchemy", "Docker"], "summary": "REST API for a university library catalogue.", "own_role": "Developer"}], "experience_level_hint": "intern"}
+  [PASS] en: no personal data in response
+  [PASS] en: profile has projects
+  [PASS] en: session 201
+  questions:
+   1. [technical/resume/Library API] Can you explain how you used SQLAlchemy in the Library API project to interact with PostgreSQL?
+   2. [behavioral/resume/Campus Events Bot] Describe a time while developing the Campus Events Bot when you encountered a bug that prevented event registrations; what was the issue, how did you resolve it, and what did you learn?
+   3. [technical/resume/Library API] What steps did you take to containerize the Library API with Docker, and how did you verify that the container worked correctly?
+   4. [situational/general/None] If you were asked to add a new feature to the Campus Events Bot that sends reminder messages to users 24 hours before an event, how would you design and implement it?
+   5. [behavioral/general/None] Tell me about a situation where you had to collaborate with others (e.g., classmates) to integrate a new library or tool into a Python project; what was your role and how did you ensure the integration succeeded?
+   6. [motivation/general/None] What interests you most about working as a Python developer intern, and how do you see this role helping you grow your skills?
+  [PASS] en: >= 3 of 6 questions from the resume
+  [PASS] en: no 'our company' in questions
+
+  Q (weak, resume, Library API): Can you explain how you used SQLAlchemy in the Library API project to interact with PostgreSQL?
+  A: I made it with Python and it worked fine.
+  scores R/S/Sp = 1/1/1  avg 1.0
+  feedback: Your response is extremely brief and does not address how you used SQLAlchemy with PostgreSQL in the Library API project. It lacks any description of the situation, your specific actions, tools used, or results achieved. There is no structure to show context, approach, or outcome, and no concrete details to demonstrate your experience. You need to elaborate on the technical steps and impact of your work.
+  improved: In the Library API project, the situation was that we needed a reliable way to store and query book and user data in PostgreSQL. My task was to integrate an ORM to simplify database interactions. I chose SQLAlchemy as the tool and set up the engine to connect to the PostgreSQL instance, defined [tables and constraints you created] using declarative models, and wrote [functions you used] for CRUD operations. As a result, the API could efficiently handle requests, and we observed [result] improvement in query performance and code maintainability.
+  top_fix: Provide concrete details about your use of SQLAlchemy, including models, queries, and outcomes.
+  follow_up: Can you describe the specific SQLAlchemy models and queries you implemented for the Library API?
+  [PASS] en: weak answer scored low (min <= 3)
+  [PASS] en: follow-up inserted after weak answer
+  [PASS] en: improved answer adds no new numbers
+  [PASS] en: improved answer has no Markdown
+  [PASS] en: follow-up is next and right after parent
+
+  Q (follow-up, follow_up, Library API): Can you describe the specific SQLAlchemy models and queries you implemented for the Library API?
+  A: I was the only developer. I wrote the registration handlers in aiogram and stored events and sign-ups in PostgreSQL. The hard part was duplicate sign-ups when students pressed the button twice, so I added a unique constraint and a check in the handler. About 300 students used it and organisers stopped collecting names by hand.
+  scores R/S/Sp = 2/1/2  avg 1.67
+  feedback: Your answer describes a registration handler and a unique constraint, but it does not address the SQLAlchemy models or queries for the Library API. The response lacks a clear STAR structure and provides few concrete details about the implementation. You need to focus on the specific models, fields, relationships, and the actual queries you wrote.
+  improved: Situation: In the Library API project I was the sole developer responsible for data persistence. Task: I needed to design SQLAlchemy models for books, authors, and loans and implement queries to retrieve available books and user loan history. Action: I created [SQLAlchemy model classes for Book, Author, Loan] with appropriate columns and relationships, added indexes and a foreign key constraint, and wrote queries using session.query() to filter books by availability and to join loans with users. Result: The API returned correct data for all endpoints, handling [number] requests per day without errors.
+  top_fix: Describe the exact SQLAlchemy models and the queries you wrote for the Library API.
+  follow_up: None
+  [PASS] en: no follow-up of a follow-up
+  [PASS] en: follow-up answer scores higher than the weak one
+  [PASS] en: improved answer (follow-up) adds no new numbers
+
+  Q (strong, resume, Library API): Can you explain how you used SQLAlchemy in the Library API project to interact with PostgreSQL?
+  A: In the Library API project my task was to build the catalogue endpoints for a university library. I designed the models with SQLAlchemy, wrote the FastAPI endpoints for search and loans, and packaged it with Docker so the team could run it the same way. I also wrote the pytest suite, which caught a bug in the loan return logic before the demo. As a result the API worked in the demo without errors and I learned how to structure tests around the database.
+  scores R/S/Sp = 3/3/2  avg 2.67
+  feedback: You identified the overall task and mentioned using SQLAlchemy and FastAPI, which shows you understand the project context. However, you did not describe the specific way you interacted with PostgreSQL, such as session handling, query patterns, or migrations. The result statement is vague and lacks measurable impact. Adding concrete details about your actions and outcomes would strengthen your answer.
+  improved: Situation: In the Library API project I needed to provide catalogue endpoints that accessed a PostgreSQL database. Task: My responsibility was to model the library data and implement database operations using SQLAlchemy. Action: I defined [SQLAlchemy models for books, authors, and loans] and configured a PostgreSQL engine with connection string [connection details]. I used session management to query and update records, wrote CRUD functions like [function names], and integrated them into FastAPI routes for search and loan management. I also added Alembic migrations to keep the schema in sync. Result: The endpoints returned correct data during the demo, and the pytest suite caught a loan return bug before release, ensuring a stable API for the team.
+  top_fix: Add concrete details about how you used SQLAlchemy to query and modify PostgreSQL data.
+  follow_up: None
+  [PASS] en: detailed answer scores higher than the weak one
+  [PASS] en: finish 200
+  summary: {"answered": 2, "total_questions": 7, "averages": {"relevance": 2.5, "structure": 2.0, "specificity": 2.0}, "overall": 2.17, "strongest_criterion": "relevance", "weakest_criterion": "structure", "priority_fixes": ["Describe the exact SQLAlchemy models and the queries you wrote for the Library API.", "Add concrete details about how you used SQLAlchemy to query and modify PostgreSQL data."], "best_question_id": 1, "weakest_question_id": 7}
+
+16/16 checks passed; 7 HTTP calls

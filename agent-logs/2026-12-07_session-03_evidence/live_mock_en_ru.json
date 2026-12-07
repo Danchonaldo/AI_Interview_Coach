@@ -1,0 +1,670 @@
+{
+  "health": {
+    "status": "ok",
+    "llm_provider": "mock",
+    "is_mock": true,
+    "llm_ready": true,
+    "detail": null
+  },
+  "resume_en": {
+    "id": 1,
+    "created_at": "2026-12-07T18:49:49.870544Z",
+    "language": "en",
+    "pages": 1,
+    "char_count": 630,
+    "pii_found": [
+      "email",
+      "link",
+      "date",
+      "phone",
+      "labeled_field",
+      "name"
+    ],
+    "masked_preview": "[NAME]\nPython Backend Developer — Intern\nEmail: [REDACTED]\nGitHub: [REDACTED]\nDate of birth: [REDACTED]\nAddress: [REDACTED]\n\nSUMMARY\nThird-year computer science student who likes building reliable APIs.\n\nSKILLS\nPython, FastAPI, PostgreSQL, SQLAlchemy, Docker, Git, pytest, Redis\n\nPROJECTS\n- Campus Events Bot: Telegram bot for student club event registration (Python, aiogram, PostgreSQL). Sole\ndeveloper, about 300 users.\n- Library API: REST API for a university library catalogue (FastAPI, SQLAlchemy, Docker). Wrote the\nendpoints and the pytest suite.\n\nEDUCATION\nBSc Computer Science (in progress)",
+    "profile": {
+      "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Docker",
+        "Git",
+        "pytest",
+        "Redis",
+        "REST",
+        "aiogram"
+      ],
+      "projects": [
+        {
+          "name": "Campus Events Bot",
+          "stack": [
+            "Python",
+            "aiogram",
+            "PostgreSQL"
+          ],
+          "summary": "Telegram bot for student club event registration",
+          "own_role": "sole developer"
+        },
+        {
+          "name": "Library API",
+          "stack": [
+            "FastAPI",
+            "SQLAlchemy",
+            "Docker"
+          ],
+          "summary": "REST API for a university library catalogue",
+          "own_role": ""
+        }
+      ],
+      "experience_level_hint": "intern"
+    },
+    "provider": "mock",
+    "is_mock": true
+  },
+  "session_en": {
+    "questions": [
+      {
+        "id": 1,
+        "position": 1,
+        "text": "Tell me about your project \"Campus Events Bot\": what was your own role and what did you build yourself?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Campus Events Bot",
+        "answer": null
+      },
+      {
+        "id": 2,
+        "position": 2,
+        "text": "Tell me about your project \"Library API\": what was your own role and what did you build yourself?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Library API",
+        "answer": null
+      },
+      {
+        "id": 3,
+        "position": 3,
+        "text": "You list Python in your CV. Describe a concrete task where you used it and what was difficult.",
+        "category": "technical",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 4,
+        "position": 4,
+        "text": "Tell me about a Python project you built. What problem did it solve and what was your part?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 5,
+        "position": 5,
+        "text": "What is the difference between a list and a tuple in Python, and when would you choose each?",
+        "category": "technical",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 6,
+        "position": 6,
+        "text": "Your API endpoint became slow after a recent change. How do you find the cause?",
+        "category": "situational",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      }
+    ]
+  },
+  "summary_en": {
+    "answered": 3,
+    "total_questions": 7,
+    "averages": {
+      "relevance": 3.0,
+      "structure": 2.0,
+      "specificity": 2.67
+    },
+    "overall": 2.56,
+    "strongest_criterion": "relevance",
+    "weakest_criterion": "structure",
+    "priority_fixes": [
+      "Add the situation to your answer."
+    ],
+    "best_question_id": 2,
+    "weakest_question_id": 1
+  },
+  "dialogue_en": [
+    {
+      "question": {
+        "id": 1,
+        "position": 1,
+        "text": "Tell me about your project \"Campus Events Bot\": what was your own role and what did you build yourself?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Campus Events Bot",
+        "answer": null
+      },
+      "answer": "I made it with Python and it worked fine.",
+      "result": {
+        "id": 1,
+        "question_id": 1,
+        "text": "I made it with Python and it worked fine.",
+        "evaluation": {
+          "relevance": 1,
+          "structure": 1,
+          "specificity": 1,
+          "average": 1.0,
+          "feedback": "[MOCK evaluation, not AI] Your answer has 9 words. Missing STAR elements: situation, task, result. Add concrete numbers.",
+          "improved_answer": "[MOCK template] Situation: [where and when]. Task: [what needed to be done]. Action: I [specific steps and tools]. Result: [measurable outcome, e.g. +[number]%] and [what I learned].",
+          "top_fix": "Add the situation to your answer.",
+          "provider": "mock",
+          "is_mock": true
+        },
+        "created_at": "2026-12-07T18:49:49.948142Z",
+        "follow_up": {
+          "id": 7,
+          "position": 2,
+          "text": "What exactly did you do yourself, which tool did you use, and what was the result in numbers?",
+          "category": "behavioral",
+          "kind": "follow_up",
+          "parent_question_id": 1,
+          "source": "follow_up",
+          "project_ref": "Campus Events Bot",
+          "answer": null
+        },
+        "next_question_id": 7,
+        "progress": {
+          "answered": 1,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      }
+    },
+    {
+      "question": {
+        "id": 7,
+        "position": 2,
+        "text": "What exactly did you do yourself, which tool did you use, and what was the result in numbers?",
+        "category": "behavioral",
+        "kind": "follow_up",
+        "parent_question_id": 1,
+        "source": "follow_up",
+        "project_ref": "Campus Events Bot",
+        "answer": null
+      },
+      "answer": "I was the only developer. I wrote the registration handlers in aiogram and stored events and sign-ups in PostgreSQL. The hard part was duplicate sign-ups when students pressed the button twice, so I added a unique constraint and a check in the handler. About 300 students used it and organisers stopped collecting names by hand.",
+      "result": {
+        "id": 2,
+        "question_id": 7,
+        "text": "I was the only developer. I wrote the registration handlers in aiogram and stored events and sign-ups in PostgreSQL. The hard part was duplicate sign-ups when students pressed the button twice, so I added a unique constraint and a check in the handler. About 300 students used it and organisers stopped collecting names by hand.",
+        "evaluation": {
+          "relevance": 3,
+          "structure": 1,
+          "specificity": 4,
+          "average": 2.67,
+          "feedback": "[MOCK evaluation, not AI] Your answer has 57 words. Missing STAR elements: situation, task, result. Good use of concrete numbers.",
+          "improved_answer": "[MOCK template] Situation: [where and when]. Task: [what needed to be done]. Action: I [specific steps and tools]. Result: [measurable outcome, e.g. +[number]%] and [what I learned].",
+          "top_fix": "Add the situation to your answer.",
+          "provider": "mock",
+          "is_mock": true
+        },
+        "created_at": "2026-12-07T18:49:49.989457Z",
+        "follow_up": null,
+        "next_question_id": 2,
+        "progress": {
+          "answered": 2,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      }
+    },
+    {
+      "question": {
+        "id": 2,
+        "position": 2,
+        "text": "Tell me about your project \"Library API\": what was your own role and what did you build yourself?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Library API",
+        "answer": null
+      },
+      "answer": "In the Library API project my task was to build the catalogue endpoints for a university library. I designed the models with SQLAlchemy, wrote the FastAPI endpoints for search and loans, and packaged it with Docker so the team could run it the same way. I also wrote the pytest suite, which caught a bug in the loan return logic before the demo. As a result the API worked in the demo without errors and I learned how to structure tests around the database.",
+      "result": {
+        "id": 3,
+        "question_id": 2,
+        "text": "In the Library API project my task was to build the catalogue endpoints for a university library. I designed the models with SQLAlchemy, wrote the FastAPI endpoints for search and loans, and packaged it with Docker so the team could run it the same way. I also wrote the pytest suite, which caught a bug in the loan return logic before the demo. As a result the API worked in the demo without errors and I learned how to structure tests around the database.",
+        "evaluation": {
+          "relevance": 5,
+          "structure": 4,
+          "specificity": 3,
+          "average": 4.0,
+          "feedback": "[MOCK evaluation, not AI] Your answer has 84 words. Missing STAR elements: situation. Add concrete numbers.",
+          "improved_answer": "[MOCK template] Situation: [where and when]. Task: [what needed to be done]. Action: I [specific steps and tools]. Result: [measurable outcome, e.g. +[number]%] and [what I learned].",
+          "top_fix": "Add the situation to your answer.",
+          "provider": "mock",
+          "is_mock": true
+        },
+        "created_at": "2026-12-07T18:49:50.018156Z",
+        "follow_up": null,
+        "next_question_id": 3,
+        "progress": {
+          "answered": 3,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      }
+    }
+  ],
+  "resume_ru": {
+    "id": 2,
+    "created_at": "2026-12-07T18:49:50.111336Z",
+    "language": "ru",
+    "pages": 1,
+    "char_count": 491,
+    "pii_found": [
+      "email",
+      "link",
+      "date",
+      "id_number",
+      "phone",
+      "labeled_field",
+      "name"
+    ],
+    "masked_preview": "[NAME]\nАналитик данных — стажёр\nПочта: [REDACTED]\nTelegram: [REDACTED]\nДата рождения: [REDACTED]\nИИН: [REDACTED]\n\nНАВЫКИ\nSQL, Python, pandas, Power BI, Excel, A/B-тесты\n\nПРОЕКТЫ\n- Анализ оттока клиентов: учебный проект, модель оттока на pandas и дашборд в Power BI для\nвымышленного онлайн-сервиса.\n- Дашборд продаж кофейни: SQL-запросы к PostgreSQL и визуализация выручки по дням недели в\nPower BI.\n\nОБРАЗОВАНИЕ\nБакалавриат «Прикладная информатика» (3 курс), Примерный университет, 2022-2026",
+    "profile": {
+      "skills": [
+        "Python",
+        "PostgreSQL",
+        "SQL",
+        "pandas",
+        "Power BI",
+        "Excel",
+        "A/B"
+      ],
+      "projects": [
+        {
+          "name": "Анализ оттока клиентов",
+          "stack": [],
+          "summary": "учебный проект, модель оттока на pandas и дашборд в Power BI для вымышленного онлайн-сервиса",
+          "own_role": ""
+        },
+        {
+          "name": "Дашборд продаж кофейни",
+          "stack": [],
+          "summary": "SQL-запросы к PostgreSQL и визуализация выручки по дням недели в Power BI",
+          "own_role": ""
+        }
+      ],
+      "experience_level_hint": "intern"
+    },
+    "provider": "mock",
+    "is_mock": true
+  },
+  "session_ru": {
+    "questions": [
+      {
+        "id": 8,
+        "position": 1,
+        "text": "Расскажите о проекте «Анализ оттока клиентов»: какой была ваша роль и что именно вы сделали сами?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Анализ оттока клиентов",
+        "answer": null
+      },
+      {
+        "id": 9,
+        "position": 2,
+        "text": "Расскажите о проекте «Дашборд продаж кофейни»: какой была ваша роль и что именно вы сделали сами?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Дашборд продаж кофейни",
+        "answer": null
+      },
+      {
+        "id": 10,
+        "position": 3,
+        "text": "В резюме указан навык Python. Опишите конкретную задачу, где вы его применяли, и что было сложным.",
+        "category": "technical",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 11,
+        "position": 4,
+        "text": "Расскажите о случае, когда вы нашли неожиданный инсайт в данных. Что вы с ним сделали?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 12,
+        "position": 5,
+        "text": "Объясните разницу между LEFT JOIN и INNER JOIN. Когда вы используете каждый из них?",
+        "category": "technical",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 13,
+        "position": 6,
+        "text": "Заказчик говорит, что цифры в вашем дашборде не совпадают с его таблицей. Ваши действия?",
+        "category": "situational",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      }
+    ]
+  },
+  "dialogue_ru": [
+    {
+      "question": {
+        "id": 8,
+        "position": 1,
+        "text": "Расскажите о проекте «Анализ оттока клиентов»: какой была ваша роль и что именно вы сделали сами?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Анализ оттока клиентов",
+        "answer": null
+      },
+      "answer": "Я делал анализ в pandas, всё получилось.",
+      "result": {
+        "id": 4,
+        "question_id": 8,
+        "text": "Я делал анализ в pandas, всё получилось.",
+        "evaluation": {
+          "relevance": 2,
+          "structure": 1,
+          "specificity": 1,
+          "average": 1.33,
+          "feedback": "[MOCK-оценка, не ИИ] Ответ содержит 7 слов. Не хватает элементов STAR: ситуация, задача, результат. Добавьте конкретные цифры.",
+          "improved_answer": "[MOCK-шаблон] Ситуация: [где и когда]. Задача: [что нужно было сделать]. Действия: я [конкретные шаги и инструменты]. Результат: [измеримый итог, например +[число]%] и [чему я научился].",
+          "top_fix": "Добавьте ситуация в ответ.",
+          "provider": "mock",
+          "is_mock": true
+        },
+        "created_at": "2026-12-07T18:49:50.159806Z",
+        "follow_up": {
+          "id": 14,
+          "position": 2,
+          "text": "Что именно вы сделали сами, какой инструмент использовали и какой получился результат в цифрах?",
+          "category": "behavioral",
+          "kind": "follow_up",
+          "parent_question_id": 8,
+          "source": "follow_up",
+          "project_ref": "Анализ оттока клиентов",
+          "answer": null
+        },
+        "next_question_id": 14,
+        "progress": {
+          "answered": 1,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      }
+    },
+    {
+      "question": {
+        "id": 14,
+        "position": 2,
+        "text": "Что именно вы сделали сами, какой инструмент использовали и какой получился результат в цифрах?",
+        "category": "behavioral",
+        "kind": "follow_up",
+        "parent_question_id": 8,
+        "source": "follow_up",
+        "project_ref": "Анализ оттока клиентов",
+        "answer": null
+      },
+      "answer": "Я сам загрузил учебные данные, почистил пропуски и посчитал отток по месяцам в pandas. Сложность была в том, что часть клиентов дублировалась, поэтому я убрал дубликаты по ID. Потом я сделал дашборд в Power BI с графиком оттока по сегментам, и на защите проекта преподаватель отметил, что выводы понятны.",
+      "result": {
+        "id": 5,
+        "question_id": 14,
+        "text": "Я сам загрузил учебные данные, почистил пропуски и посчитал отток по месяцам в pandas. Сложность была в том, что часть клиентов дублировалась, поэтому я убрал дубликаты по ID. Потом я сделал дашборд в Power BI с графиком оттока по сегментам, и на защите проекта преподаватель отметил, что выводы понятны.",
+        "evaluation": {
+          "relevance": 3,
+          "structure": 1,
+          "specificity": 2,
+          "average": 2.0,
+          "feedback": "[MOCK-оценка, не ИИ] Ответ содержит 49 слов. Не хватает элементов STAR: ситуация, задача, результат. Добавьте конкретные цифры.",
+          "improved_answer": "[MOCK-шаблон] Ситуация: [где и когда]. Задача: [что нужно было сделать]. Действия: я [конкретные шаги и инструменты]. Результат: [измеримый итог, например +[число]%] и [чему я научился].",
+          "top_fix": "Добавьте ситуация в ответ.",
+          "provider": "mock",
+          "is_mock": true
+        },
+        "created_at": "2026-12-07T18:49:50.190926Z",
+        "follow_up": null,
+        "next_question_id": 9,
+        "progress": {
+          "answered": 2,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      }
+    }
+  ],
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "seconds": 0.02
+    },
+    {
+      "method": "POST",
+      "path": "/resumes",
+      "status": 201,
+      "seconds": 0.8
+    },
+    {
+      "method": "POST",
+      "path": "/sessions",
+      "status": 201,
+      "seconds": 0.04
+    },
+    {
+      "method": "POST",
+      "path": "/questions/1/answers",
+      "status": 201,
+      "seconds": 0.04
+    },
+    {
+      "method": "POST",
+      "path": "/questions/7/answers",
+      "status": 201,
+      "seconds": 0.03
+    },
+    {
+      "method": "POST",
+      "path": "/questions/2/answers",
+      "status": 201,
+      "seconds": 0.05
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/1/finish",
+      "status": 200,
+      "seconds": 0.03
+    },
+    {
+      "method": "POST",
+      "path": "/resumes",
+      "status": 201,
+      "seconds": 0.03
+    },
+    {
+      "method": "POST",
+      "path": "/sessions",
+      "status": 201,
+      "seconds": 0.03
+    },
+    {
+      "method": "POST",
+      "path": "/questions/8/answers",
+      "status": 201,
+      "seconds": 0.03
+    },
+    {
+      "method": "POST",
+      "path": "/questions/14/answers",
+      "status": 201,
+      "seconds": 0.03
+    }
+  ],
+  "checks": [
+    [
+      "en: upload 201",
+      true
+    ],
+    [
+      "en: no personal data in response",
+      true
+    ],
+    [
+      "en: profile has projects",
+      true
+    ],
+    [
+      "en: session 201",
+      true
+    ],
+    [
+      "en: >= 3 of 6 questions from the resume",
+      true
+    ],
+    [
+      "en: no 'our company' in questions",
+      true
+    ],
+    [
+      "en: weak answer scored low (min <= 3)",
+      true
+    ],
+    [
+      "en: follow-up inserted after weak answer",
+      true
+    ],
+    [
+      "en: improved answer adds no new numbers",
+      true
+    ],
+    [
+      "en: improved answer has no Markdown",
+      true
+    ],
+    [
+      "en: follow-up is next and right after parent",
+      true
+    ],
+    [
+      "en: no follow-up of a follow-up",
+      true
+    ],
+    [
+      "en: follow-up answer scores higher than the weak one",
+      true
+    ],
+    [
+      "en: improved answer (follow-up) adds no new numbers",
+      true
+    ],
+    [
+      "en: strong answer gets no follow-up or scores >= 4",
+      true
+    ],
+    [
+      "en: finish 200",
+      true
+    ],
+    [
+      "ru: upload 201",
+      true
+    ],
+    [
+      "ru: no personal data in response",
+      true
+    ],
+    [
+      "ru: profile has projects",
+      true
+    ],
+    [
+      "ru: session 201",
+      true
+    ],
+    [
+      "ru: >= 3 of 6 questions from the resume",
+      true
+    ],
+    [
+      "ru: no 'our company' in questions",
+      true
+    ],
+    [
+      "ru: weak answer scored low (min <= 3)",
+      true
+    ],
+    [
+      "ru: follow-up inserted after weak answer",
+      true
+    ],
+    [
+      "ru: improved answer adds no new numbers",
+      true
+    ],
+    [
+      "ru: improved answer has no Markdown",
+      true
+    ],
+    [
+      "ru: follow-up is next and right after parent",
+      true
+    ],
+    [
+      "ru: no follow-up of a follow-up",
+      true
+    ],
+    [
+      "ru: follow-up answer scores higher than the weak one",
+      true
+    ],
+    [
+      "ru: improved answer (follow-up) adds no new numbers",
+      true
+    ]
+  ]
+}

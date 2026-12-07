@@ -38,6 +38,77 @@ Engineering decisions log. Newest at the bottom. Format: context → decision �
 - Pushing from the agent's cloud workspace initially failed because no GitHub account was linked to the agent (`add_repo: link your GitHub account…`); see the checkpoint file for how the commit was published.
 - No incorrect code was committed during this session that later had to be reverted; all 22 backend tests passed on their first run. (Recorded so later sessions can compare.)
 
+## D7 — Concept v2 approved (2026-12-07)
+- **Context:** the team narrowed the audience to IT students and approved resume-based questions,
+  adaptive follow-ups, voice, training/simulation modes, progress chart, four IT professions, the
+  existing stack and a **$0 API budget**. Plan: [PLAN.md](PLAN.md) v2.1, design:
+  [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), contract draft: [docs/API_CONTRACT.md](docs/API_CONTRACT.md).
+- **Decision:** keep the v1 architecture and rubric; extend additively. The existing SQLite DB is
+  never reset automatically (additive migration with a backup, see ARCHITECTURE §5).
+
+## D8 — Groq as the real provider (2026-12-07)
+- **Context:** $0 budget; no Anthropic/OpenAI key. The 2026-12-07 audit also showed the Anthropic
+  provider fails on every call with the pinned SDK (`messages.create` has no `temperature` argument).
+- **Decision:** `GroqProvider` in `llm.py`, using the already-pinned `openai` SDK against
+  `https://api.groq.com/openai/v1` (no new dependency). Config: `GROQ_API_KEY`, `GROQ_MODEL`
+  (default `openai/gpt-oss-120b`, production model with strict structured outputs).
+  Output constrained with `response_format` JSON schema (`strict: true`), then validated with Pydantic
+  as before; `reasoning_effort=low` to save tokens; `temperature=0` (Groq maps it to 1e-8).
+  Anthropic/OpenAI/mock providers are kept unchanged (Anthropic bug documented, not fixed: not used).
+- **Error policy:** only bad output (not JSON, schema violation, truncated, empty, Groq
+  `json_validate_failed`) is retried once with feedback. Rate limits, timeouts, auth and 5xx are not
+  retried by our code (the SDK retries once, `LLM_MAX_RETRIES=1`) and map to 429 / 504 / 503 / 502
+  with a machine `code`. Upstream error texts are never sent to the client (Groq 429 messages
+  contain the organisation id). Placeholder keys from `.env.example` count as "not configured".
+- **Testing:** the real OpenAI SDK runs against an in-memory transport (`httpx2.MockTransport`), so
+  a parameter the installed SDK does not accept fails the tests — the gap that hid the Anthropic bug.
+- **Trade-off:** free-plan token limits (≈ 8k TPM / 200k TPD per model, to be confirmed in the console)
+  cap live usage at a few interviews per day per key.
+
+## D9 — Personalised text interview (2026-12-07)
+- **Resume privacy:** the PDF is read in memory with `pypdf` (no OCR) and never stored. Before any
+  LLM call the text is masked locally (e-mail, phone, links/handles, ID numbers, full dates,
+  labelled personal fields, the name on the first line → placeholders). Only the masked text
+  (≤ 6 000 chars) and the extracted profile are stored. Answers are masked for contacts before grading.
+  Tests and live checks use fictional CVs only.
+- **Personalisation:** `extract_profile` (1 call per upload) → `generate_questions(..., profile)`
+  must return ≥ ceil(n/2) `source: "resume"` questions, otherwise one retry, then 502. Project names
+  the model invents are dropped from `project_ref`.
+- **Follow-ups:** proposed by the grading call (`Evaluation.follow_up`, no extra call — tokens per
+  minute are the binding free-plan limit). The engine decides deterministically: only after a base
+  question, weakest score ≤ 3, no follow-up yet for that question, ≤ `MAX_FOLLOW_UPS` (3) per session,
+  no duplicates. v1 sessions get `max_follow_ups = 0`. Interviews therefore end in ≤ n + 3 questions.
+- **Grounded improved answers:** prompt forbids invented companies/tools/numbers and asks for
+  placeholders; code strips Markdown and replaces numbers absent from the answer and question with
+  `[number]`. Prompt also forbids "our company"/employer names in questions.
+- **Contract change (justified):** `POST /questions/{id}/answers` returns the v1 `AnswerOut` fields at
+  the top level plus `follow_up`, `next_question_id`, `progress`, instead of the draft's nested
+  `{"answer": …}`. Reason: the contract's own backward-compatibility rule and the frozen UI — the v1
+  frontend reads `evaluation` at the top level. `next_question_id` = first unanswered question after
+  the answered one (so an inserted follow-up comes next), wrapping to skipped ones.
+- **Migration:** additive `ALTER TABLE ADD COLUMN` after a file backup, in one explicit SQLite
+  transaction (the Python driver auto-commits DDL otherwise). Found by the test: `str(engine.url)`
+  percent-escapes the path, which silently disabled the backup; fixed with `engine.url.database`.
+- **Not in this step:** UI for upload (design frozen), training/simulation modes, `/meta`, four IT
+  professions, voice, history/progress changes.
+
+## D10 — Training and simulation modes (2026-12-08)
+- **Rule:** `mode` on the session (`training` default; v1 rows migrated to `training`).
+  Simulation stores each evaluation at answer time (follow-ups need it) but no endpoint returns
+  scores, feedback, improved answer, top fix or summary until `finish`; one function
+  (`evaluations_hidden`) decides this for every serialiser. A test walks every GET route.
+- **Re-answer:** allowed in training (replaces the attempt); 409 `REANSWER_NOT_ALLOWED` in
+  simulation, checked before the LLM call (no tokens spent).
+- **Final report:** deterministic summary as before + `recommend()` (1 call, ≤ 3 items with the
+  question ids they are based on; ids not in the session are dropped). Failure of that call never
+  blocks finishing (`recommendations: []`). Stored v1 summaries stay valid (fields have defaults).
+- **Accepted leak:** a follow-up appearing in simulation tells the candidate the answer was weak
+  (weakest score ≤ 3). That is what a real interviewer does; documented in the contract.
+- **Live finding → fix:** for fact-free answers Groq wrote complete invented stories in
+  `improved_answer` (placeholders only for numbers). Prompt now requires a fill-in STAR outline;
+  RU answers had English STAR labels → deterministic `localize_star_labels`.
+- **Contract additions (additive):** `Session.evaluations_hidden`. No breaking change.
+
 ## Deferred (to Dec 13 or later)
 - Live verification with a real API key (blocked: no key configured on Nov 16).
 - Human-labelled dataset and the actual evaluation run.

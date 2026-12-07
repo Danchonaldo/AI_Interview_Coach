@@ -1,0 +1,740 @@
+{
+  "health": {
+    "status": "ok",
+    "llm_provider": "mock",
+    "is_mock": true,
+    "llm_ready": true,
+    "detail": null
+  },
+  "simulation": {
+    "profile": {
+      "skills": [
+        "Python",
+        "PostgreSQL",
+        "SQL",
+        "pandas",
+        "Power BI",
+        "Excel",
+        "A/B"
+      ],
+      "projects": [
+        {
+          "name": "Анализ оттока клиентов",
+          "stack": [],
+          "summary": "учебный проект, модель оттока на pandas и дашборд в Power BI для вымышленного онлайн-сервиса",
+          "own_role": ""
+        },
+        {
+          "name": "Дашборд продаж кофейни",
+          "stack": [],
+          "summary": "SQL-запросы к PostgreSQL и визуализация выручки по дням недели в Power BI",
+          "own_role": ""
+        }
+      ],
+      "experience_level_hint": "intern"
+    },
+    "questions": [
+      {
+        "id": 1,
+        "position": 1,
+        "text": "Расскажите о проекте «Анализ оттока клиентов»: какой была ваша роль и что именно вы сделали сами?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Анализ оттока клиентов",
+        "answer": null
+      },
+      {
+        "id": 2,
+        "position": 2,
+        "text": "Расскажите о проекте «Дашборд продаж кофейни»: какой была ваша роль и что именно вы сделали сами?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": "Дашборд продаж кофейни",
+        "answer": null
+      },
+      {
+        "id": 3,
+        "position": 3,
+        "text": "В резюме указан навык Python. Опишите конкретную задачу, где вы его применяли, и что было сложным.",
+        "category": "technical",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "resume",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 4,
+        "position": 4,
+        "text": "Расскажите о случае, когда вы нашли неожиданный инсайт в данных. Что вы с ним сделали?",
+        "category": "behavioral",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 5,
+        "position": 5,
+        "text": "Объясните разницу между LEFT JOIN и INNER JOIN. Когда вы используете каждый из них?",
+        "category": "technical",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      },
+      {
+        "id": 6,
+        "position": 6,
+        "text": "Заказчик говорит, что цифры в вашем дашборде не совпадают с его таблицей. Ваши действия?",
+        "category": "situational",
+        "kind": "base",
+        "parent_question_id": null,
+        "source": "general",
+        "project_ref": null,
+        "answer": null
+      }
+    ],
+    "dialogue": [
+      {
+        "q": "Расскажите о проекте «Анализ оттока клиентов»: какой была ваша роль и что именно вы сделали сами?",
+        "a": "Не помню точно, вроде делал что-то похожее.",
+        "follow_up": "Что именно вы сделали сами, какой инструмент использовали и какой получился результат в цифрах?",
+        "progress": {
+          "answered": 1,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      },
+      {
+        "q": "Что именно вы сделали сами, какой инструмент использовали и какой получился результат в цифрах?",
+        "a": "Я использовал pandas: удалил дубликаты по ID клиента и заполнил пропуски медианой. Точных цифр по результату не помню.",
+        "follow_up": null,
+        "progress": {
+          "answered": 2,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        },
+        "is_follow_up": true
+      },
+      {
+        "q": "Расскажите о проекте «Дашборд продаж кофейни»: какой была ваша роль и что именно вы сделали сами?",
+        "a": "Не помню точно, вроде делал что-то похожее.",
+        "follow_up": null,
+        "progress": {
+          "answered": 3,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      },
+      {
+        "q": "В резюме указан навык Python. Опишите конкретную задачу, где вы его применяли, и что было сложным.",
+        "a": "Не помню точно, вроде делал что-то похожее.",
+        "follow_up": null,
+        "progress": {
+          "answered": 4,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      },
+      {
+        "q": "Расскажите о случае, когда вы нашли неожиданный инсайт в данных. Что вы с ним сделали?",
+        "a": "Не помню точно, вроде делал что-то похожее.",
+        "follow_up": null,
+        "progress": {
+          "answered": 5,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      },
+      {
+        "q": "Объясните разницу между LEFT JOIN и INNER JOIN. Когда вы используете каждый из них?",
+        "a": "В проекте «Дашборд продаж кофейни» я сам писал SQL-запросы к PostgreSQL: считал выручку по дням недели через GROUP BY и проверял результат на небольшой выборке вручную. Потом вывел график в Power BI. Сложность была в том, что даты хранились строкой, и мне пришлось приводить их к типу date.",
+        "follow_up": null,
+        "progress": {
+          "answered": 6,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      },
+      {
+        "q": "Заказчик говорит, что цифры в вашем дашборде не совпадают с его таблицей. Ваши действия?",
+        "a": "В проекте «Дашборд продаж кофейни» я сам писал SQL-запросы к PostgreSQL: считал выручку по дням недели через GROUP BY и проверял результат на небольшой выборке вручную. Потом вывел график в Power BI. Сложность была в том, что даты хранились строкой, и мне пришлось приводить их к типу date.",
+        "follow_up": null,
+        "progress": {
+          "answered": 7,
+          "total_questions": 7,
+          "follow_ups_used": 1
+        }
+      }
+    ],
+    "final": {
+      "id": 1,
+      "role": "data_analyst",
+      "role_label": "Аналитик данных",
+      "language": "ru",
+      "level": "intern",
+      "status": "finished",
+      "provider": "mock",
+      "is_mock": true,
+      "created_at": "2026-12-07T19:08:17.276745Z",
+      "finished_at": "2026-12-07T19:08:17.712115Z",
+      "mode": "simulation",
+      "evaluations_hidden": false,
+      "resume_id": 1,
+      "max_follow_ups": 3,
+      "follow_ups_used": 1,
+      "current_question_id": null,
+      "questions": [
+        {
+          "id": 1,
+          "position": 1,
+          "text": "Расскажите о проекте «Анализ оттока клиентов»: какой была ваша роль и что именно вы сделали сами?",
+          "category": "behavioral",
+          "kind": "base",
+          "parent_question_id": null,
+          "source": "resume",
+          "project_ref": "Анализ оттока клиентов",
+          "answer": {
+            "id": 1,
+            "question_id": 1,
+            "text": "Не помню точно, вроде делал что-то похожее.",
+            "evaluation": {
+              "relevance": 1,
+              "structure": 1,
+              "specificity": 1,
+              "average": 1.0,
+              "feedback": "[MOCK-оценка, не ИИ] Ответ содержит 8 слов. Не хватает элементов STAR: ситуация, задача, действия, результат. Добавьте конкретные цифры.",
+              "improved_answer": "[MOCK-шаблон] Ситуация: [где и когда]. Задача: [что нужно было сделать]. Действия: я [конкретные шаги и инструменты]. Результат: [измеримый итог, например +[число]%] и [чему я научился].",
+              "top_fix": "Добавьте ситуация в ответ.",
+              "provider": "mock",
+              "is_mock": true
+            },
+            "created_at": "2026-12-07T19:08:17.361934Z"
+          }
+        },
+        {
+          "id": 7,
+          "position": 2,
+          "text": "Что именно вы сделали сами, какой инструмент использовали и какой получился результат в цифрах?",
+          "category": "behavioral",
+          "kind": "follow_up",
+          "parent_question_id": 1,
+          "source": "follow_up",
+          "project_ref": "Анализ оттока клиентов",
+          "answer": {
+            "id": 2,
+            "question_id": 7,
+            "text": "Я использовал pandas: удалил дубликаты по ID клиента и заполнил пропуски медианой. Точных цифр по результату не помню.",
+            "evaluation": {
+              "relevance": 2,
+              "structure": 2,
+              "specificity": 1,
+              "average": 1.67,
+              "feedback": "[MOCK-оценка, не ИИ] Ответ содержит 18 слов. Не хватает элементов STAR: ситуация, задача. Добавьте конкретные цифры.",
+              "improved_answer": "[MOCK-шаблон] Ситуация: [где и когда]. Задача: [что нужно было сделать]. Действия: я [конкретные шаги и инструменты]. Результат: [измеримый итог, например +[число]%] и [чему я научился].",
+              "top_fix": "Добавьте ситуация в ответ.",
+              "provider": "mock",
+              "is_mock": true
+            },
+            "created_at": "2026-12-07T19:08:17.408648Z"
+          }
+        },
+        {
+          "id": 2,
+          "position": 3,
+          "text": "Расскажите о проекте «Дашборд продаж кофейни»: какой была ваша роль и что именно вы сделали сами?",
+          "category": "behavioral",
+          "kind": "base",
+          "parent_question_id": null,
+          "source": "resume",
+          "project_ref": "Дашборд продаж кофейни",
+          "answer": {
+            "id": 3,
+            "question_id": 2,
+            "text": "Не помню точно, вроде делал что-то похожее.",
+            "evaluation": {
+              "relevance": 1,
+              "structure": 1,
+              "specificity": 1,
+              "average": 1.0,
+              "feedback": "[MOCK-оценка, не ИИ] Ответ содержит 8 слов. Не хватает элементов STAR: ситуация, задача, действия, результат. Добавьте конкретные цифры.",
+              "improved_answer": "[MOCK-шаблон] Ситуация: [где и когда]. Задача: [что нужно было сделать]. Действия: я [конкретные шаги и инструменты]. Результат: [измеримый итог, например +[число]%] и [чему я научился].",
+              "top_fix": "Добавьте ситуация в ответ.",
+              "provider": "mock",
+              "is_mock": true
+            },
+            "created_at": "2026-12-07T19:08:17.447950Z"
+          }
+        },
+        {
+          "id": 3,
+          "position": 4,
+          "text": "В резюме указан навык Python. Опишите конкретную задачу, где вы его применяли, и что было сложным.",
+          "category": "technical",
+          "kind": "base",
+          "parent_question_id": null,
+          "source": "resume",
+          "project_ref": null,
+          "answer": {
+            "id": 4,
+            "question_id": 3,
+            "text": "Не помню точно, вроде делал что-то похожее.",
+            "evaluation": {
+              "relevance": 1,
+              "structure": 1,
+              "specificity": 1,
+              "average": 1.0,
+              "feedback": "[MOCK-оценка, не ИИ] Ответ содержит 8 слов. Не хватает элементов STAR: ситуация, задача, действия, результат. Добавьте конкретные цифры.",
+              "improved_answer": "[MOCK-шаблон] Ситуация: [где и когда]. Задача: [что нужно было сделать]. Действия: я [конкретные шаги и инструменты]. Результат: [измеримый итог, например +[число]%] и [чему я научился].",
+              "top_fix": "Добавьте ситуация в ответ.",
+              "provider": "mock",
+              "is_mock": true
+            },
+            "created_at": "2026-12-07T19:08:17.484681Z"
+          }
+        },
+        {
+          "id": 4,
+          "position": 5,
+          "text": "Расскажите о случае, когда вы нашли неожиданный инсайт в данных. Что вы с ним сделали?",
+          "category": "behavioral",
+          "kind": "base",
+          "parent_question_id": null,
+          "source": "general",
+          "project_ref": null,
+          "answer": {
+            "id": 5,
+            "question_id": 4,
+            "text": "Не помню точно, вроде делал что-то похожее.",
+            "evaluation": {
+              "relevance": 1,
+              "structure": 1,
+              "specificity": 1,
+              "average": 1.0,
+              "feedback": "[MOCK-оценка, не ИИ] Ответ содержит 8 слов. Не хватает элементов STAR: ситуация, задача, действия, результат. Добавьте конкретные цифры.",
+              "improved_answer": "[MOCK-шаблон] Ситуация: [где и когда]. Задача: [что нужно было сделать]. Действия: я [конкретные шаги и инструменты]. Результат: [измеримый итог, например +[число]%] и [чему я научился].",
+              "top_fix": "Добавьте ситуация в ответ.",
+              "provider": "mock",
+              "is_mock": true
+            },
+            "created_at": "2026-12-07T19:08:17.523442Z"
+          }
+        },
+        {
+          "id": 5,
+          "position": 6,
+          "text": "Объясните разницу между LEFT JOIN и INNER JOIN. Когда вы используете каждый из них?",
+          "category": "technical",
+          "kind": "base",
+          "parent_question_id": null,
+          "source": "general",
+          "project_ref": null,
+          "answer": {
+            "id": 6,
+            "question_id": 5,
+            "text": "В проекте «Дашборд продаж кофейни» я сам писал SQL-запросы к PostgreSQL: считал выручку по дням недели через GROUP BY и проверял результат на небольшой выборке вручную. Потом вывел график в Power BI. Сложность была в том, что даты хранились строкой, и мне пришлось приводить их к типу date.",
+            "evaluation": {
+              "relevance": 3,
+              "structure": 3,
+              "specificity": 1,
+              "average": 2.33,
+              "feedback": "[MOCK-оценка, не ИИ] Ответ содержит 49 слов. Не хватает элементов STAR: задача. Добавьте конкретные цифры.",
+              "improved_answer": "[MOCK-шаблон] Ситуация: [где и когда]. Задача: [что нужно было сделать]. Действия: я [конкретные шаги и инструменты]. Результат: [измеримый итог, например +[число]%] и [чему я научился].",
+              "top_fix": "Добавьте задача в ответ.",
+              "provider": "mock",
+              "is_mock": true
+            },
+            "created_at": "2026-12-07T19:08:17.581230Z"
+          }
+        },
+        {
+          "id": 6,
+          "position": 7,
+          "text": "Заказчик говорит, что цифры в вашем дашборде не совпадают с его таблицей. Ваши действия?",
+          "category": "situational",
+          "kind": "base",
+          "parent_question_id": null,
+          "source": "general",
+          "project_ref": null,
+          "answer": {
+            "id": 7,
+            "question_id": 6,
+            "text": "В проекте «Дашборд продаж кофейни» я сам писал SQL-запросы к PostgreSQL: считал выручку по дням недели через GROUP BY и проверял результат на небольшой выборке вручную. Потом вывел график в Power BI. Сложность была в том, что даты хранились строкой, и мне пришлось приводить их к типу date.",
+            "evaluation": {
+              "relevance": 3,
+              "structure": 3,
+              "specificity": 1,
+              "average": 2.33,
+              "feedback": "[MOCK-оценка, не ИИ] Ответ содержит 49 слов. Не хватает элементов STAR: задача. Добавьте конкретные цифры.",
+              "improved_answer": "[MOCK-шаблон] Ситуация: [где и когда]. Задача: [что нужно было сделать]. Действия: я [конкретные шаги и инструменты]. Результат: [измеримый итог, например +[число]%] и [чему я научился].",
+              "top_fix": "Добавьте задача в ответ.",
+              "provider": "mock",
+              "is_mock": true
+            },
+            "created_at": "2026-12-07T19:08:17.621467Z"
+          }
+        }
+      ],
+      "summary": {
+        "answered": 7,
+        "total_questions": 7,
+        "averages": {
+          "relevance": 1.71,
+          "structure": 1.71,
+          "specificity": 1.0
+        },
+        "overall": 1.47,
+        "strongest_criterion": "relevance",
+        "weakest_criterion": "specificity",
+        "priority_fixes": [
+          "Добавьте ситуация в ответ.",
+          "Добавьте задача в ответ."
+        ],
+        "best_question_id": 6,
+        "weakest_question_id": 1,
+        "recommendations": [
+          {
+            "title": "Подкрепляйте каждое утверждение деталью",
+            "detail": "[MOCK-рекомендация, не ИИ] Слабее всего — конкретика. Называйте свои действия, инструменты и измеримый результат в каждом ответе.",
+            "question_ids": [
+              1,
+              7,
+              2
+            ]
+          },
+          {
+            "title": "Добавьте ситуация в ответ.",
+            "detail": "[MOCK-рекомендация, не ИИ] Добавьте ситуация в ответ.",
+            "question_ids": [
+              1,
+              7,
+              2
+            ]
+          }
+        ],
+        "recommendations_is_mock": true
+      }
+    }
+  },
+  "training": {
+    "first": {
+      "id": 8,
+      "question_id": 8,
+      "text": "Не помню точно, вроде делал что-то похожее.",
+      "evaluation": {
+        "relevance": 1,
+        "structure": 1,
+        "specificity": 1,
+        "average": 1.0,
+        "feedback": "[MOCK-оценка, не ИИ] Ответ содержит 8 слов. Не хватает элементов STAR: ситуация, задача, действия, результат. Добавьте конкретные цифры.",
+        "improved_answer": "[MOCK-шаблон] Ситуация: [где и когда]. Задача: [что нужно было сделать]. Действия: я [конкретные шаги и инструменты]. Результат: [измеримый итог, например +[число]%] и [чему я научился].",
+        "top_fix": "Добавьте ситуация в ответ.",
+        "provider": "mock",
+        "is_mock": true
+      },
+      "created_at": "2026-12-07T19:08:17.775256Z",
+      "follow_up": {
+        "id": 14,
+        "position": 2,
+        "text": "Что именно вы сделали сами, какой инструмент использовали и какой получился результат в цифрах?",
+        "category": "behavioral",
+        "kind": "follow_up",
+        "parent_question_id": 8,
+        "source": "follow_up",
+        "project_ref": null,
+        "answer": null
+      },
+      "next_question_id": 14,
+      "progress": {
+        "answered": 1,
+        "total_questions": 7,
+        "follow_ups_used": 1
+      }
+    },
+    "retry": {
+      "id": 8,
+      "question_id": 8,
+      "text": "Во время учебного проекта по анализу оттока мне нужно было подготовить данные. Я сам загрузил таблицу в pandas, удалил дубликаты по ID клиента и заполнил пропуски медианой, а затем проверил, что число клиентов совпадает с исходной выгрузкой. В итоге модель оттока обучалась на чистых данных, а я научился сначала проверять качество данных.",
+      "evaluation": {
+        "relevance": 4,
+        "structure": 4,
+        "specificity": 3,
+        "average": 3.67,
+        "feedback": "[MOCK-оценка, не ИИ] Ответ содержит 52 слов. Все элементы STAR присутствуют. Добавьте конкретные цифры.",
+        "improved_answer": "[MOCK-шаблон] Ситуация: [где и когда]. Задача: [что нужно было сделать]. Действия: я [конкретные шаги и инструменты]. Результат: [измеримый итог, например +[число]%] и [чему я научился].",
+        "top_fix": "Добавьте измеримый результат с цифрами.",
+        "provider": "mock",
+        "is_mock": true
+      },
+      "created_at": "2026-12-07T19:08:17.819577Z",
+      "follow_up": null,
+      "next_question_id": 14,
+      "progress": {
+        "answered": 1,
+        "total_questions": 7,
+        "follow_ups_used": 1
+      }
+    },
+    "final_summary": {
+      "answered": 1,
+      "total_questions": 7,
+      "averages": {
+        "relevance": 4.0,
+        "structure": 4.0,
+        "specificity": 3.0
+      },
+      "overall": 3.67,
+      "strongest_criterion": "relevance",
+      "weakest_criterion": "specificity",
+      "priority_fixes": [
+        "Добавьте измеримый результат с цифрами."
+      ],
+      "best_question_id": 8,
+      "weakest_question_id": 8,
+      "recommendations": [
+        {
+          "title": "Подкрепляйте каждое утверждение деталью",
+          "detail": "[MOCK-рекомендация, не ИИ] Слабее всего — конкретика. Называйте свои действия, инструменты и измеримый результат в каждом ответе.",
+          "question_ids": [
+            8
+          ]
+        },
+        {
+          "title": "Добавьте измеримый результат с цифрами.",
+          "detail": "[MOCK-рекомендация, не ИИ] Добавьте измеримый результат с цифрами.",
+          "question_ids": [
+            8
+          ]
+        }
+      ],
+      "recommendations_is_mock": true
+    }
+  },
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "seconds": 0.03
+    },
+    {
+      "method": "POST",
+      "path": "/resumes",
+      "status": 201,
+      "seconds": 1.15
+    },
+    {
+      "method": "POST",
+      "path": "/sessions",
+      "status": 201,
+      "seconds": 0.08
+    },
+    {
+      "method": "POST",
+      "path": "/questions/1/answers",
+      "status": 201,
+      "seconds": 0.05
+    },
+    {
+      "method": "POST",
+      "path": "/questions/7/answers",
+      "status": 201,
+      "seconds": 0.04
+    },
+    {
+      "method": "POST",
+      "path": "/questions/2/answers",
+      "status": 201,
+      "seconds": 0.04
+    },
+    {
+      "method": "POST",
+      "path": "/questions/3/answers",
+      "status": 201,
+      "seconds": 0.04
+    },
+    {
+      "method": "POST",
+      "path": "/questions/4/answers",
+      "status": 201,
+      "seconds": 0.06
+    },
+    {
+      "method": "POST",
+      "path": "/questions/5/answers",
+      "status": 201,
+      "seconds": 0.04
+    },
+    {
+      "method": "POST",
+      "path": "/questions/6/answers",
+      "status": 201,
+      "seconds": 0.05
+    },
+    {
+      "method": "GET",
+      "path": "/sessions/1",
+      "status": 200,
+      "seconds": 0.01
+    },
+    {
+      "method": "GET",
+      "path": "/sessions",
+      "status": 200,
+      "seconds": 0.01
+    },
+    {
+      "method": "POST",
+      "path": "/questions/1/answers",
+      "status": 409,
+      "seconds": 0.01
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/1/finish",
+      "status": 200,
+      "seconds": 0.04
+    },
+    {
+      "method": "POST",
+      "path": "/sessions",
+      "status": 201,
+      "seconds": 0.03
+    },
+    {
+      "method": "POST",
+      "path": "/questions/8/answers",
+      "status": 201,
+      "seconds": 0.04
+    },
+    {
+      "method": "POST",
+      "path": "/questions/8/answers",
+      "status": 201,
+      "seconds": 0.04
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/2/finish",
+      "status": 200,
+      "seconds": 0.02
+    }
+  ],
+  "checks": [
+    [
+      "upload: no personal data",
+      true
+    ],
+    [
+      "session 201",
+      true
+    ],
+    [
+      "mode=simulation, evaluations_hidden",
+      true
+    ],
+    [
+      ">= 3 of 6 questions from the resume",
+      true
+    ],
+    [
+      "no 'our company' in questions",
+      true
+    ],
+    [
+      "questions are in Russian",
+      true
+    ],
+    [
+      "no follow-up of follow-up (Q7)",
+      true
+    ],
+    [
+      "no evaluation data in any response during simulation",
+      true
+    ],
+    [
+      "summary hidden before finish",
+      true
+    ],
+    [
+      "follow-ups used <= 3",
+      true
+    ],
+    [
+      "every follow-up sits right after its parent",
+      true
+    ],
+    [
+      "re-answer refused: 409 REANSWER_NOT_ALLOWED",
+      true
+    ],
+    [
+      "finish 200",
+      true
+    ],
+    [
+      "all evaluations revealed after finish",
+      true
+    ],
+    [
+      "1-3 recommendations",
+      true
+    ],
+    [
+      "recommendation question_ids are real answered questions",
+      true
+    ],
+    [
+      "recommendations in Russian",
+      true
+    ],
+    [
+      "no Markdown in report texts",
+      true
+    ],
+    [
+      "improved answers add no new numbers",
+      true
+    ],
+    [
+      "no 'our company' in improved answers",
+      true
+    ],
+    [
+      "training session, evaluations visible",
+      true
+    ],
+    [
+      "evaluation returned right after the answer",
+      true
+    ],
+    [
+      "retry accepted (201)",
+      true
+    ],
+    [
+      "retry replaces the evaluation and scores higher",
+      true
+    ],
+    [
+      "retry adds no second follow-up",
+      true
+    ],
+    [
+      "training improved answers add no new numbers",
+      true
+    ],
+    [
+      "training finish has recommendations",
+      true
+    ]
+  ]
+}
