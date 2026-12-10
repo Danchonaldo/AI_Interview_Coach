@@ -7,6 +7,7 @@
 | v1 | 2026-11-16 | Mock interview for students: 3 roles (incl. Marketing Intern), EN/RU, text answers, STAR rubric, summary, history. Built and checkpointed on Nov 16. | [`docs/plan-history/PLAN_v1_2026-11-16.md`](docs/plan-history/PLAN_v1_2026-11-16.md) (verbatim) |
 | v2 | 2026-12-07 | Concept updated by the team: **IT students**, resume-based personalised questions, adaptive follow-ups, voice, training vs simulation modes, progress chart, **Groq** as provider with a **$0 API budget**. Architecture and stack kept. | this file |
 | **v2.1** | **2026-12-07** | Approved by the team (concept, 4 IT professions, stack). Corrections: real Groq verified **today**; API contract **agreed by both developers before** parallel work; **evaluation starts early** (Dec 8); **no automatic reset** of the existing DB (additive migration with backup instead). | this file |
+| v2.1 status | 2026-12-10 | Scope §3 implemented; Evaluation v1 done, AI fixes and Evaluation v2 (hold-out set) in progress; deviations listed in §5a. No scope change. | §5a, [`docs/FINAL_AUDIT.md`](docs/FINAL_AUDIT.md) |
 
 What changed from v1 and why:
 - **Audience narrowed to IT students** → professions become IT roles; Marketing Intern is dropped
@@ -88,6 +89,18 @@ Course criteria (from the project brief) and how this plan covers them:
 | REFLECTION.md | missing | Dec 12, both sections |
 | Meaningful commits from every member | 1 commit, 1 author | file-ownership split (section 10), daily PRs |
 | No committed secrets | clean | `.env` ignored; review `git diff --cached` |
+
+## 5a. Status on 2026-12-10 (deviations from this plan, facts)
+- All nine core functions of §3 work end to end (mock and Groq); UI labels are English only
+  (questions and feedback follow the chosen language) — §3 item 9 planned RU UI labels too.
+- `marketing_intern` was offered until Dec 10; it is now removed from new sessions as planned
+  (DECISIONS D16); old sessions stay readable.
+- Evaluation: one human rater (R2) instead of two; R1 was filled with ChatGPT and is reported as an
+  AI (D14). Question personalisation / follow-up usefulness were not rated by humans yet (forms
+  ready). Prompt fixes after v1 (D15) are re-measured on a 20-answer hold-out set (`eval/RUN_PLAN_v2.md`).
+- Process: no per-task PRs or daily merges; v2 work is uncommitted on `docs/plan-v2`; the API
+  contract sign-off on Dec 8 is not recorded. Criteria checklist with evidence:
+  [`docs/FINAL_AUDIT.md`](docs/FINAL_AUDIT.md).
 
 ## 6. Stretch goals (only after section 5 is green)
 PDF export of the report · per-question timer enforced by backend · attempt history in training

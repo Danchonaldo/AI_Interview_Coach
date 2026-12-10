@@ -12,20 +12,34 @@ level, answers 6–8 generated questions, and gets rubric-based AI scores (Relev
   - `app/llm.py` — **the only place that talks to an LLM.** Providers: `mock`, `groq` (team default,
     free plan, OpenAI-compatible SDK), `anthropic`, `openai`. Errors are typed (`LLMRateLimitError`,
     `LLMTimeoutError`, `LLMBadOutputError`, `LLMConfigError`) and mapped to HTTP codes in `main.py`.
-  - `app/rubric.py` — rubric text used by the grader prompt and by human raters.
+  - `app/rubric.py` — rubric text (v2) used by the grader prompt and by human raters. STRUCTURE is
+    STAR for behavioral/situational questions and logical flow for technical ones; the engine passes
+    the question `category` to `evaluate_answer`. Changing the rubric or prompts invalidates eval
+    comparisons: measure on a new run name and, for claims, on a hold-out set.
   - `app/interview_engine.py` — session creation, answer submission, follow-up rules and limits;
     `AppError` (non-AI error codes).
   - `app/resume.py` — local PDF validation/extraction and PII masking (nothing leaves the machine unmasked).
   - `app/db.py` — engine + additive migration (`MIGRATIONS`): backup first, one transaction, never drop.
   - `app/schemas.py` — API schemas · `app/models.py` — tables · `app/summary.py` — final report.
+  - `app/player.py` — level/XP, derived from finished sessions (never stored; mock sessions give no XP).
+  - `app/stt.py` — **the only place that talks to a speech model** (Groq Whisper or labelled mock).
+    Audio stays in memory for one request: never store or log audio or recognised text.
   - `app/question_bank.py` — static questions used **only** by the mock provider.
   - `tests/` — pytest (always mock provider, temp DB; `conftest.py` also redirects the import-time
     app's `DATABASE_URL`). Fictional CV fixtures in `tests/fixtures/` (regenerate with
     `make_resume_fixtures.py`, needs `fpdf2`, not a project dependency).
-- `frontend/` — React + Vite + Tailwind. `src/App.jsx` (views), `src/components.jsx`, `src/api.js`.
+- `frontend/` — React + Vite + Tailwind ("SkillQuest" UI). `src/App.jsx` (header + hash routes),
+  `src/screens/` (Home, Setup, Interview, Results, History), `src/ui/kit.jsx` (pixel-corner
+  components), `src/ui/sprites.jsx` (pixel sprites as SVG maps), `src/lib.js` (router, formatting), `src/voice.js` (recording, read-aloud),
+  `src/api.js` (`ApiError` with backend `code`). Options come from `GET /meta`, never hardcoded.
   Calls `/api/*`, proxied by Vite to the backend. No secrets in the frontend, ever.
-- `eval/` — grader evaluation harness (`run_eval.py`, `metrics.py`, dataset format in README).
-- `scripts/ui_smoke.py` — Playwright smoke test of the real UI.
+- `eval/` — evaluation toolkit: `data/answers_v1.jsonl` (60 fictional answers, no ratings),
+  `data/holdout_v2.jsonl` (20 hold-out answers, fixed before the v2 run), rater forms in `forms/`
+  (`make_forms.py`; `answers_R2.xlsx` = the human reference, `answers_R1_AI_assisted.xlsx` = ChatGPT,
+  never a human reference), `run_eval.py` (paced, resumable AI runs), `analyze.py` (rater agreement,
+  AI vs humans), `compare_versions.py` (before/after tables), plans `RUN_PLAN.md` / `RUN_PLAN_v2.md`,
+  curated results in `results/`. Never fill rater forms or invent human ratings.
+- `scripts/ui_smoke.py` — Playwright smoke test of the UI (training + simulation; needs `pip install playwright`).
 - `scripts/personal_interview_check.py` — end-to-end resume → questions → follow-up check via the API.
 - `scripts/modes_check.py` — training/simulation check (RU, fictional CV); simulation must never
   return evaluation data before finish — keep every serialiser behind `evaluations_hidden()`.

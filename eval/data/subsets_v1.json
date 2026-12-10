@@ -1,0 +1,95 @@
+{
+  "_note": "Fixed with random.Random(20261208) on 2026-12-08, stratified by role, design tier and language, before any live grader run. Do not edit after results are seen; a new selection needs a new file version.",
+  "stability_ids": [
+    "PY-EN-07",
+    "PY-EN-03",
+    "PY-RU-04",
+    "PY-EN-04",
+    "PY-RU-03",
+    "DA-RU-08",
+    "DA-EN-05",
+    "DA-RU-06",
+    "DA-EN-01",
+    "DA-RU-02",
+    "FE-EN-03",
+    "FE-EN-05",
+    "FE-RU-05",
+    "FE-EN-07",
+    "FE-RU-02",
+    "QA-RU-08",
+    "QA-EN-02",
+    "QA-RU-01",
+    "QA-EN-01",
+    "QA-RU-02"
+  ],
+  "feedback_card_ids": [
+    "PY-EN-02",
+    "PY-RU-06",
+    "PY-EN-03",
+    "PY-RU-05",
+    "PY-EN-04",
+    "PY-RU-07",
+    "DA-EN-03",
+    "DA-RU-05",
+    "DA-EN-02",
+    "DA-RU-07",
+    "DA-EN-04",
+    "DA-RU-02",
+    "FE-EN-03",
+    "FE-RU-04",
+    "FE-EN-02",
+    "FE-RU-01",
+    "FE-EN-04",
+    "FE-RU-02",
+    "QA-EN-04",
+    "QA-RU-06",
+    "QA-EN-05",
+    "QA-RU-01",
+    "QA-EN-01",
+    "QA-RU-05"
+  ],
+  "question_sessions": [
+    [
+      "python_developer",
+      "en",
+      "intern"
+    ],
+    [
+      "python_developer",
+      "ru",
+      "junior"
+    ],
+    [
+      "data_analyst",
+      "en",
+      "junior"
+    ],
+    [
+      "data_analyst",
+      "ru",
+      "intern"
+    ],
+    [
+      "frontend",
+      "en",
+      "intern"
+    ],
+    [
+      "frontend",
+      "ru",
+      "junior"
+    ],
+    [
+      "qa_engineer",
+      "en",
+      "junior"
+    ],
+    [
+      "qa_engineer",
+      "ru",
+      "intern"
+    ]
+  ],
+  "questions_per_session": 7,
+  "recommendation_sessions": "one per (role, language) of the IT roles: all answers of that group in id order"
+}

@@ -1,0 +1,4 @@
+  [PASS] ru: follow-up answer scores higher than the weak one
+  [PASS] ru: improved answer (follow-up) adds no new numbers
+
+30/30 checks passed; 11 HTTP calls

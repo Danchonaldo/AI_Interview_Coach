@@ -1,0 +1,33 @@
+[   0.5s] === TRAINING, English, desktop, voice + text
+[   5.5s] session 4 created: training, en, provider=groq
+[   5.7s] TTS voices in headless Chrome: {'total': 5, 'ru': ['Microsoft Irina - Russian (Russia)', 'Microsoft Pavel - Russian (Russia)'], 'en': 3}
+[   5.7s] speaker button visible: True
+[   6.5s] Q1: recording (timer visible, textarea locked)
+[  29.7s] Q1: stopped, 'Recognising' shown
+[  31.0s] Q1: recognised in 1.4s -> 'In my university project I built a small sales dashboard for a student cafe. The task was to show weekly revenue. I cleaned the data in pandas, wrote SQL queries in PostgreSQL, and built the charts in Power BI. As a result, the manager stopped preparing the report by hand and saved about three hours a week.'
+[  31.7s] Q1: transcript edited by typing
+[  33.7s] Q1: real Groq feedback shown, score 3.7
+[  35.4s] answer input types (position, type): [(1, 'voice'), (2, 'text')]
+[  36.8s] training finished -> results screen
+[  36.8s] localStorage keys: ['skillquest.input']
+[  37.2s] === SIMULATION, Russian, mobile 375px, voice
+[  40.0s] session 5 created: simulation, ru, provider=groq
+[  40.9s] sim answer 1: recording (timer visible, textarea locked)
+[  67.0s] sim answer 1: stopped, 'Recognising' shown
+[  68.4s] sim answer 1: recognised in 1.4s -> 'На учебном проекте я делала дашборд продаж для студенческого кафе. Задача была показать выручку по неделям. Я очистила данные в Pandas, написала SQL-запросы и построила графики. В результате менеджер перестал собирать отчёт вручную и экономил около трёх часов в неделю.'
+[  70.5s] sim answer 1: saved, no score on screen, next question shown
+[  70.6s] sim answer 2: recording (timer visible, textarea locked)
+[  96.7s] sim answer 2: stopped, 'Recognising' shown
+[  98.0s] sim answer 2: recognised in 1.4s -> 'На учебном проекте я делала дашборд продаж для студенческого кафе. Задача была показать выручку по неделям. Я очистила данные в Pandas, написала SQL запросы и построила графики. В результате менеджер перестал собирать отчет вручную и экономил около 3 часов в неделю.'
+[  99.9s] sim answer 2: saved, no score on screen, next question shown
+[ 100.0s] input types: [(1, 'voice'), (2, 'voice')] | evaluations hidden in API: True | summary: None
+[ 103.7s] simulation finished -> results screen
+[ 104.1s] === ERRORS
+[ 106.5s] session 6 created: training, en, provider=groq
+[ 107.1s] mic denied -> Microphone access is blocked. Allow it in the browser's site settings, or type your answer.
+[ 107.5s] 'Type instead' switched to text mode
+[ 110.5s] 0.3 s recording -> 'too short', no request sent
+[ 118.6s] 429 -> Speech recognition is at its free-plan limit. Wait about 17 s and try again.
+[ 119.6s] Try again re-sent the same recording (requests: 2) -> 'In my university project I built a small sales dashboard for a student cafe. The task was to show weekly revenue'
+[ 125.9s] silence -> No speech was heard. Check the microphone and try again. (requests sent: 0)
+[ 126.3s] VOICE E2E DONE

@@ -1,1 +1,228 @@
 @import "tailwindcss";
+/* Self-hosted fonts (no CDN): pixel face for headings and numbers, Onest for reading. */
+@import "@fontsource/pixelify-sans/400.css";
+@import "@fontsource/pixelify-sans/600.css";
+@import "@fontsource-variable/onest/index.css";
+
+@theme {
+  --color-ink: #1c1f22; /* graphite page */
+  --color-panel: #25292d; /* raised surface */
+  --color-panel-2: #2d3237; /* hover / inset surface */
+  --color-line: #3a4046; /* frames, hairlines */
+  --color-fg: #e9ece8; /* text */
+  --color-dim: #9aa2a8; /* secondary text */
+  --color-neon: #5cff8a; /* the one accent */
+  --color-neon-deep: #1f6b3a; /* accent at rest inside frames */
+  --color-coral: #ff6b5b; /* errors, boss */
+  --color-amber: #ffc857; /* mock label */
+
+  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-ink);
+}
+body {
+  font-family: var(--font-sans);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+/* A faint pixel grid on the page itself: the one texture in the app. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+  z-index: 0;
+}
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-neon);
+  outline-offset: 3px;
+}
+
+/* ---------- Pixel corners: the signature shape -------------------------------------------- */
+/* Stepped corners cut with clip-path; --px is one "pixel" of the step. */
+.px {
+  --px: 4px;
+  --a: var(--px);
+  --b: calc(var(--px) * 2);
+  clip-path: polygon(
+    0 var(--b), var(--a) var(--b), var(--a) var(--a), var(--b) var(--a), var(--b) 0,
+    calc(100% - var(--b)) 0, calc(100% - var(--b)) var(--a), calc(100% - var(--a)) var(--a),
+    calc(100% - var(--a)) var(--b), 100% var(--b),
+    100% calc(100% - var(--b)), calc(100% - var(--a)) calc(100% - var(--b)),
+    calc(100% - var(--a)) calc(100% - var(--a)), calc(100% - var(--b)) calc(100% - var(--a)),
+    calc(100% - var(--b)) 100%,
+    var(--b) 100%, var(--b) calc(100% - var(--a)), var(--a) calc(100% - var(--a)),
+    var(--a) calc(100% - var(--b)), 0 calc(100% - var(--b))
+  );
+}
+.px-sm {
+  --px: 2px;
+}
+/* Frame = outer clipped layer in the frame colour + inner clipped layer in the fill colour. */
+.px-frame {
+  padding: 2px;
+  background: var(--frame, var(--color-line));
+}
+/* Glow follows the stepped outline because the filter sits on an unclipped parent. */
+.glow {
+  filter: drop-shadow(0 0 10px rgb(92 255 138 / 0.35));
+}
+.glow-coral {
+  filter: drop-shadow(0 0 10px rgb(255 107 91 / 0.3));
+}
+/* clip-path hides outlines, so clipped controls draw focus on their wrapper. */
+.focus-wrap:has(> :focus-visible) {
+  outline: 2px solid var(--color-neon);
+  outline-offset: 3px;
+}
+.focus-wrap > :focus-visible {
+  outline: none;
+}
+
+/* ---------- Press and hover --------------------------------------------------------------- */
+.press {
+  transition:
+    transform 120ms var(--ease-out),
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lift {
+    transition: transform 180ms var(--ease-out);
+  }
+  .lift:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* ---------- Motion ------------------------------------------------------------------------ */
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.screen-in {
+  animation: screen-in 240ms var(--ease-out) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+.rise {
+  animation: rise 260ms var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* A stat block lighting up. */
+@keyframes block-on {
+  from {
+    opacity: 0;
+    transform: scaleY(0.4);
+  }
+}
+.block-on {
+  animation: block-on 200ms var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+  transform-origin: bottom;
+}
+
+/* A progress segment appearing when the interviewer inserts a follow-up. */
+@keyframes seg-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.3);
+  }
+}
+.seg-in {
+  animation: seg-in 280ms var(--ease-out) both;
+}
+
+/* Idle "breathing" of the interviewer sprite: two frames, like a sprite sheet. */
+@keyframes bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.bob {
+  animation: bob 1.6s steps(1, end) infinite;
+}
+@keyframes blink-dot {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.dot {
+  animation: blink-dot 900ms steps(2, jump-none) infinite;
+  animation-delay: var(--delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-in,
+  .rise,
+  .block-on,
+  .seg-in {
+    animation-name: fade;
+  }
+  .bob {
+    animation: none;
+  }
+  .press:active:not(:disabled) {
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* details/summary: hide the default marker, draw our own pixel caret. */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+.caret {
+  transition: transform 160ms var(--ease-out);
+}
+details[open] > summary .caret {
+  transform: rotate(90deg);
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

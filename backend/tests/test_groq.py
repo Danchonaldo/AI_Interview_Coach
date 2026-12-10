@@ -249,10 +249,10 @@ class _Raising:
     def __init__(self, exc):
         self.exc = exc
 
-    def generate_questions(self, *a):
+    def generate_questions(self, *a, **kw):
         raise self.exc
 
-    def evaluate_answer(self, *a):
+    def evaluate_answer(self, *a, **kw):
         raise self.exc
 
 

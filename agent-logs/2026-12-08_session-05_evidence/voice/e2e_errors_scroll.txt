@@ -1,0 +1,10 @@
+[   0.6s] === ERRORS
+[   5.1s] session 7 created: training, en, provider=groq
+[   5.6s] mic denied -> Microphone access is blocked. Allow it in the browser's site settings, or type your answer.
+[   6.2s] mic denied: the alert is scrolled into view on the 375 px screen
+[   7.0s] 'Type instead' switched to text mode
+[   9.8s] 0.3 s recording -> 'too short', no request sent
+[  18.0s] 429 -> Speech recognition is at its free-plan limit. Wait about 17 s and try again.
+[  18.9s] Try again re-sent the same recording (requests: 2) -> 'In my university project I built a small sales dashboard for a student cafe. The task was to show weekly revenue'
+[  25.5s] silence -> No speech was heard. Check the microphone and try again. (requests sent: 0)
+[  26.0s] VOICE E2E DONE

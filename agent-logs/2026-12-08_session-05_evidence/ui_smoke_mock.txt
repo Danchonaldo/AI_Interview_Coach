@@ -1,0 +1,3 @@
+training overall: 2.2
+home: 0/200 XP to level 2. A finished training gives 50 XP, a boss interview 100 XP. Interviews graded by the mock AI don't count.
+UI SMOKE TEST PASSED

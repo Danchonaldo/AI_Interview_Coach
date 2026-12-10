@@ -1,8 +1,9 @@
 # Architecture v2 — AI Interview Coach for IT students
 
-> Status: **design, not implemented** (2026-12-07). Extends the v1 architecture from the
-> Nov 16 checkpoint without replacing it. The API contract both developers code against is
-> [`API_CONTRACT.md`](API_CONTRACT.md). The plan and schedule are in [`../PLAN.md`](../PLAN.md).
+> Status (2026-12-10): **implemented**, with the differences listed in §11 "As implemented"
+> (the sections below are the design of 2026-12-07 and are kept as written for history). The API
+> is described in [`API_CONTRACT.md`](API_CONTRACT.md); the plan in [`../PLAN.md`](../PLAN.md);
+> decisions after the design in [`../DECISIONS.md`](../DECISIONS.md) D9–D15.
 
 ## 1. What stays the same (v1 invariants)
 
@@ -149,10 +150,13 @@ a failing batch (nothing half-applied, data intact) and a fresh DB (no backup).
 
 ## 7. Voice
 
-- **Speech-to-text (answers):** browser `MediaRecorder` (webm/opus) → `POST /transcriptions`
-  → Groq `whisper-large-v3-turbo` with `language=en|ru` → transcript is shown **editable**, then
-  submitted through the normal answer endpoint with `input_type: "voice"`. Max 120 s per answer
-  (Groq free tier file limit is 25 MB; billing minimum is 10 s per request).
+- **Speech-to-text (answers):** browser `MediaRecorder` (webm/ogg opus at 32 kbps; mp4 on Safari)
+  → `POST /transcriptions` → Groq `whisper-large-v3` (implemented Dec 8; chosen over `-turbo` after a
+  live comparison, DECISIONS D12) with `language=en|ru` and the question text as the prompt →
+  transcript is shown **editable**, then submitted through the normal answer endpoint with
+  `input_type: "voice"`. Max 120 s per answer (Groq free tier file limit is 25 MB; billing minimum
+  is 10 s per request). Silent recordings are stopped in the browser (level meter) and segments
+  Whisper marks as non-speech are dropped on the server. Audio is never stored.
 - **Text-to-speech (questions):** browser `window.speechSynthesis` — free and local. Groq TTS
   (Orpheus) has English and Arabic voices only, **no Russian**, so it is not used.
 - **Fallbacks:** no microphone permission / unsupported browser / STT error → text input stays
@@ -243,3 +247,58 @@ organisation id); the client gets the code and a generic message, the server log
   both modes, follow-up and progress chart, against mock backend.
 - Live (manual, logged in agent-logs): one RU and one EN interview on Groq; one voice answer.
 - Evaluation: see PLAN.md section 4 and `eval/README.md`.
+
+## 11. As implemented — differences from the design above (checked against the code 2026-12-10)
+**Simplifications**
+- No `app/routers/`, `app/progress.py` or `app/professions.py`: all endpoints and `/progress` live in
+  `main.py`; XP/levels in `app/player.py` (derived from finished non-mock sessions: training +50,
+  simulation +100, a level per 200 XP); the profession catalogue is `ROLE_LABELS` in `schemas.py`
+  (+ the mock bank); `NEW_SESSION_ROLES` lists the four offered IT professions, `marketing_intern`
+  is kept only for old sessions (D16).
+- One Groq model (`GROQ_MODEL`, `openai/gpt-oss-120b`) for every text call; no per-capability routing.
+- Recommendations are produced at finish by `llm.recommend_for_session`, not by `summary.py`.
+- No client-side question timer in simulation; no UI i18n dictionary (UI labels are English;
+  questions, feedback and profession labels follow the chosen language).
+- Prompt delimiters `<<<X … X>>>` are not escaped inside the data; the system rule and the
+  strict JSON schema are the protection (injection items in the evaluation scored 1/1/1).
+
+**Interfaces as coded** (`llm.py`, `stt.py`)
+- `generate_questions(role, language, level, n, profile=None, avoid=(), themes=None)` — level rules,
+  2 random behavioral themes of 8, up to 15 recent base questions with the same role and language
+  to avoid (`interview_engine.recent_question_texts`); with a profile at least ceil(n/2) questions
+  must come from the resume (else one retry, then `LLMBadOutputError`).
+- `evaluate_answer(role, language, level, question, answer, category=None)` — rubric v2: technical
+  questions are judged as explanations (no STAR), a factually wrong explanation caps RELEVANCE at 3;
+  `follow_up` is `""` when none. Answers are masked with `mask_contacts` before grading.
+- `recommend(role, language, level, digest)` — the digest has per-answer `weak_criteria`;
+  `_clean_recommendations` strips Markdown, drops invented ids and ids of answers with no weak
+  criterion, keeps 1–3 items.
+- Errors: `LLMRateLimitError` (429 + `Retry-After`), `LLMTimeoutError` (504), `LLMBadOutputError`
+  (502, also Groq `json_validate_failed`, truncated or empty output), `LLMConfigError` (503, also
+  HTTP 401/403/404 from the provider), other upstream errors 502. The Anthropic/OpenAI providers
+  map every failure to 502.
+- `stt.transcribe(audio, filename, content_type, language, prompt=None)` via `get_transcriber()`;
+  server limits in `stt.py` (10 MB, 125 s, 200 bytes minimum); segments with
+  `no_speech_prob > 0.6` are dropped; the browser does not send a silent recording (peak level
+  check after Stop) or one shorter than 0.8 s.
+
+**Engine rules as coded** (`interview_engine.py`)
+- A follow-up is inserted only if the session is in progress, the answered question is a base
+  question without a follow-up, the weakest score ≤ `FOLLOW_UP_MAX_SCORE` (3), the text is ≥ 10
+  characters and not a duplicate, and `follow_ups_used < max_follow_ups` (env, 0–3). It inherits the
+  parent's category and `project_ref`.
+- `next_question_id` = the first unanswered question after the answered one (any kind), then
+  wrapping to skipped ones.
+
+**Data and migrations:** `mode` and `input_type` columns exist (in `db.MIGRATIONS`); the `resume`
+table also stores `provider`. The migration compares live columns with the `MIGRATIONS` list.
+
+**§8 "Live findings to fix (Dec 7)" — all addressed:** repeating questions (themes + recent
+questions), invented facts (grounding + placeholders), Markdown (`strip_markdown`), STAR on
+technical answers (rubric v2, D15), "our company" (prompt rule).
+
+**Testing as built:** backend pytest 168 (incl. `test_migration.py`, `test_personalization.py`,
+`test_stt.py`, `test_ai_v2.py`; Groq tests drive the real SDK against an in-memory transport),
+eval pytest 18, `scripts/ui_smoke.py` (training, simulation, voice answer with a fake microphone,
+history, XP; no resume upload), `scripts/personal_interview_check.py`, `scripts/modes_check.py`,
+`scripts/groq_live_check.py`. There is no schema-driven contract test.

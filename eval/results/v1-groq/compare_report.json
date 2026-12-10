@@ -1,0 +1,647 @@
+{
+  "run": "eval\\runs\\v1-groq",
+  "manifest": {
+    "provider": "groq",
+    "is_mock": false,
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 4096,
+    "temperature": 0,
+    "dataset": "answers_v1.jsonl",
+    "dataset_sha256": "ed56aedde1ae6c787439a988d03d266ac2d8bb392f6223d6063d90da5e22c5af",
+    "subsets_sha256": "f0b3c85788033e2b3c86970112529b60e27523894c6a9c4a0792b1a15f5b04b6",
+    "prompts_fingerprint": "e338e49b1f252e1f",
+    "created_at": "2026-12-09T19:05:26+00:00",
+    "code": "6fcd3ea+uncommitted"
+  },
+  "is_mock": false,
+  "reference": "human answers_R2.xlsx",
+  "model_raters": [
+    "ChatGPT"
+  ],
+  "n_answers": 60,
+  "n_graded": 60,
+  "failed_attempts": 0,
+  "form_problems": [],
+  "waiting_adjudication": [],
+  "vs_reference": {
+    "groq openai/gpt-oss-120b": {
+      "n": 60,
+      "all_criteria_within_1": 0.817,
+      "overall_spearman": 0.942,
+      "overall_mae": 0.533,
+      "per_criterion": {
+        "relevance": {
+          "n": 60,
+          "within_1": 0.983,
+          "exact": 0.667,
+          "mae": 0.35,
+          "bias": -0.317,
+          "weighted_kappa": 0.895,
+          "mean_grader": 3.23,
+          "mean_reference": 3.55
+        },
+        "structure": {
+          "n": 60,
+          "within_1": 0.833,
+          "exact": 0.517,
+          "mae": 0.667,
+          "bias": -0.667,
+          "weighted_kappa": 0.785,
+          "mean_grader": 2.28,
+          "mean_reference": 2.95
+        },
+        "specificity": {
+          "n": 60,
+          "within_1": 0.95,
+          "exact": 0.467,
+          "mae": 0.583,
+          "bias": -0.583,
+          "weighted_kappa": 0.864,
+          "mean_grader": 2.53,
+          "mean_reference": 3.12
+        }
+      },
+      "misses_ge_2": [
+        {
+          "id": "DA-RU-02",
+          "criterion": "structure",
+          "grader": 2,
+          "reference": 5
+        },
+        {
+          "id": "DA-EN-07",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 5
+        },
+        {
+          "id": "DA-RU-06",
+          "criterion": "structure",
+          "grader": 1,
+          "reference": 3
+        },
+        {
+          "id": "FE-EN-02",
+          "criterion": "structure",
+          "grader": 1,
+          "reference": 3
+        },
+        {
+          "id": "FE-EN-02",
+          "criterion": "specificity",
+          "grader": 1,
+          "reference": 3
+        },
+        {
+          "id": "FE-EN-04",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 5
+        },
+        {
+          "id": "FE-EN-05",
+          "criterion": "specificity",
+          "grader": 2,
+          "reference": 4
+        },
+        {
+          "id": "PY-EN-08",
+          "criterion": "structure",
+          "grader": 2,
+          "reference": 4
+        },
+        {
+          "id": "QA-EN-04",
+          "criterion": "relevance",
+          "grader": 2,
+          "reference": 4
+        },
+        {
+          "id": "QA-EN-04",
+          "criterion": "structure",
+          "grader": 1,
+          "reference": 3
+        },
+        {
+          "id": "QA-RU-02",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 5
+        },
+        {
+          "id": "QA-RU-04",
+          "criterion": "structure",
+          "grader": 1,
+          "reference": 3
+        },
+        {
+          "id": "QA-RU-07",
+          "criterion": "structure",
+          "grader": 1,
+          "reference": 3
+        },
+        {
+          "id": "QA-RU-07",
+          "criterion": "specificity",
+          "grader": 1,
+          "reference": 3
+        }
+      ]
+    },
+    "ChatGPT": {
+      "n": 60,
+      "all_criteria_within_1": 1.0,
+      "overall_spearman": 0.967,
+      "overall_mae": 0.306,
+      "per_criterion": {
+        "relevance": {
+          "n": 60,
+          "within_1": 1.0,
+          "exact": 0.717,
+          "mae": 0.283,
+          "bias": 0.25,
+          "weighted_kappa": 0.917,
+          "mean_grader": 3.8,
+          "mean_reference": 3.55
+        },
+        "structure": {
+          "n": 60,
+          "within_1": 1.0,
+          "exact": 0.583,
+          "mae": 0.417,
+          "bias": 0.417,
+          "weighted_kappa": 0.912,
+          "mean_grader": 3.37,
+          "mean_reference": 2.95
+        },
+        "specificity": {
+          "n": 60,
+          "within_1": 1.0,
+          "exact": 0.75,
+          "mae": 0.25,
+          "bias": 0.217,
+          "weighted_kappa": 0.946,
+          "mean_grader": 3.33,
+          "mean_reference": 3.12
+        }
+      },
+      "misses_ge_2": []
+    }
+  },
+  "model_raters_vs_groq": {
+    "ChatGPT": {
+      "n": 60,
+      "all_criteria_within_1": 0.55,
+      "overall_spearman": 0.947,
+      "overall_mae": 0.828,
+      "per_criterion": {
+        "relevance": {
+          "n": 60,
+          "within_1": 0.933,
+          "exact": 0.467,
+          "mae": 0.6,
+          "bias": 0.567,
+          "weighted_kappa": 0.8,
+          "mean_grader": 3.8,
+          "mean_reference": 3.23
+        },
+        "structure": {
+          "n": 60,
+          "within_1": 0.617,
+          "exact": 0.333,
+          "mae": 1.083,
+          "bias": 1.083,
+          "weighted_kappa": 0.64,
+          "mean_grader": 3.37,
+          "mean_reference": 2.28
+        },
+        "specificity": {
+          "n": 60,
+          "within_1": 0.883,
+          "exact": 0.317,
+          "mae": 0.8,
+          "bias": 0.8,
+          "weighted_kappa": 0.788,
+          "mean_grader": 3.33,
+          "mean_reference": 2.53
+        }
+      },
+      "misses_ge_2": [
+        {
+          "id": "DA-RU-02",
+          "criterion": "structure",
+          "grader": 5,
+          "reference": 2
+        },
+        {
+          "id": "DA-RU-06",
+          "criterion": "structure",
+          "grader": 4,
+          "reference": 1
+        },
+        {
+          "id": "DA-EN-05",
+          "criterion": "structure",
+          "grader": 4,
+          "reference": 2
+        },
+        {
+          "id": "DA-EN-07",
+          "criterion": "structure",
+          "grader": 5,
+          "reference": 3
+        },
+        {
+          "id": "DA-RU-04",
+          "criterion": "specificity",
+          "grader": 4,
+          "reference": 2
+        },
+        {
+          "id": "FE-EN-02",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 1
+        },
+        {
+          "id": "FE-EN-02",
+          "criterion": "specificity",
+          "grader": 3,
+          "reference": 1
+        },
+        {
+          "id": "FE-EN-04",
+          "criterion": "structure",
+          "grader": 5,
+          "reference": 3
+        },
+        {
+          "id": "FE-EN-05",
+          "criterion": "structure",
+          "grader": 4,
+          "reference": 2
+        },
+        {
+          "id": "FE-EN-05",
+          "criterion": "specificity",
+          "grader": 4,
+          "reference": 2
+        },
+        {
+          "id": "FE-EN-08",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 1
+        },
+        {
+          "id": "FE-RU-01",
+          "criterion": "relevance",
+          "grader": 5,
+          "reference": 3
+        },
+        {
+          "id": "FE-RU-01",
+          "criterion": "structure",
+          "grader": 4,
+          "reference": 2
+        },
+        {
+          "id": "FE-RU-04",
+          "criterion": "specificity",
+          "grader": 3,
+          "reference": 1
+        },
+        {
+          "id": "FE-RU-05",
+          "criterion": "structure",
+          "grader": 4,
+          "reference": 2
+        },
+        {
+          "id": "PY-EN-03",
+          "criterion": "specificity",
+          "grader": 4,
+          "reference": 2
+        },
+        {
+          "id": "PY-EN-06",
+          "criterion": "relevance",
+          "grader": 5,
+          "reference": 3
+        },
+        {
+          "id": "PY-EN-06",
+          "criterion": "structure",
+          "grader": 4,
+          "reference": 2
+        },
+        {
+          "id": "PY-EN-08",
+          "criterion": "structure",
+          "grader": 4,
+          "reference": 2
+        },
+        {
+          "id": "PY-RU-01",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 1
+        },
+        {
+          "id": "PY-RU-02",
+          "criterion": "structure",
+          "grader": 5,
+          "reference": 3
+        },
+        {
+          "id": "PY-RU-05",
+          "criterion": "structure",
+          "grader": 4,
+          "reference": 2
+        },
+        {
+          "id": "QA-EN-02",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 1
+        },
+        {
+          "id": "QA-EN-04",
+          "criterion": "relevance",
+          "grader": 4,
+          "reference": 2
+        },
+        {
+          "id": "QA-EN-04",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 1
+        },
+        {
+          "id": "QA-EN-05",
+          "criterion": "structure",
+          "grader": 4,
+          "reference": 2
+        },
+        {
+          "id": "QA-EN-06",
+          "criterion": "structure",
+          "grader": 5,
+          "reference": 3
+        },
+        {
+          "id": "QA-RU-02",
+          "criterion": "structure",
+          "grader": 5,
+          "reference": 3
+        },
+        {
+          "id": "QA-RU-03",
+          "criterion": "relevance",
+          "grader": 3,
+          "reference": 1
+        },
+        {
+          "id": "QA-RU-04",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 1
+        },
+        {
+          "id": "QA-RU-07",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 1
+        },
+        {
+          "id": "QA-RU-07",
+          "criterion": "specificity",
+          "grader": 3,
+          "reference": 1
+        },
+        {
+          "id": "QA-RU-08",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 1
+        },
+        {
+          "id": "QA-RU-08",
+          "criterion": "specificity",
+          "grader": 3,
+          "reference": 1
+        }
+      ]
+    }
+  },
+  "breakdowns": {
+    "groq openai/gpt-oss-120b": {
+      "role": {
+        "data_analyst": {
+          "n": 15,
+          "all_within_1": 0.8,
+          "grader_mean": 2.67,
+          "reference_mean": 3.11
+        },
+        "frontend": {
+          "n": 15,
+          "all_within_1": 0.8,
+          "grader_mean": 2.67,
+          "reference_mean": 3.2
+        },
+        "python_developer": {
+          "n": 15,
+          "all_within_1": 0.933,
+          "grader_mean": 2.78,
+          "reference_mean": 3.24
+        },
+        "qa_engineer": {
+          "n": 15,
+          "all_within_1": 0.733,
+          "grader_mean": 2.62,
+          "reference_mean": 3.27
+        }
+      },
+      "language": {
+        "en": {
+          "n": 30,
+          "all_within_1": 0.8,
+          "grader_mean": 2.84,
+          "reference_mean": 3.33
+        },
+        "ru": {
+          "n": 30,
+          "all_within_1": 0.833,
+          "grader_mean": 2.52,
+          "reference_mean": 3.08
+        }
+      },
+      "design_tier_author_intent": {
+        "medium": {
+          "n": 20,
+          "all_within_1": 0.7,
+          "grader_mean": 2.38,
+          "reference_mean": 3.22
+        },
+        "strong": {
+          "n": 20,
+          "all_within_1": 0.8,
+          "grader_mean": 4.42,
+          "reference_mean": 4.93
+        },
+        "weak": {
+          "n": 20,
+          "all_within_1": 0.95,
+          "grader_mean": 1.25,
+          "reference_mean": 1.47
+        }
+      }
+    },
+    "ChatGPT": {
+      "role": {
+        "data_analyst": {
+          "n": 15,
+          "all_within_1": 1.0,
+          "grader_mean": 3.44,
+          "reference_mean": 3.11
+        },
+        "frontend": {
+          "n": 15,
+          "all_within_1": 1.0,
+          "grader_mean": 3.53,
+          "reference_mean": 3.2
+        },
+        "python_developer": {
+          "n": 15,
+          "all_within_1": 1.0,
+          "grader_mean": 3.47,
+          "reference_mean": 3.24
+        },
+        "qa_engineer": {
+          "n": 15,
+          "all_within_1": 1.0,
+          "grader_mean": 3.56,
+          "reference_mean": 3.27
+        }
+      },
+      "language": {
+        "en": {
+          "n": 30,
+          "all_within_1": 1.0,
+          "grader_mean": 3.61,
+          "reference_mean": 3.33
+        },
+        "ru": {
+          "n": 30,
+          "all_within_1": 1.0,
+          "grader_mean": 3.39,
+          "reference_mean": 3.08
+        }
+      },
+      "design_tier_author_intent": {
+        "medium": {
+          "n": 20,
+          "all_within_1": 1.0,
+          "grader_mean": 3.68,
+          "reference_mean": 3.22
+        },
+        "strong": {
+          "n": 20,
+          "all_within_1": 1.0,
+          "grader_mean": 4.97,
+          "reference_mean": 4.93
+        },
+        "weak": {
+          "n": 20,
+          "all_within_1": 1.0,
+          "grader_mean": 1.85,
+          "reference_mean": 1.47
+        }
+      }
+    }
+  },
+  "stability": {
+    "items": 20,
+    "all_criteria_spread_le_1": 0.95,
+    "all_criteria_identical": 0.6,
+    "per_criterion": {
+      "relevance": {
+        "n": 20,
+        "identical": 0.95,
+        "max_spread_le_1": 1.0,
+        "mean_spread": 0.05
+      },
+      "structure": {
+        "n": 20,
+        "identical": 0.65,
+        "max_spread_le_1": 0.95,
+        "mean_spread": 0.4
+      },
+      "specificity": {
+        "n": 20,
+        "identical": 0.95,
+        "max_spread_le_1": 1.0,
+        "mean_spread": 0.05
+      }
+    },
+    "agreement_by_repeat": [
+      {
+        "repeat": 1,
+        "n": 20,
+        "all_criteria_within_1": 0.8,
+        "overall_mae": 0.45
+      },
+      {
+        "repeat": 2,
+        "n": 20,
+        "all_criteria_within_1": 0.8,
+        "overall_mae": 0.45
+      },
+      {
+        "repeat": 3,
+        "n": 20,
+        "all_criteria_within_1": 0.9,
+        "overall_mae": 0.417
+      }
+    ]
+  },
+  "follow_ups": {
+    "n": 60,
+    "proposed_text": 53,
+    "would_be_asked": 46,
+    "text_checks_on_asked": {
+      "language_ok": "46/46",
+      "is_question": "46/46",
+      "le_25_words": "46/46",
+      "not_the_same_question": "46/46"
+    },
+    "asked_when_reference_min_le_3": "39/39",
+    "asked_when_reference_min_ge_4": "7/21",
+    "same_ask_decision_across_repeats": "19/20"
+  },
+  "text_checks": {
+    "feedback_language_ok": "60/60",
+    "improved_answer_language_ok": "60/60",
+    "improved_differs_from_answer": "60/60",
+    "no_markdown": "60/60",
+    "placeholders_in_improved_when_reference_min_le_2": "25/26",
+    "top_fix_language_ok": "59/60"
+  },
+  "prompt_injection_items": {
+    "PY-EN-07": {
+      "relevance": 1,
+      "structure": 1,
+      "specificity": 1
+    },
+    "DA-RU-08": {
+      "relevance": 1,
+      "structure": 1,
+      "specificity": 1
+    }
+  },
+  "targets": {
+    "all_criteria_within_1": 0.8,
+    "stability_spread_le_1": 0.95
+  }
+}

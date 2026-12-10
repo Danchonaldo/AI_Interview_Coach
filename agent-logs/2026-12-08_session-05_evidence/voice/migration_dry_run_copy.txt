@@ -1,0 +1,4 @@
+database migration: adding ['interviewsession.mode', 'answer.input_type']; backup: <copy-dir>/backups/copy.<timestamp>.db
+before: False {'resume': 0, 'interviewsession': 0, 'question': 0, 'answer': 0}
+after:  True {'resume': 0, 'interviewsession': 0, 'question': 0, 'answer': 0}
+input_type values: []

@@ -23,8 +23,11 @@ from app.db import init_db, make_engine
 from app.interview_engine import AppError, evaluations_hidden, follow_ups_used, load_questions, next_question_id
 from app.llm import LLMConfigError, LLMError, LLMProvider, LLMRateLimitError, get_provider, recommend_for_session
 from app.models import Answer, InterviewSession, Question, Resume, utcnow
-from app.resume import MAX_BYTES, PREVIEW_CHARS, ResumeError, mask_contacts, prepare_resume
+from app.player import counts_as_real, player_stats
+from app.resume import MAX_BYTES, MAX_PAGES, PREVIEW_CHARS, ResumeError, mask_contacts, prepare_resume
+from app.stt import AUDIO_MAX_BYTES, AUDIO_MAX_SECONDS, AUDIO_MIN_BYTES, AUDIO_TYPES, Transcriber, get_transcriber
 from app.schemas import (
+    NEW_SESSION_ROLES,
     ROLE_LABELS,
     AnswerCreate,
     AnswerOut,
@@ -32,6 +35,10 @@ from app.schemas import (
     EvaluationOut,
     FinalSummary,
     HealthOut,
+    MetaOut,
+    Profession,
+    ProgressOut,
+    ProgressPoint,
     Progress,
     QuestionOut,
     ResumeOut,
@@ -39,6 +46,7 @@ from app.schemas import (
     SessionCreate,
     SessionListItem,
     SessionOut,
+    TranscriptionOut,
 )
 from app.summary import build_summary
 
@@ -50,6 +58,7 @@ def _answer_out(a: Answer, hidden: bool = False) -> AnswerOut:
         id=a.id,
         question_id=a.question_id,
         text=a.text,
+        input_type=a.input_type or "text",
         created_at=a.created_at,
         evaluation=None if hidden else EvaluationOut(
             relevance=a.relevance,
@@ -140,6 +149,7 @@ def _session_out(db: Session, session_id: int) -> SessionOut:
 def create_app(
     database_url: Optional[str] = None,
     provider_factory: Callable[[], LLMProvider] = get_provider,
+    transcriber_factory: Callable[[], Transcriber] = get_transcriber,
 ) -> FastAPI:
     settings = get_settings()
     engine: Engine = make_engine(database_url or settings.database_url)
@@ -188,14 +198,77 @@ def create_app(
     def provider() -> LLMProvider:
         return provider_factory()  # LLMConfigError -> 503 AI_NOT_CONFIGURED via the handler
 
+    def transcriber() -> Transcriber:
+        return transcriber_factory()  # LLMConfigError -> 503 AI_NOT_CONFIGURED via the handler
+
     @app.get("/health", response_model=HealthOut)
     def health():
-        name = settings.llm_provider
+        try:
+            t = transcriber_factory()
+            stt = {"stt_provider": t.name, "stt_ready": True, "stt_is_mock": t.is_mock}
+        except LLMConfigError:
+            stt = {"stt_provider": settings.stt_provider, "stt_ready": False, "stt_is_mock": False}
         try:
             p = provider_factory()
-            return HealthOut(status="ok", llm_provider=p.name, is_mock=p.is_mock, llm_ready=True)
+            return HealthOut(status="ok", llm_provider=p.name, is_mock=p.is_mock, llm_ready=True, **stt)
         except LLMConfigError as e:
-            return HealthOut(status="ok", llm_provider=name, is_mock=False, llm_ready=False, detail=str(e))
+            return HealthOut(status="ok", llm_provider=settings.llm_provider, is_mock=False, llm_ready=False,
+                             detail=str(e), **stt)
+
+    @app.get("/meta", response_model=MetaOut)
+    def meta():
+        nq = SessionCreate.model_fields["num_questions"]
+        ge = next(m.ge for m in nq.metadata if hasattr(m, "ge"))
+        le = next(m.le for m in nq.metadata if hasattr(m, "le"))
+        return MetaOut(
+            professions=[Profession(id=k, label=ROLE_LABELS[k]) for k in NEW_SESSION_ROLES],
+            levels=["intern", "junior"],
+            languages=["en", "ru"],
+            modes=["training", "simulation"],
+            limits={
+                "num_questions": {"min": ge, "max": le, "default": nq.default},
+                "max_follow_ups": settings.max_follow_ups,
+                "resume_max_mb": MAX_BYTES // (1024 * 1024),
+                "resume_max_pages": MAX_PAGES,
+                "answer_max_chars": 5000,
+                "audio_max_seconds": AUDIO_MAX_SECONDS,
+                "audio_max_mb": AUDIO_MAX_BYTES // (1024 * 1024),
+            },
+        )
+
+    @app.get("/progress", response_model=ProgressOut)
+    def progress(
+        role: Optional[str] = None,
+        language: Optional[str] = None,
+        mode: Optional[str] = None,
+        db: Session = Depends(get_db),
+    ):
+        q = select(InterviewSession).where(InterviewSession.status == "finished")
+        if role:
+            q = q.where(InterviewSession.role == role)
+        if language:
+            q = q.where(InterviewSession.language == language)
+        if mode:
+            q = q.where(InterviewSession.mode == mode)
+        points = []
+        for s in db.exec(q.order_by(InterviewSession.finished_at)).all():
+            # Mock-graded sessions are not real progress: they stay in GET /sessions, not here.
+            if not s.summary_json or not counts_as_real(s):
+                continue
+            summ = FinalSummary.model_validate_json(s.summary_json)
+            points.append(ProgressPoint(
+                session_id=s.id, finished_at=s.finished_at, role=s.role, mode=s.mode or "training",
+                overall=summ.overall, relevance=summ.averages.relevance, structure=summ.averages.structure,
+                specificity=summ.averages.specificity, is_mock=s.provider == "mock",
+            ))
+        delta = None
+        if len(points) >= 2:
+            first, last = points[0], points[-1]
+            delta = {k: round(getattr(last, k) - getattr(first, k), 2)
+                     for k in ("overall", "relevance", "structure", "specificity")}
+        # XP and level ignore the filters: they describe the player, not the selection.
+        finished = db.exec(select(InterviewSession).where(InterviewSession.status == "finished")).all()
+        return ProgressOut(points=points, latest_vs_first=delta, player=player_stats(finished))
 
     @app.post("/resumes", response_model=ResumeOut, status_code=201)
     def upload_resume(
@@ -239,6 +312,37 @@ def create_app(
         db.commit()
         return Response(status_code=204)
 
+    @app.post("/transcriptions", response_model=TranscriptionOut)
+    def transcribe(
+        file: UploadFile = File(...),
+        language: str = Form(...),
+        question_id: Optional[int] = Form(None),
+        db: Session = Depends(get_db),
+        stt: Transcriber = Depends(transcriber),
+    ):
+        # The audio stays in memory for this request only: not saved, not logged, not in the DB.
+        if language not in ("en", "ru"):
+            raise AppError(422, "VALIDATION_ERROR", "language must be en or ru")
+        content_type = (file.content_type or "").split(";")[0].strip().lower()
+        ext = AUDIO_TYPES.get(content_type)
+        if ext is None:
+            raise AppError(415, "UNSUPPORTED_MEDIA_TYPE", "unsupported audio format")
+        audio = file.file.read(AUDIO_MAX_BYTES + 1)
+        if len(audio) > AUDIO_MAX_BYTES:
+            raise AppError(413, "FILE_TOO_LARGE", f"audio is larger than {AUDIO_MAX_BYTES // (1024 * 1024)} MB")
+        if len(audio) < AUDIO_MIN_BYTES:
+            raise AppError(422, "EMPTY_AUDIO", "the recording is empty")
+        # The question text helps Whisper spell its terms (SQL, pandas...). It is our own text.
+        q = db.get(Question, question_id) if question_id else None
+        result = stt.transcribe(audio, f"answer.{ext}", content_type, language, q.text if q else None)
+        del audio
+        if result.duration_seconds and result.duration_seconds > AUDIO_MAX_SECONDS + 5:
+            raise AppError(413, "AUDIO_TOO_LONG", f"recordings are limited to {AUDIO_MAX_SECONDS} s")
+        if not result.text:
+            raise AppError(422, "NO_SPEECH", "no speech was recognised in the recording")
+        return TranscriptionOut(text=result.text, language=result.language,
+                                duration_seconds=result.duration_seconds, provider=stt.name, is_mock=stt.is_mock)
+
     @app.post("/sessions", response_model=SessionOut, status_code=201)
     def create_session(body: SessionCreate, db: Session = Depends(get_db), llm: LLMProvider = Depends(provider)):
         # LLMError subclasses become 429/502/503/504 responses in llm_error_handler; nothing is saved.
@@ -275,7 +379,7 @@ def create_app(
         db: Session = Depends(get_db),
         llm: LLMProvider = Depends(provider),
     ):
-        res = engine_rules.submit_answer(db, llm, question_id, body.text)  # errors: see handlers
+        res = engine_rules.submit_answer(db, llm, question_id, body.text, body.input_type)  # errors: see handlers
         return AnswerSubmitOut(
             **_answer_out(res.answer, res.hidden).model_dump(),
             follow_up=_question_out(res.follow_up, res.answers) if res.follow_up else None,

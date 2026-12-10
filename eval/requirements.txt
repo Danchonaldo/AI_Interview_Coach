@@ -1,0 +1,2 @@
+# Evaluation tooling only (rater forms). The backend does not need this.
+openpyxl==3.1.5

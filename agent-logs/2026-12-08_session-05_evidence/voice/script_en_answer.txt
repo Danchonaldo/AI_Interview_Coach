@@ -1,0 +1,1 @@
+﻿In my university project I built a small sales dashboard for a student cafe. The task was to show weekly revenue. I cleaned the data in pandas, wrote SQL queries in PostgreSQL, and built the charts in Power BI. As a result, the manager stopped preparing the report by hand and saved about three hours a week.

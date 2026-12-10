@@ -10,6 +10,7 @@ BACKEND = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND))
 # Tests must never hit a real provider or the developer's database.
 os.environ["LLM_PROVIDER"] = "mock"
+os.environ["STT_PROVIDER"] = "mock"  # backend/.env must not switch tests to real Whisper
 # `app.main` builds a module-level app on import, which opens (and migrates) DATABASE_URL.
 # Point it at a throw-away file so test runs never touch backend/data/interview_coach.db.
 _IMPORT_DB_DIR = tempfile.mkdtemp(prefix="interview_coach_tests_")

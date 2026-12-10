@@ -66,3 +66,4 @@ class Answer(SQLModel, table=True):
     top_fix: str
     provider: str  # which LLM provider produced this evaluation
     created_at: datetime = Field(default_factory=utcnow)
+    input_type: str = "text"  # text | voice (recognised speech, possibly edited); no audio is stored

@@ -1,0 +1,12 @@
+interview_coach.stt groq stt ok: model=whisper-large-v3-turbo bytes=849006 audio=26.530000896s 1.69s {'x-ratelimit-limit-requests': '2000', 'x-ratelimit-remaining-requests': '1999', 'x-ratelimit-reset-requests': '43.2s'}
+interview_coach.stt groq stt ok: model=whisper-large-v3-turbo bytes=929646 audio=29.04999936s 1.14s {'x-ratelimit-limit-requests': '2000', 'x-ratelimit-remaining-requests': '1998', 'x-ratelimit-reset-requests': '1m26.4s'}
+interview_coach.stt groq stt ok: model=whisper-large-v3 bytes=849006 audio=26.530000896s 1.23s {'x-ratelimit-limit-requests': '2000', 'x-ratelimit-remaining-requests': '1999', 'x-ratelimit-reset-requests': '43.2s'}
+interview_coach.stt groq stt ok: model=whisper-large-v3 bytes=929646 audio=29.04999936s 1.10s {'x-ratelimit-limit-requests': '2000', 'x-ratelimit-remaining-requests': '1998', 'x-ratelimit-reset-requests': '1m26.4s'}
+== whisper-large-v3-turbo en: WER 5.3%, audio 26.530000896s, took 1.70s
+   In my university project I built a small sales dashboard for a student cafe. The task was to show weekly revenue. I cleaned the data in pandas, wrote SQL queries in PostgreSQL, and built the charts in PowerBy. As a result, the manager stopped preparing the report by hand and saved about 3 hours a week.
+== whisper-large-v3-turbo ru: WER 7.3%, audio 29.04999936s, took 1.14s
+   На учебном проекте я делала дашборд продаж для студенческого кафе. Задача была показать выручку по неделям. Я очистила данные в Pandas, написала SQL-запросы и построила графики. В результате менеджер перестал собирать отчёт вручную и экономил около трёх часов в неделю.
+== whisper-large-v3 en: WER 0.0%, audio 26.530000896s, took 1.23s
+   In my university project I built a small sales dashboard for a student cafe. The task was to show weekly revenue. I cleaned the data in Pandas, wrote SQL queries in PostgreSQL, and built the charts in Power BI. As a result, the manager stopped preparing the report by hand and saved about three hours a week.
+== whisper-large-v3 ru: WER 9.8%, audio 29.04999936s, took 1.11s
+   На учебном проекте я делала дашборд продаж для студенческого кафе Задача была показать выручку по неделям Я очистила данные в Pandas, написала SQL-запросы и построила графики В результате менеджер перестал собирать отчет вручную и экономил около 3 часов в неделю

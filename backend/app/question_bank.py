@@ -28,6 +28,28 @@ BANK: dict[str, dict[str, list[tuple[str, str]]]] = {
             ("behavioral", "Расскажите об ошибке, которую вы допустили в анализе. Как вы её обнаружили и исправили?"),
         ],
     },
+    "frontend": {
+        "en": [
+            ("behavioral", "Tell me about a web interface you built. What was your part and what did you learn?"),
+            ("technical", "How does the browser turn HTML, CSS and JavaScript into pixels, and what makes a page slow?"),
+            ("situational", "A designer's mockup breaks on small phone screens. How do you handle it?"),
+            ("technical", "How do you manage state in a React application, and when would you lift it up?"),
+            ("behavioral", "Describe a hard UI bug you fixed. How did you find the cause?"),
+            ("motivation", "Why do you want to work as a frontend developer, and what are you learning now?"),
+            ("situational", "Users report the page jumps while loading. How do you investigate and fix it?"),
+            ("technical", "How do you make a form accessible to keyboard and screen-reader users?"),
+        ],
+        "ru": [
+            ("behavioral", "Расскажите о веб-интерфейсе, который вы сделали. Какой была ваша часть и чему вы научились?"),
+            ("technical", "Как браузер превращает HTML, CSS и JavaScript в пиксели и что делает страницу медленной?"),
+            ("situational", "Макет дизайнера ломается на маленьких экранах телефонов. Ваши действия?"),
+            ("technical", "Как вы управляете состоянием в React-приложении и когда поднимаете его выше?"),
+            ("behavioral", "Опишите сложный баг в интерфейсе, который вы исправили. Как вы нашли причину?"),
+            ("motivation", "Почему вы хотите работать frontend-разработчиком и что вы изучаете сейчас?"),
+            ("situational", "Пользователи жалуются, что страница прыгает при загрузке. Как вы это исследуете и исправите?"),
+            ("technical", "Как сделать форму доступной для клавиатуры и экранных дикторов?"),
+        ],
+    },
     "marketing_intern": {
         "en": [
             ("behavioral", "Tell me about a campaign or project you helped promote. What was your role and the result?"),
@@ -70,6 +92,28 @@ BANK: dict[str, dict[str, list[tuple[str, str]]]] = {
             ("motivation", "Почему вы хотите работать Python-разработчиком и что вы изучаете сейчас?"),
             ("situational", "Pull request коллеги работает, но его код трудно читать. Как вы дадите обратную связь?"),
             ("technical", "Объясните, что такое виртуальное окружение и зачем оно нужно."),
+        ],
+    },
+    "qa_engineer": {
+        "en": [
+            ("behavioral", "Tell me about an important bug you found. How did you find it and what happened next?"),
+            ("technical", "How would you design test cases for a login form?"),
+            ("situational", "A developer says your bug is not reproducible. What do you do?"),
+            ("technical", "What is the difference between smoke, regression and exploratory testing?"),
+            ("behavioral", "Describe a time you had to test something with unclear requirements."),
+            ("motivation", "Why do you want to work in QA, and which testing tools are you learning?"),
+            ("situational", "The release is tomorrow and you have time for only a third of the test suite. How do you choose?"),
+            ("technical", "What makes a good bug report?"),
+        ],
+        "ru": [
+            ("behavioral", "Расскажите о важном баге, который вы нашли. Как вы его нашли и что было дальше?"),
+            ("technical", "Как бы вы составили тест-кейсы для формы входа?"),
+            ("situational", "Разработчик говорит, что ваш баг не воспроизводится. Ваши действия?"),
+            ("technical", "Чем отличаются smoke-, регрессионное и исследовательское тестирование?"),
+            ("behavioral", "Опишите случай, когда вам нужно было тестировать что-то с неясными требованиями."),
+            ("motivation", "Почему вы хотите работать в тестировании и какие инструменты сейчас изучаете?"),
+            ("situational", "Релиз завтра, а времени хватает только на треть тестов. Как вы выберете, что проверять?"),
+            ("technical", "Каким должен быть хороший баг-репорт?"),
         ],
     },
 }

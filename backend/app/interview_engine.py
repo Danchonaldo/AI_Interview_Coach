@@ -30,6 +30,7 @@ from app.resume import mask_contacts
 from app.schemas import ResumeProfile, SessionCreate
 
 FOLLOW_UP_MAX_SCORE = 3
+RECENT_QUESTIONS_TO_AVOID = 15
 
 
 class AppError(Exception):
@@ -81,6 +82,21 @@ def _norm(text: str) -> str:
     return re.sub(r"[\W_]+", " ", text.lower()).strip()
 
 
+def recent_question_texts(db: Session, role: str, language: str, limit: int = RECENT_QUESTIONS_TO_AVOID) -> list[str]:
+    """Base questions of the latest earlier sessions with the same role and language, newest first.
+
+    Passed to question generation so a new interview does not repeat them (Evaluation v1 found
+    the same behavioral question in every session)."""
+    rows = db.exec(
+        select(Question.text)
+        .join(InterviewSession, Question.session_id == InterviewSession.id)
+        .where(InterviewSession.role == role, InterviewSession.language == language, Question.kind == "base")
+        .order_by(InterviewSession.id.desc(), Question.position)
+        .limit(limit)
+    ).all()
+    return list(dict.fromkeys(rows))
+
+
 def create_session(db: Session, llm: LLMProvider, body: SessionCreate, max_follow_ups: int) -> InterviewSession:
     profile: Optional[ResumeProfile] = None
     if body.resume_id is not None:
@@ -89,10 +105,10 @@ def create_session(db: Session, llm: LLMProvider, body: SessionCreate, max_follo
             raise AppError(404, "NOT_FOUND", "resume not found")
         profile = ResumeProfile.model_validate_json(resume.profile_json)
 
-    args = [body.role, body.language, body.level, body.num_questions]
-    if profile is not None:
-        args.append(profile)  # positional: keeps v1-style test fakes (`*a`) working
-    qs = llm.generate_questions(*args)  # LLMError -> handler; nothing has been saved yet
+    avoid = recent_question_texts(db, body.role, body.language)
+    # LLMError -> handler; nothing has been saved yet
+    qs = llm.generate_questions(body.role, body.language, body.level, body.num_questions,
+                                profile=profile, avoid=avoid)
 
     s = InterviewSession(
         role=body.role, language=body.language, level=body.level, provider=llm.name,
@@ -147,7 +163,8 @@ def _maybe_insert_follow_up(
     return fu
 
 
-def submit_answer(db: Session, llm: LLMProvider, question_id: int, text: str) -> SubmitResult:
+def submit_answer(db: Session, llm: LLMProvider, question_id: int, text: str,
+                  input_type: str = "text") -> SubmitResult:
     q = db.get(Question, question_id)
     if q is None:
         raise AppError(404, "NOT_FOUND", "question not found")
@@ -160,14 +177,15 @@ def submit_answer(db: Session, llm: LLMProvider, question_id: int, text: str) ->
         raise AppError(409, "REANSWER_NOT_ALLOWED", "in simulation mode each question is answered once")
 
     # Contact data typed into an answer is masked before it leaves the machine.
-    ev = llm.evaluate_answer(s.role, s.language, s.level, q.text, mask_contacts(text))
+    # The category decides how STRUCTURE is judged: STAR for stories, logical flow for technical.
+    ev = llm.evaluate_answer(s.role, s.language, s.level, q.text, mask_contacts(text), category=q.category)
     scores = ev.model_dump(exclude={"follow_up"})
 
     a = existing
     if a is None:
-        a = Answer(question_id=question_id, text=text, provider=llm.name, **scores)
+        a = Answer(question_id=question_id, text=text, provider=llm.name, input_type=input_type, **scores)
     else:  # re-answering a question replaces the previous attempt
-        a.text, a.provider, a.created_at = text, llm.name, utcnow()
+        a.text, a.provider, a.created_at, a.input_type = text, llm.name, utcnow(), input_type
         for k, v in scores.items():
             setattr(a, k, v)
     db.add(a)

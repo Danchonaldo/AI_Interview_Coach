@@ -1,0 +1,13 @@
+[   0.5s] === TRAINING, English, desktop, voice + text
+[   4.5s] session 8 created: training, en, provider=groq
+[   4.6s] TTS voices in headless Chrome: {'total': 5, 'ru': ['Microsoft Irina - Russian (Russia)', 'Microsoft Pavel - Russian (Russia)'], 'en': 3}
+[   4.6s] speaker button visible: True
+[   5.3s] Q1: recording (timer visible, textarea locked)
+[  28.4s] Q1: stopped, 'Recognising' shown
+[  29.8s] Q1: recognised in 1.4s -> 'In my university project I built a small sales dashboard for a student cafe. The task was to show weekly revenue. I cleaned the data in pandas, wrote SQL queries in PostgreSQL, and built the charts in Power BI. As a result, the manager stopped preparing the report by hand and saved about three hours a week.'
+[  30.3s] Q1: transcript edited by typing
+[  32.2s] Q1: real Groq feedback shown, score 3.7
+[  34.4s] answer input types (position, type): [(1, 'voice'), (2, 'text')]
+[  35.6s] training finished -> results screen
+[  35.6s] localStorage keys: ['skillquest.input']
+[  36.0s] VOICE E2E DONE

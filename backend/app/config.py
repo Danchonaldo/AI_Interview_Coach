@@ -19,6 +19,7 @@ load_dotenv(BACKEND_DIR / ".env", override=False)
 
 GROQ_DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
 GROQ_DEFAULT_MODEL = "openai/gpt-oss-120b"
+GROQ_DEFAULT_STT_MODEL = "whisper-large-v3"
 
 
 @dataclass(frozen=True)
@@ -35,6 +36,8 @@ class Settings:
     llm_timeout_seconds: float
     llm_max_retries: int  # SDK-level retries for connection errors, 408/409/429/5xx
     max_follow_ups: int  # adaptive follow-up questions allowed per new session (0-3)
+    stt_provider: str  # speech-to-text: "groq" | "mock"
+    groq_stt_model: str
     cors_origins: tuple[str, ...]
 
 
@@ -71,6 +74,11 @@ def get_settings() -> Settings:
         llm_timeout_seconds=float(os.getenv("LLM_TIMEOUT_SECONDS", "60")),
         llm_max_retries=_int_env("LLM_MAX_RETRIES", 1),
         max_follow_ups=max(0, min(3, _int_env("MAX_FOLLOW_UPS", 3))),
+        # Speech defaults to Groq Whisper only when the LLM is Groq too; otherwise the labelled mock.
+        stt_provider=os.getenv(
+            "STT_PROVIDER", "groq" if os.getenv("LLM_PROVIDER", "mock").strip().lower() == "groq" else "mock"
+        ).strip().lower(),
+        groq_stt_model=os.getenv("GROQ_STT_MODEL", GROQ_DEFAULT_STT_MODEL).strip() or GROQ_DEFAULT_STT_MODEL,
         cors_origins=tuple(
             o.strip()
             for o in os.getenv(

@@ -32,9 +32,9 @@ class CountingProvider(MockProvider):
         self.evaluations = 0
         self.recommend_error: Exception | None = None
 
-    def evaluate_answer(self, *a):
+    def evaluate_answer(self, *a, **kw):
         self.evaluations += 1
-        return super().evaluate_answer(*a)
+        return super().evaluate_answer(*a, **kw)
 
     def recommend(self, *a):
         if self.recommend_error:
@@ -178,7 +178,7 @@ def test_simulation_with_distinct_follow_ups_stops_at_three(db_url):
     class Distinct(MockProvider):
         n = 0
 
-        def evaluate_answer(self, role, language, level, question, answer):
+        def evaluate_answer(self, role, language, level, question, answer, category=None):
             Distinct.n += 1
             return Evaluation(relevance=1, structure=1, specificity=1, feedback="f", improved_answer="i",
                               top_fix="t", follow_up=f"Clarifying question number {Distinct.n}: what did you do?")
@@ -233,9 +233,23 @@ def test_session_digest_masks_contacts_and_shortens_answers():
         top_fix = "Add a result."
 
     d = session_digest([Q(1), Q(2)], {1: A()})
-    assert len(d) == 1 and d[0]["question_id"] == 1
+    assert len(d) == 1 and d[0]["question_id"] == 1 and d[0]["number"] == 1
     assert "fake.person@example.com" not in d[0]["answer"] and "[EMAIL]" in d[0]["answer"]
     assert len(d[0]["answer"]) <= 402
+
+
+def test_digest_numbers_questions_as_the_candidate_sees_them():
+    """Text must cite "Question 2", not the database id (live Groq wrote "questions 10 and 16")."""
+    class Q:
+        def __init__(self, id): self.id, self.kind, self.category, self.text = id, "base", "technical", "Q?"
+
+    class A:
+        text, relevance, structure, specificity, top_fix = "ok", 2, 2, 2, "fix"
+
+    d = session_digest([Q(10), Q(16), Q(11)], {16: A(), 11: A()})
+    assert [(x["question_id"], x["number"]) for x in d] == [(16, 2), (11, 3)]
+    _, user = recommend_prompt("data_analyst", "en", "intern", d)
+    assert 'by their "number"' in user and "never write a question_id in the text" in user
 
 
 def test_recommend_prompt_delimits_record():

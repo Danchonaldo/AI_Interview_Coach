@@ -1,0 +1,5 @@
+en ' you' [{'text': ' you', 'no_speech_prob': 0.7006836, 'avg_logprob': -0.7080598, 'compression_ratio': 0.33333334}]
+ru ' Продолжение следует...' [{'text': ' Продолжение следует...', 'no_speech_prob': 0.7006836, 'avg_logprob': -0.26884598, 'compression_ratio': 0.8367347}]
+speech en [(0.0061, -0.199), (0.0061, -0.199), (0.0061, -0.199), (0.0061, -0.199)]
+speech ru [(0.0015, -0.06), (0.0015, -0.06), (0.0015, -0.06), (0.0015, -0.06)]
+after fix, silence ru -> '' (empty means the API answers 422 NO_SPEECH)

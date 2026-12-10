@@ -16,7 +16,7 @@ class ScriptedProvider(MockProvider):
         self.follow_up = "Which exact query did you write, and how long did it take to run before and after?"
         self.sent_answers: list[str] = []
 
-    def evaluate_answer(self, role, language, level, question, answer):
+    def evaluate_answer(self, role, language, level, question, answer, category=None):
         self.sent_answers.append(answer)
         r, s, sp = self.scores
         return Evaluation(relevance=r, structure=s, specificity=sp, feedback="fb", improved_answer="ia",

@@ -28,6 +28,7 @@ MIGRATIONS: list[tuple[str, str, str]] = [
     ("question", "parent_question_id", "INTEGER REFERENCES question(id)"),
     ("question", "source", "VARCHAR NOT NULL DEFAULT 'general'"),
     ("question", "project_ref", "VARCHAR"),
+    ("answer", "input_type", "VARCHAR NOT NULL DEFAULT 'text'"),
 ]
 
 

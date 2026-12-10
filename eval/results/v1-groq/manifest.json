@@ -1,0 +1,14 @@
+{
+  "provider": "groq",
+  "is_mock": false,
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "low",
+  "max_completion_tokens": 4096,
+  "temperature": 0,
+  "dataset": "answers_v1.jsonl",
+  "dataset_sha256": "ed56aedde1ae6c787439a988d03d266ac2d8bb392f6223d6063d90da5e22c5af",
+  "subsets_sha256": "f0b3c85788033e2b3c86970112529b60e27523894c6a9c4a0792b1a15f5b04b6",
+  "prompts_fingerprint": "e338e49b1f252e1f",
+  "created_at": "2026-12-09T19:05:26+00:00",
+  "code": "6fcd3ea+uncommitted"
+}

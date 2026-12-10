@@ -1,0 +1,93 @@
+{
+  "r1": "R1 (ChatGPT, ai)",
+  "r2": "R2 (team member, human)",
+  "both_human": false,
+  "pair": {
+    "n": 60,
+    "all_criteria_within_1": 1.0,
+    "overall_spearman": 0.967,
+    "overall_mae": 0.306,
+    "per_criterion": {
+      "relevance": {
+        "n": 60,
+        "within_1": 1.0,
+        "exact": 0.717,
+        "mae": 0.283,
+        "bias": 0.25,
+        "weighted_kappa": 0.917,
+        "mean_grader": 3.8,
+        "mean_reference": 3.55
+      },
+      "structure": {
+        "n": 60,
+        "within_1": 1.0,
+        "exact": 0.583,
+        "mae": 0.417,
+        "bias": 0.417,
+        "weighted_kappa": 0.912,
+        "mean_grader": 3.37,
+        "mean_reference": 2.95
+      },
+      "specificity": {
+        "n": 60,
+        "within_1": 1.0,
+        "exact": 0.75,
+        "mae": 0.25,
+        "bias": 0.217,
+        "weighted_kappa": 0.946,
+        "mean_grader": 3.33,
+        "mean_reference": 3.12
+      }
+    },
+    "misses_ge_2": []
+  },
+  "distributions": {
+    "R1 (ChatGPT, ai)": {
+      "relevance": {
+        "1": 3,
+        "2": 9,
+        "3": 9,
+        "4": 15,
+        "5": 24
+      },
+      "structure": {
+        "1": 11,
+        "2": 6,
+        "3": 13,
+        "4": 10,
+        "5": 20
+      },
+      "specificity": {
+        "1": 10,
+        "2": 7,
+        "3": 15,
+        "4": 9,
+        "5": 19
+      }
+    },
+    "R2 (team member, human)": {
+      "relevance": {
+        "1": 3,
+        "2": 16,
+        "3": 7,
+        "4": 13,
+        "5": 21
+      },
+      "structure": {
+        "1": 17,
+        "2": 6,
+        "3": 16,
+        "4": 5,
+        "5": 16
+      },
+      "specificity": {
+        "1": 15,
+        "2": 8,
+        "3": 12,
+        "4": 5,
+        "5": 20
+      }
+    }
+  },
+  "problems": []
+}

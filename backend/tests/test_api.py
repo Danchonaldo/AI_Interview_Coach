@@ -108,10 +108,10 @@ def test_persistence_across_restart(db_url):
 class _BrokenProvider:
     name, is_mock = "broken", False
 
-    def generate_questions(self, *a) -> QuestionSet:
+    def generate_questions(self, *a, **kw) -> QuestionSet:
         raise LLMError("boom")
 
-    def evaluate_answer(self, *a) -> Evaluation:
+    def evaluate_answer(self, *a, **kw) -> Evaluation:
         raise LLMError("boom")
 
 

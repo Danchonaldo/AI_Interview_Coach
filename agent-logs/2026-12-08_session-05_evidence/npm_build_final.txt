@@ -1,0 +1,6 @@
+dist/assets/onest-latin-ext-wght-normal-QAhDxQuo.woff2          28.45 kB
+dist/assets/onest-latin-wght-normal-Dun_Rd-l.woff2              33.76 kB
+dist/assets/index-DwBfnuxs.css                                  39.21 kB │ gzip: 14.70 kB
+dist/assets/index-DO2DmG2_.js                                  264.67 kB │ gzip: 81.75 kB
+
+✓ built in 671ms

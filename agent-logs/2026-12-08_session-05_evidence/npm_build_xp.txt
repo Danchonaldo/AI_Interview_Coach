@@ -1,0 +1,31 @@
+
+> ai-interview-coach-frontend@0.1.0 build
+> vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 25 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                  0.55 kB │ gzip:  0.33 kB
+dist/assets/pixelify-sans-cyrillic-400-normal-DfOZNMlW.woff      4.41 kB
+dist/assets/pixelify-sans-cyrillic-600-normal-B3EuUOZG.woff      4.47 kB
+dist/assets/pixelify-sans-latin-ext-400-normal-DdH6zlBQ.woff2    5.36 kB
+dist/assets/pixelify-sans-latin-ext-600-normal-Dha6RiOG.woff2    5.56 kB
+dist/assets/pixelify-sans-latin-ext-400-normal-BkfTUL4s.woff     7.44 kB
+dist/assets/pixelify-sans-latin-ext-600-normal-CDaIumwU.woff     7.65 kB
+dist/assets/pixelify-sans-latin-400-normal-DLrIX9QE.woff2        7.69 kB
+dist/assets/pixelify-sans-latin-600-normal-Dd_Dy7u5.woff2        8.21 kB
+dist/assets/pixelify-sans-latin-400-normal-JapMNN6Z.woff        10.26 kB
+dist/assets/onest-cyrillic-ext-wght-normal-DOFToQv1.woff2       10.54 kB
+dist/assets/pixelify-sans-latin-600-normal-BNlgYbDL.woff        10.77 kB
+dist/assets/onest-vietnamese-wght-normal-BBxOatbv.woff2         12.40 kB
+dist/assets/onest-cyrillic-wght-normal-DayYxulF.woff2           15.86 kB
+dist/assets/onest-symbols-wght-normal-DxQzqQfC.woff2            18.16 kB
+dist/assets/onest-math-wght-normal-Bl4ZGkZl.woff2               25.48 kB
+dist/assets/onest-latin-ext-wght-normal-QAhDxQuo.woff2          28.45 kB
+dist/assets/onest-latin-wght-normal-Dun_Rd-l.woff2              33.76 kB
+dist/assets/index-DwBfnuxs.css                                  39.21 kB │ gzip: 14.70 kB
+dist/assets/index-DO2DmG2_.js                                  264.67 kB │ gzip: 81.75 kB
+
+✓ built in 1.07s

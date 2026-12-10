@@ -1,0 +1,29 @@
+Browser checks, 2026-12-08, LLM_PROVIDER=mock, temporary SQLite DB, Vite dev server (localhost:5173).
+Values below are copied from tool outputs.
+
+Upload notes.txt (text/plain)        -> backend 415, UI: "Only PDF resumes are supported."
+Upload resume_fictional_en.pdf       -> 201, "1 page read. Hidden before anything was sent to the AI:
+                                        email, links, dates, phone, personal fields, name."
+Training session 1 (python_developer, en, resume):
+  Q1 answer "I worked on the bot with my team and it went well." -> 1.0, follow-up added
+  ("Question 1 of 8", "1 answered, 1/3 follow-ups", "Follow-up to question 1")
+  Q8 "I would check logs." -> 1.0; Try this one again (textarea prefilled with the old answer) -> 3.7
+  Finish -> results 3.8, 3 recommendations, "Based on questions 1, 2, 8"
+Simulation session 2 (data_analyst, ru, resume_fictional_ru.pdf), before finish:
+  GET /api/sessions/2 -> {"status":"in_progress","hidden":true,"summary":null,
+                          "evals":[null,null,null,null,null,null,null,null]}
+  GET /api/sessions list item overall -> null
+  page text matches /out of 5|Fix this first|Relevance|\d\/5(?!\d)/ -> false
+  after finish -> overall 2.9, recommendations in Russian ([MOCK-рекомендация, не ИИ] ...)
+Session 3 (training): Continue -> "Question 2 of 8 | follow-up shown";
+  Finish early -> "Finish now with 1 of 8 answered? Unanswered questions won't be scored." -> results 2.7
+Session 4 (simulation, via API for the screenshot): answer responses "eval: None" twice.
+#/results/999 -> "Not found. It may have been deleted." + Go home
+#/nowhere     -> "Nothing here."
+Backend stopped -> "Can't reach the server. Start the backend and try again." (Home, Setup),
+                   header "Server offline", mode doors disabled; backend restarted -> Try again loads Setup.
+Mobile 375x812 and desktop 1280x900 checked for Home, Setup, Interview, Results, History.
+
+screenshots/desktop_*.png, mobile_*.png : headless Chrome, final code (mobile via a 375 px iframe).
+screenshots/pane_*.jpg/png              : built-in browser captures taken during the interactive run
+                                          (some before small text fixes, e.g. "/5" font, mock-badge wrap).
