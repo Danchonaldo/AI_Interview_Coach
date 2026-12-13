@@ -240,6 +240,9 @@ Engineering decisions log. Newest at the bottom. Format: context → decision �
   snapshot, fingerprint `e338e49b1f252e1f` reproduced) and v2, stability 20 × 3. The eval ran from
   a frozen copy of the v2 code so product fixes made meanwhile could not leak into the run.
   `eval/compare_versions.py` produces the before/after tables.
+- **Outcome (Dec 13):** only part of the protocol ran before the code freeze — v2 questions 8/8 and
+  54/60 re-grades; the hold-out, v2 recommendations and stability were not run (free-plan token
+  quota). Results are published as partial in `eval/results/v2-groq/REPORT.md`.
 - **Test doubles:** fake providers in tests accept the new keyword arguments (`**kw`); assertions
   were not changed. 18 regression tests in `backend/tests/test_ai_v2.py`.
 

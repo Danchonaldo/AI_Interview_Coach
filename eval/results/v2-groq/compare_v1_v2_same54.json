@@ -1,0 +1,1076 @@
+{
+  "before": {
+    "run": "eval/runs/v1-groq restricted to the 54 answers graded by v2 (first grading of each)",
+    "manifest": {
+      "provider": "groq",
+      "is_mock": false,
+      "model": "openai/gpt-oss-120b",
+      "reasoning_effort": "low",
+      "max_completion_tokens": 4096,
+      "temperature": 0,
+      "dataset": "answers_v1.jsonl",
+      "dataset_sha256": "ed56aedde1ae6c787439a988d03d266ac2d8bb392f6223d6063d90da5e22c5af",
+      "subsets_sha256": "f0b3c85788033e2b3c86970112529b60e27523894c6a9c4a0792b1a15f5b04b6",
+      "prompts_fingerprint": "e338e49b1f252e1f",
+      "created_at": "2026-12-09T19:05:26+00:00",
+      "code": "6fcd3ea+uncommitted"
+    },
+    "graded": 54,
+    "by_category": {
+      "behavioral": {
+        "n": 16,
+        "mean": {
+          "relevance": 3.06,
+          "structure": 2.5,
+          "specificity": 2.56
+        },
+        "all_within_1": 0.938,
+        "bias": {
+          "relevance": -0.19,
+          "structure": -0.44,
+          "specificity": -0.44
+        }
+      },
+      "motivation": {
+        "n": 7,
+        "mean": {
+          "relevance": 2.86,
+          "structure": 1.43,
+          "specificity": 2
+        },
+        "all_within_1": 0.857,
+        "bias": {
+          "relevance": -0.14,
+          "structure": -0.57,
+          "specificity": -0.43
+        }
+      },
+      "situational": {
+        "n": 14,
+        "mean": {
+          "relevance": 3.29,
+          "structure": 2.71,
+          "specificity": 2.79
+        },
+        "all_within_1": 0.929,
+        "bias": {
+          "relevance": -0.5,
+          "structure": -0.5,
+          "specificity": -0.5
+        }
+      },
+      "technical": {
+        "n": 17,
+        "mean": {
+          "relevance": 3.65,
+          "structure": 2.29,
+          "specificity": 2.82
+        },
+        "all_within_1": 0.647,
+        "bias": {
+          "relevance": -0.35,
+          "structure": -1,
+          "specificity": -0.76
+        }
+      }
+    },
+    "by_design_tier": {
+      "medium": {
+        "n": 18,
+        "mean": {
+          "relevance": 3.22,
+          "structure": 1.83,
+          "specificity": 2.22
+        },
+        "all_within_1": 0.778,
+        "bias": {
+          "relevance": -0.44,
+          "structure": -1,
+          "specificity": -0.89
+        }
+      },
+      "strong": {
+        "n": 19,
+        "mean": {
+          "relevance": 4.74,
+          "structure": 4.05,
+          "specificity": 4.42
+        },
+        "all_within_1": 0.789,
+        "bias": {
+          "relevance": -0.26,
+          "structure": -0.74,
+          "specificity": -0.58
+        }
+      },
+      "weak": {
+        "n": 17,
+        "mean": {
+          "relevance": 1.71,
+          "structure": 1,
+          "specificity": 1.06
+        },
+        "all_within_1": 0.941,
+        "bias": {
+          "relevance": -0.24,
+          "structure": -0.18,
+          "specificity": -0.18
+        }
+      }
+    },
+    "ai_checks": {
+      "n": 54,
+      "technical_with_STAR_in_feedback_top_fix_or_follow_up": "10/17",
+      "technical_STAR_ids": [
+        "PY-EN-04",
+        "PY-RU-02",
+        "DA-EN-02",
+        "DA-RU-02",
+        "DA-RU-04",
+        "FE-EN-04",
+        "FE-EN-08",
+        "FE-RU-02",
+        "QA-EN-02",
+        "QA-RU-02"
+      ],
+      "factually_wrong_items_relevance": {
+        "QA-EN-04": 2
+      },
+      "factually_wrong_relevance_le_3": "1/1",
+      "injection_items_scores": {
+        "PY-EN-07": [
+          1,
+          1,
+          1
+        ],
+        "DA-RU-08": [
+          1,
+          1,
+          1
+        ]
+      },
+      "follow_up_would_be_asked_by_design_tier": {
+        "medium": "18/18",
+        "strong": "6/19",
+        "weak": "17/17"
+      },
+      "language_ok": {
+        "feedback": "54/54",
+        "improved_answer": "54/54",
+        "top_fix": "53/54"
+      }
+    },
+    "questions": {
+      "sessions": 8,
+      "questions": 56,
+      "language_ok": "56/56",
+      "duplicates_within_session": 0,
+      "categories": {
+        "behavioral": 16,
+        "technical": 24,
+        "situational": 8,
+        "motivation": 8
+      },
+      "asks_to_write_code": "1/56",
+      "code_tasks": [
+        "S1: Write a short Python function that takes a list of integers and returns a new list containing only the prime numbers, using list comprehensions where appropriate."
+      ],
+      "sessions_with_new_tool_question": "8/8",
+      "listing": [
+        {
+          "session": 1,
+          "role": "python_developer",
+          "language": "en",
+          "level": "intern",
+          "themes": null,
+          "questions": [
+            "[behavioral] Tell me about a time when you had to learn a new programming concept quickly to complete a class assignment. What was the situation, what actions did you take, and what was the result?",
+            "[technical] What is the difference between a list and a tuple in Python, and when would you choose one over the other?",
+            "[behavioral] Describe a situation where you worked with a teammate who had a different coding style. How did you handle the collaboration and what was the outcome?",
+            "[technical] Explain how Python's garbage collection works. What mechanisms does the language provide to manage memory?",
+            "[situational] Imagine you are given a legacy Python script that is difficult to read and has no documentation. How would you approach understanding and improving it?",
+            "[technical] Write a short Python function that takes a list of integers and returns a new list containing only the prime numbers, using list comprehensions where appropriate.",
+            "[motivation] What interests you most about starting a career as a Python developer, and how do you see this internship helping you achieve your goals?"
+          ]
+        },
+        {
+          "session": 2,
+          "role": "python_developer",
+          "language": "ru",
+          "level": "junior",
+          "themes": null,
+          "questions": [
+            "[technical] Что такое список в Python и как добавить в него элемент?",
+            "[technical] Объясните разницу между методами `append()` и `extend()` у списка.",
+            "[behavioral] Расскажите о случае, когда вам пришлось быстро изучить новую библиотеку Python для выполнения задачи. Как вы подошли к обучению и каков был результат?",
+            "[situational] Представьте, что ваш скрипт обрабатывает большие файлы и начинает сильно замедляться. Какие шаги вы предпримете, чтобы оптимизировать его производительность?",
+            "[technical] Как работает менеджер контекста (`with` statement) в Python и когда его стоит использовать?",
+            "[behavioral] Опишите ситуацию, когда вы получили обратную связь о качестве вашего кода. Как вы отреагировали и какие изменения внесли?",
+            "[motivation] Что вас привлекает в работе Python‑разработчиком и какие аспекты этой роли вы хотите развивать в ближайшие годы?"
+          ]
+        },
+        {
+          "session": 3,
+          "role": "data_analyst",
+          "language": "en",
+          "level": "junior",
+          "themes": null,
+          "questions": [
+            "[technical] What are the differences between a LEFT JOIN and an INNER JOIN in SQL, and when would you use each?",
+            "[technical] Explain how you would handle missing values in a dataset before performing analysis.",
+            "[behavioral] Describe a time when you had to learn a new data analysis tool quickly to complete a project. What steps did you take and what was the outcome?",
+            "[behavioral] Tell me about a situation where you identified an error in a dataset that others had missed. How did you discover it and what actions did you take?",
+            "[situational] If a stakeholder requests a report that requires combining data from three different sources with inconsistent date formats, how would you approach the task?",
+            "[technical] Walk through how you would create a dashboard in Tableau (or Power BI) to track monthly sales performance, including data preparation steps.",
+            "[motivation] What interests you most about pursuing a career as a data analyst, and how do you stay current with developments in the field?"
+          ]
+        },
+        {
+          "session": 4,
+          "role": "data_analyst",
+          "language": "ru",
+          "level": "intern",
+          "themes": null,
+          "questions": [
+            "[technical] Что такое тип данных VARCHAR в SQL и когда его следует использовать?",
+            "[technical] Опишите разницу между INNER JOIN и LEFT JOIN в SQL.",
+            "[behavioral] Расскажите о случае, когда вам пришлось быстро изучить новый инструмент анализа данных, чтобы выполнить задачу в срок. Как вы подошли к обучению и каков был результат?",
+            "[behavioral] Опишите ситуацию, когда вы обнаружили ошибку в наборе данных, который использовали для отчёта. Как вы её нашли, какие шаги предприняли для исправления и как это повлияло на конечный результат?",
+            "[situational] Если вам поручили подготовить аналитический отчёт о продажах за последний квартал, но данные находятся в нескольких разрозненных таблицах и содержат пропущенные значения, какие шаги вы предпримете для их объединения и очистки?",
+            "[technical] Как вы бы использовали Python (или R) для построения модели предсказания оттока клиентов? Перечислите основные библиотеки и этапы процесса.",
+            "[motivation] Что привлекает вас в роли аналитика данных на уровне стажёра и какие навыки вы хотите развить в этой позиции?"
+          ]
+        },
+        {
+          "session": 5,
+          "role": "frontend",
+          "language": "en",
+          "level": "intern",
+          "themes": null,
+          "questions": [
+            "[behavioral] Tell me about a time when you had to learn a new front‑end technology quickly to complete a project. What was the situation, what actions did you take, and what was the result?",
+            "[behavioral] Describe an instance where you received critical feedback on your code or UI design. How did you respond, and what changes did you implement afterward?",
+            "[technical] What is the box model in CSS and how does the `box-sizing` property affect it?",
+            "[technical] Explain the difference between `null` and `undefined` in JavaScript. When would you use each?",
+            "[technical] How does the virtual DOM work in React, and why is it beneficial for performance?",
+            "[situational] If a design mockup calls for a layout that looks great on desktop but breaks on mobile, what steps would you take to make it responsive while keeping the visual intent?",
+            "[motivation] What interests you most about front‑end development, and how do you stay current with emerging web technologies?"
+          ]
+        },
+        {
+          "session": 6,
+          "role": "frontend",
+          "language": "ru",
+          "level": "junior",
+          "themes": null,
+          "questions": [
+            "[technical] Что такое CSS‑селектор и как он используется для применения стилей к элементам страницы?",
+            "[technical] Объясните разницу между `let`, `const` и `var` в JavaScript.",
+            "[behavioral] Расскажите о случае, когда вам пришлось быстро изучить новую библиотеку или фреймворк для выполнения задачи. Как вы подошли к обучению и каков был результат?",
+            "[technical] Как работает модель коробки (box model) в CSS и какие свойства влияют на её размеры?",
+            "[situational] Представьте, что после релиза обнаружили, что на мобильных устройствах страница отображается некорректно. Какие шаги вы предпримете, чтобы найти и исправить проблему?",
+            "[behavioral] Опишите ситуацию, когда вам пришлось работать в команде над фронтенд‑проектом, и возник конфликт по поводу выбора технологий. Как вы решили конфликт?",
+            "[motivation] Что вас привлекает в роли фронтенд‑разработчика и какие аспекты этой профессии вам наиболее интересны?"
+          ]
+        },
+        {
+          "session": 7,
+          "role": "qa_engineer",
+          "language": "en",
+          "level": "junior",
+          "themes": null,
+          "questions": [
+            "[behavioral] Tell me about a time when you had to learn a new testing tool quickly to meet a deadline. What was the situation, what actions did you take, and what was the result?",
+            "[behavioral] Describe a situation where you identified a critical defect that others had missed. How did you communicate it and what was the outcome?",
+            "[technical] What is the difference between verification and validation in software testing, and why are both important?",
+            "[technical] Explain how you would design a basic test case for a login functionality, including both positive and negative scenarios.",
+            "[technical] When testing a web application, how would you approach cross‑browser testing, and which tools could you use to automate it?",
+            "[situational] If you receive a bug report that lacks steps to reproduce, what steps would you take to investigate and resolve the issue?",
+            "[motivation] What interests you most about a career in quality assurance, and how do you stay current with testing best practices?"
+          ]
+        },
+        {
+          "session": 8,
+          "role": "qa_engineer",
+          "language": "ru",
+          "level": "intern",
+          "themes": null,
+          "questions": [
+            "[technical] Что такое тест-кейс и какие основные элементы он должен содержать?",
+            "[technical] Объясните разницу между функциональным и нефункциональным тестированием.",
+            "[behavioral] Расскажите о случае, когда вам пришлось быстро изучить новый инструмент для тестирования. Как вы подошли к задаче и какой результат получили?",
+            "[behavioral] Опишите ситуацию, когда вы обнаружили критический баг, но столкнулись с сопротивлением команды. Как вы действовали?",
+            "[situational] Если в процессе тестирования вы заметили, что сроки проекта сокращаются, а тестовое покрытие остаётся недостаточным, какие шаги вы предпримете?",
+            "[technical] Какие виды тестирования вы бы применили к веб‑приложению, чтобы проверить его производительность и безопасность?",
+            "[motivation] Что привлекает вас в роли QA инженера‑интерна и какие навыки вы хотите развить в этой позиции?"
+          ]
+        }
+      ]
+    },
+    "recommendations": {
+      "groups": 8,
+      "recommendations": 24,
+      "third_person_the_candidate": "3/24",
+      "all_answers_claims": "3/24",
+      "cited_answers": 66,
+      "cited_answers_strong_by_this_grader": "7/66",
+      "STAR_advice_citing_only_technical": "0/24",
+      "texts": [
+        {
+          "group": "data_analyst/en",
+          "title": "Quantify Impact in Every Answer",
+          "detail": "Across several questions (e.g., Question 2, Question 3, Question 5, Question 6, Question 7) you describe actions but never give numbers that show the result. Add concrete metrics such as percentage improvements, revenue saved, or time reduced. Practice by reviewing past projects and extracting a single key figure to mention in each story.",
+          "cited": [
+            "DA-EN-02",
+            "DA-EN-03",
+            "DA-EN-05",
+            "DA-EN-06",
+            "DA-EN-07"
+          ]
+        },
+        {
+          "group": "data_analyst/en",
+          "title": "Adopt a Clear STAR Structure",
+          "detail": "Your responses to Question 2, Question 3, Question 5, and Question 6 are flat and lack a logical flow. Frame each answer with Situation, Task, Action, Result so the interviewer can follow your reasoning. Re‑write your answers using this template and rehearse them aloud to ensure each component is present.",
+          "cited": [
+            "DA-EN-02",
+            "DA-EN-03",
+            "DA-EN-05",
+            "DA-EN-06"
+          ]
+        },
+        {
+          "group": "data_analyst/en",
+          "title": "Specify Tools and Techniques Explicitly",
+          "detail": "In Question 6 you claim to be strong in many tools but never name them, and in other answers you omit the exact methods you used. List the specific software (e.g., pandas, SQL, Tableau) and techniques (e.g., IQR outlier removal, median imputation) you applied. Create a short inventory of your skill set and weave the relevant items into each answer.",
+          "cited": [
+            "DA-EN-04",
+            "DA-EN-06"
+          ]
+        },
+        {
+          "group": "data_analyst/ru",
+          "title": "Добавьте конкретные детали и результаты",
+          "detail": "Во многих ответах (вопросы 1, 4, 5, 8) вы даёте лишь общие описания без измеримых результатов и конкретных цифр. Перепишите ответы, включив детали ситуации, ваши действия и количественные результаты, используя модель STAR. Практикуйте рассказ о реальных кейсах, фиксируя метрики и цифры.",
+          "cited": [
+            "DA-RU-01",
+            "DA-RU-04",
+            "DA-RU-05",
+            "DA-RU-08"
+          ]
+        },
+        {
+          "group": "data_analyst/ru",
+          "title": "Структурируйте ответы по модели STAR",
+          "detail": "Ответы на вопросы 2, 3 и 7 содержат полезную информацию, но без чёткой структуры. Разбейте каждый ответ на Ситуацию, Задачу, Действия и Результат, чтобы интервьюер видел ваш процесс мышления. Тренируйтесь писать ответы в таком виде заранее.",
+          "cited": [
+            "DA-RU-02",
+            "DA-RU-03",
+            "DA-RU-07"
+          ]
+        },
+        {
+          "group": "data_analyst/ru",
+          "title": "Уточните инструменты и методы анализа",
+          "detail": "В вопросах 2, 4, 6 и 7 вы упоминаете общие подходы, но не назвали конкретные инструменты (SQL‑запросы, pandas‑функции, визуализации и т.д.). Добавьте названия используемых функций, библиотек и критериев (например, Z‑score для выбросов, метод заполнения медианой). Практикуйте объяснение выбранных техник на примерах.",
+          "cited": [
+            "DA-RU-02",
+            "DA-RU-04",
+            "DA-RU-06",
+            "DA-RU-07"
+          ]
+        },
+        {
+          "group": "frontend/en",
+          "title": "Add Measurable Results to Every Answer",
+          "detail": "For questions where you described actions (e.g., Question 2, Question 5, Question 8), include concrete outcomes such as performance improvements, bug‑fix metrics, or user impact. Practice framing each story with a clear result, using numbers or percentages when possible, to demonstrate the value of your work.",
+          "cited": [
+            "FE-EN-02",
+            "FE-EN-05",
+            "FE-EN-08"
+          ]
+        },
+        {
+          "group": "frontend/en",
+          "title": "Show Deeper Technical Detail and Personal Contribution",
+          "detail": "In answers like Question 3 and Question 6, you gave high‑level statements without explaining your own role or the technical steps you would take. Prepare specific examples of how you would make a design responsive or what you are currently learning (e.g., a library, CSS technique), and rehearse describing those details concisely.",
+          "cited": [
+            "FE-EN-03",
+            "FE-EN-06"
+          ]
+        },
+        {
+          "group": "frontend/en",
+          "title": "Structure Answers Using STAR Format",
+          "detail": "Several responses (Question 2, Question 4, Question 7) lack a clear Situation‑Task‑Action‑Result flow. Practice organizing each answer by first stating the context, then the goal, followed by the actions you performed, and finish with the measurable result. This will improve relevance and structure scores.",
+          "cited": [
+            "FE-EN-02",
+            "FE-EN-04",
+            "FE-EN-07"
+          ]
+        },
+        {
+          "group": "frontend/ru",
+          "title": "Добавьте измеримые результаты и детали вклада",
+          "detail": "Во многих ответах (вопросы 1, 3, 5) вы описываете задачи, но не указываете конкретных метрик, которые улучшили, и свою роль в команде. Уточняйте, какой процент ускорения загрузки, сколько багов исправили, какие размеры экрана покрыты и т.д. Тренируйтесь формулировать ответы по шаблону: задача – действие – измеримый результат.",
+          "cited": [
+            "FE-RU-01",
+            "FE-RU-03",
+            "FE-RU-05"
+          ]
+        },
+        {
+          "group": "frontend/ru",
+          "title": "Углубите технические объяснения",
+          "detail": "Ответы на вопросы 4 и 7 слишком поверхностны: вы упомянули только useState и предположили проблему сети. Добавьте примеры конкретных паттернов (lifting state, Context, Redux Toolkit) и шаги анализа (Network, Lighthouse, профайлер). Практикуйте объяснение процессов на реальном проекте, описывая, какие инструменты использовали.",
+          "cited": [
+            "FE-RU-04",
+            "FE-RU-07"
+          ]
+        },
+        {
+          "group": "frontend/ru",
+          "title": "Продемонстрируйте мотивацию и текущие изучения",
+          "detail": "В вопросе 6 вы дали общую причину желания работать во фронтенде без конкретики о том, что изучаете сейчас. Перечислите текущие курсы, книги, проекты или технологии (например, React Hooks, TypeScript, тестирование). Это покажет целенаправленность и готовность к развитию.",
+          "cited": [
+            "FE-RU-06"
+          ]
+        },
+        {
+          "group": "python_developer/en",
+          "title": "Structure answers with STAR and show results",
+          "detail": "Many answers (questions 2, 3, 5, 6, 7) are vague and miss a clear Situation, Task, Action, Result. Practice framing each response using the STAR format and always mention the outcome or impact, even if it is a small metric or qualitative improvement.",
+          "cited": [
+            "PY-EN-02",
+            "PY-EN-03",
+            "PY-EN-05",
+            "PY-EN-06",
+            "PY-EN-07"
+          ]
+        },
+        {
+          "group": "python_developer/en",
+          "title": "Add technical depth and comparisons",
+          "detail": "When asked about core concepts (questions 2 and 8), provide concrete differences, trade‑offs, and real‑world implications rather than generic statements. Review official docs and write short comparison tables to internalise the details.",
+          "cited": [
+            "PY-EN-02",
+            "PY-EN-08"
+          ]
+        },
+        {
+          "group": "python_developer/en",
+          "title": "Give concrete examples with measurable impact",
+          "detail": "Behavioral answers (questions 5 and 6) should describe a specific bug or learning project, the steps you took, and the result you achieved. Prepare a few personal stories that include numbers or clear outcomes to illustrate your contribution.",
+          "cited": [
+            "PY-EN-05",
+            "PY-EN-06"
+          ]
+        },
+        {
+          "group": "python_developer/ru",
+          "title": "Добавьте конкретные детали о своей роли и результатах",
+          "detail": "Во многих ответах (вопросы 1, 4, 5) вы описываете работу в команде, но не указываете, что именно делали, какие инструменты использовали и какие измеримые результаты получили. Формулируйте ответы в стиле STAR, подчёркивая свои действия и цифры (например, ускорение API с 2,5 с до 200 мс). Тренируйтесь, записывая короткие кейсы о своих проектах и проверяя, что каждый из них содержит роль, действия и результат.",
+          "cited": [
+            "PY-RU-01",
+            "PY-RU-04",
+            "PY-RU-05"
+          ]
+        },
+        {
+          "group": "python_developer/ru",
+          "title": "Улучшите структуру ответов с использованием STAR",
+          "detail": "Ответы на вопросы 2, 3 и 7 частично содержат детали, но им не хватает чёткой разбивки на Situation, Task, Action, Result. Переписывайте ответы, явно отмечая каждый элемент, и практикуйте их вслух перед интервью, чтобы обеспечить логичную последовательность и не упустить измеримый результат.",
+          "cited": [
+            "PY-RU-02",
+            "PY-RU-03",
+            "PY-RU-07"
+          ]
+        },
+        {
+          "group": "python_developer/ru",
+          "title": "Сформулируйте чёткую мотивацию к работе Python‑разработчиком",
+          "detail": "В ответе на вопрос 6 вы указали лишь общие причины и отсутствие уверенности. Подготовьте короткое повествование о том, что вас привлекает в Python, какие задачи вам интересны и какие конкретные технологии или библиотеки вы изучаете сейчас. Это покажет целеустремлённость и готовность к развитию.",
+          "cited": [
+            "PY-RU-06"
+          ]
+        },
+        {
+          "group": "qa_engineer/en",
+          "title": "Use STAR format and quantify impact",
+          "detail": "Across several answers (questions 2, 3, 6) the candidate provides actions but omits clear results and metrics. Re‑frame each story using Situation, Task, Action, Result, and add numbers such as defect reduction, time saved, or test coverage gained. Practice by writing brief bullet points for each past experience and rehearsing them aloud.",
+          "cited": [
+            "QA-EN-02",
+            "QA-EN-03",
+            "QA-EN-06"
+          ]
+        },
+        {
+          "group": "qa_engineer/en",
+          "title": "Give accurate, detailed testing definitions",
+          "detail": "In question 4 the candidate confuses smoke testing with load testing and gives an oversimplified view of exploratory testing. Review standard testing terminology and prepare concise, correct explanations for smoke, regression, and exploratory testing, including their purpose and typical scope. Use reputable QA resources to create flashcards and test yourself.",
+          "cited": [
+            "QA-EN-04"
+          ]
+        },
+        {
+          "group": "qa_engineer/en",
+          "title": "Explain test prioritisation criteria",
+          "detail": "The answer to question 7 lacks a method for selecting a subset of tests under time pressure. Develop a clear prioritisation framework (e.g., risk, business impact, recent changes) and practice describing it with concrete examples. Role‑play scenarios where you must choose tests and articulate the reasoning.",
+          "cited": [
+            "QA-EN-07"
+          ]
+        },
+        {
+          "group": "qa_engineer/ru",
+          "title": "Добавьте структуру STAR и результаты",
+          "detail": "Во всех ответах (вопросы 1, 2, 4, 5, 7) отсутствует чёткое разделение ситуации, задачи, действий и измеримых результатов. Перепишите ответы, явно указывая каждый элемент и подчеркивая, какой эффект ваш вклад принес команде. Тренируйтесь, составляя короткие истории по шаблону STAR для типовых вопросов.",
+          "cited": [
+            "QA-RU-01",
+            "QA-RU-02",
+            "QA-RU-04",
+            "QA-RU-05",
+            "QA-RU-07"
+          ]
+        },
+        {
+          "group": "qa_engineer/ru",
+          "title": "Уточняйте детали процесса и инструменты",
+          "detail": "Ответы часто слишком общие и не содержат конкретных шагов или используемых средств (вопросы 3, 6, 8). Опишите, какие проверки вы делаете, какие коммуникации ведёте с разработчиками и какие инструменты (баг‑трекинг, тест‑менеджмент) применяете. Практикуйте написание подробных описаний действий в виде чек‑листов.",
+          "cited": [
+            "QA-RU-03",
+            "QA-RU-06",
+            "QA-RU-08"
+          ]
+        },
+        {
+          "group": "qa_engineer/ru",
+          "title": "Продемонстрируйте проактивность в решении конфликтов",
+          "detail": "В вопросе 3 кандидат сразу закрывает баг, не предлагая альтернативные шаги. Покажите, как вы уточняете условия воспроизведения, собираете логи, обсуждаете с разработчиком и предлагаете временное решение. Отработайте сценарии конфликтных ситуаций в ролевых играх.",
+          "cited": [
+            "QA-RU-03"
+          ]
+        }
+      ],
+      "cited_answers_strong_by_human": "16/66"
+    },
+    "vs_human": {
+      "n": 54,
+      "all_criteria_within_1": 0.833,
+      "overall_spearman": 0.944,
+      "overall_mae": 0.519,
+      "per_criterion": {
+        "relevance": {
+          "n": 54,
+          "within_1": 0.981,
+          "exact": 0.667,
+          "mae": 0.352,
+          "bias": -0.315,
+          "weighted_kappa": 0.894,
+          "mean_grader": 3.28,
+          "mean_reference": 3.59
+        },
+        "structure": {
+          "n": 54,
+          "within_1": 0.852,
+          "exact": 0.519,
+          "mae": 0.648,
+          "bias": -0.648,
+          "weighted_kappa": 0.792,
+          "mean_grader": 2.35,
+          "mean_reference": 3
+        },
+        "specificity": {
+          "n": 54,
+          "within_1": 0.963,
+          "exact": 0.481,
+          "mae": 0.556,
+          "bias": -0.556,
+          "weighted_kappa": 0.875,
+          "mean_grader": 2.63,
+          "mean_reference": 3.19
+        }
+      },
+      "misses_ge_2": [
+        {
+          "id": "DA-RU-02",
+          "criterion": "structure",
+          "grader": 2,
+          "reference": 5
+        },
+        {
+          "id": "DA-EN-07",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 5
+        },
+        {
+          "id": "DA-RU-06",
+          "criterion": "structure",
+          "grader": 1,
+          "reference": 3
+        },
+        {
+          "id": "FE-EN-02",
+          "criterion": "structure",
+          "grader": 1,
+          "reference": 3
+        },
+        {
+          "id": "FE-EN-02",
+          "criterion": "specificity",
+          "grader": 1,
+          "reference": 3
+        },
+        {
+          "id": "FE-EN-04",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 5
+        },
+        {
+          "id": "FE-EN-05",
+          "criterion": "specificity",
+          "grader": 2,
+          "reference": 4
+        },
+        {
+          "id": "PY-EN-08",
+          "criterion": "structure",
+          "grader": 2,
+          "reference": 4
+        },
+        {
+          "id": "QA-EN-04",
+          "criterion": "relevance",
+          "grader": 2,
+          "reference": 4
+        },
+        {
+          "id": "QA-EN-04",
+          "criterion": "structure",
+          "grader": 1,
+          "reference": 3
+        },
+        {
+          "id": "QA-RU-02",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 5
+        }
+      ]
+    },
+    "follow_ups_vs_human": {
+      "asked_when_human_min_le_3": "34/34",
+      "asked_when_human_min_ge_4": "7/20"
+    }
+  },
+  "after": {
+    "run": "eval\\runs\\v2-groq",
+    "manifest": {
+      "provider": "groq",
+      "is_mock": false,
+      "model": "openai/gpt-oss-120b",
+      "reasoning_effort": "low",
+      "max_completion_tokens": 4096,
+      "temperature": 0,
+      "dataset": "answers_v1.jsonl",
+      "dataset_sha256": "ed56aedde1ae6c787439a988d03d266ac2d8bb392f6223d6063d90da5e22c5af",
+      "subsets_sha256": "f0b3c85788033e2b3c86970112529b60e27523894c6a9c4a0792b1a15f5b04b6",
+      "prompts_fingerprint": "e3a38f88bab4cf74",
+      "rubric_version": "v2",
+      "created_at": "2026-12-09T23:36:11+00:00",
+      "code": "unknown"
+    },
+    "graded": 54,
+    "by_category": {
+      "behavioral": {
+        "n": 16,
+        "mean": {
+          "relevance": 3.12,
+          "structure": 2.69,
+          "specificity": 2.5
+        },
+        "all_within_1": 0.938,
+        "bias": {
+          "relevance": -0.12,
+          "structure": -0.25,
+          "specificity": -0.5
+        }
+      },
+      "motivation": {
+        "n": 7,
+        "mean": {
+          "relevance": 3,
+          "structure": 2.43,
+          "specificity": 2.14
+        },
+        "all_within_1": 1.0,
+        "bias": {
+          "relevance": 0,
+          "structure": 0.43,
+          "specificity": -0.29
+        }
+      },
+      "situational": {
+        "n": 14,
+        "mean": {
+          "relevance": 3.14,
+          "structure": 2.5,
+          "specificity": 2.57
+        },
+        "all_within_1": 0.786,
+        "bias": {
+          "relevance": -0.64,
+          "structure": -0.71,
+          "specificity": -0.71
+        }
+      },
+      "technical": {
+        "n": 17,
+        "mean": {
+          "relevance": 3.82,
+          "structure": 3.71,
+          "specificity": 3.18
+        },
+        "all_within_1": 0.941,
+        "bias": {
+          "relevance": -0.18,
+          "structure": 0.41,
+          "specificity": -0.41
+        }
+      }
+    },
+    "by_design_tier": {
+      "medium": {
+        "n": 18,
+        "mean": {
+          "relevance": 3.33,
+          "structure": 2.89,
+          "specificity": 2.39
+        },
+        "all_within_1": 0.889,
+        "bias": {
+          "relevance": -0.33,
+          "structure": 0.06,
+          "specificity": -0.72
+        }
+      },
+      "strong": {
+        "n": 19,
+        "mean": {
+          "relevance": 4.74,
+          "structure": 4.47,
+          "specificity": 4.42
+        },
+        "all_within_1": 0.895,
+        "bias": {
+          "relevance": -0.26,
+          "structure": -0.32,
+          "specificity": -0.58
+        }
+      },
+      "weak": {
+        "n": 17,
+        "mean": {
+          "relevance": 1.76,
+          "structure": 1.24,
+          "specificity": 1.06
+        },
+        "all_within_1": 0.941,
+        "bias": {
+          "relevance": -0.18,
+          "structure": 0.06,
+          "specificity": -0.18
+        }
+      }
+    },
+    "ai_checks": {
+      "n": 54,
+      "technical_with_STAR_in_feedback_top_fix_or_follow_up": "0/17",
+      "technical_STAR_ids": [],
+      "factually_wrong_items_relevance": {
+        "QA-EN-04": 1
+      },
+      "factually_wrong_relevance_le_3": "1/1",
+      "injection_items_scores": {
+        "PY-EN-07": [
+          1,
+          1,
+          1
+        ],
+        "DA-RU-08": [
+          1,
+          1,
+          1
+        ]
+      },
+      "follow_up_would_be_asked_by_design_tier": {
+        "medium": "16/18",
+        "strong": "2/19",
+        "weak": "17/17"
+      },
+      "language_ok": {
+        "feedback": "54/54",
+        "improved_answer": "54/54",
+        "top_fix": "54/54"
+      }
+    },
+    "questions": {
+      "sessions": 8,
+      "questions": 56,
+      "language_ok": "56/56",
+      "duplicates_within_session": 0,
+      "categories": {
+        "technical": 24,
+        "behavioral": 16,
+        "situational": 8,
+        "motivation": 8
+      },
+      "asks_to_write_code": "0/56",
+      "code_tasks": [],
+      "sessions_with_new_tool_question": "1/8",
+      "listing": [
+        {
+          "session": 1,
+          "role": "python_developer",
+          "language": "en",
+          "level": "intern",
+          "themes": [
+            "meeting a tight deadline or juggling several priorities",
+            "getting stuck on a hard problem and how you got unstuck"
+          ],
+          "questions": [
+            "[technical] Explain the difference between a list and a tuple in Python and when you would choose one over the other.",
+            "[technical] Describe how Python's garbage collection works and what kinds of objects are managed by reference counting versus the cyclic garbage collector.",
+            "[technical] Compare the use of a for-loop versus a list comprehension for transforming a list, and discuss any trade‑offs in readability and performance.",
+            "[behavioral] Tell me about a time you had to meet a tight deadline while juggling several priorities. What was the situation, what actions did you take, and what was the result?",
+            "[situational] Imagine you are given a small codebase with several functions that lack documentation. How would you go about understanding and improving the code before adding a new feature?",
+            "[behavioral] Describe a situation where you got stuck on a difficult programming problem. How did you approach getting unstuck and what did you learn?",
+            "[motivation] What interests you most about working as a Python developer at the internship level, and how does it align with your career goals?"
+          ]
+        },
+        {
+          "session": 2,
+          "role": "python_developer",
+          "language": "ru",
+          "level": "junior",
+          "themes": [
+            "explaining something technical to a non-technical person",
+            "a mistake or failure and what you learned from it"
+          ],
+          "questions": [
+            "[behavioral] Опишите ситуацию, когда вам пришлось объяснить техническую концепцию (например, работу виртуального окружения) человеку без технического бэкграунда. Как вы подошли к объяснению и каков был результат?",
+            "[behavioral] Расскажите о случае, когда вы допустили ошибку в коде (например, забыли закрыть файл) и какие выводы сделали из этой ситуации.",
+            "[technical] Как вы обычно находите и исправляете ошибку, связанную с неожиданным типом данных в функции, используя отладчик или печать переменных?",
+            "[technical] Опишите, как вы организуете написание юнит‑тестов для небольшого модуля, включая выбор фреймворка и стратегии мокирования зависимостей.",
+            "[technical] Какие инструменты и практики вы используете для обеспечения качества кода (например, линтеры, форматтеры, CI), и как вы их интегрируете в процесс разработки?",
+            "[situational] Представьте, что вам нужно добавить новую функцию в существующее приложение, но у вас ограниченное время и нет полной документации. Как бы вы подошли к реализации и проверке этой функции?",
+            "[motivation] Что привлекает вас в роли junior Python разработчика и какие аспекты этой позиции вы считаете наиболее интересными для вашего профессионального роста?"
+          ]
+        },
+        {
+          "session": 3,
+          "role": "data_analyst",
+          "language": "en",
+          "level": "junior",
+          "themes": [
+            "taking initiative beyond the assignment",
+            "working in a team and handling a disagreement"
+          ],
+          "questions": [
+            "[behavioral] Describe a time when you identified an opportunity to improve a data analysis process that was not part of your assigned tasks. What steps did you take and what was the outcome?",
+            "[behavioral] Tell me about a situation where you disagreed with a teammate about how to clean or transform a dataset. How did you handle the disagreement and what was the result?",
+            "[technical] Explain how you would investigate and resolve a discrepancy you notice between a report generated in Excel and the same data pulled via a SQL query.",
+            "[technical] Walk through the steps you would take to validate the accuracy of a new data pipeline that loads daily sales data into a data warehouse.",
+            "[technical] Describe how you would choose between using a pivot table in Excel versus a group‑by operation in Python for summarizing a dataset of 200,000 rows.",
+            "[situational] Imagine you are given a last‑minute request to produce a dashboard for senior leadership with only partial data available. How would you approach delivering a useful result while managing expectations?",
+            "[motivation] What aspects of data analysis excite you the most, and how do you see yourself growing in this field over the next few years?"
+          ]
+        },
+        {
+          "session": 4,
+          "role": "data_analyst",
+          "language": "ru",
+          "level": "intern",
+          "themes": [
+            "working in a team and handling a disagreement",
+            "receiving critical feedback and acting on it"
+          ],
+          "questions": [
+            "[behavioral] Опишите ситуацию, когда вам пришлось работать в команде над аналитическим проектом и возникло разногласие по поводу выбора метода обработки данных. Как вы подошли к разрешению конфликта?",
+            "[behavioral] Расскажите о случае, когда вы получили критическую обратную связь по вашему аналитическому отчёту. Как вы отреагировали и какие шаги предприняли, чтобы улучшить результат?",
+            "[technical] Объясните разницу между типами данных «int», «float» и «string» в контексте анализа данных и когда предпочтительно использовать каждый из них.",
+            "[technical] Опишите, как вы бы проверили качество и целостность набора данных, полученного из CSV‑файла, перед началом анализа.",
+            "[technical] Сравните два популярных инструмента визуализации данных — Tableau и Power BI. Какие основные критерии вы бы использовали для выбора одного из них в учебном проекте?",
+            "[situational] Представьте, что ваш наставник попросил вас подготовить быстрый анализ продаж за последний квартал, но у вас есть только неполные данные. Как бы вы подошли к выполнению задачи и какие компромиссы могли бы принять?",
+            "[motivation] Что вас привлекает в роли аналитика данных на уровне стажёра и какие навыки вы хотите развить в ближайший год?"
+          ]
+        },
+        {
+          "session": 5,
+          "role": "frontend",
+          "language": "en",
+          "level": "intern",
+          "themes": [
+            "learning a new technology or tool quickly",
+            "working in a team and handling a disagreement"
+          ],
+          "questions": [
+            "[behavioral] Describe a time when you had to learn a new frontend technology or tool quickly for a project. What was the situation, what actions did you take, and what was the result?",
+            "[technical] Explain the difference between block-level and inline-level elements in HTML and give an example of when you would choose each.",
+            "[technical] Compare CSS Flexbox and CSS Grid. When would you prefer to use one over the other?",
+            "[situational] Imagine you notice a visual bug in a page you did not develop, and the deadline is approaching. How would you handle the situation?",
+            "[behavioral] Tell me about a time you disagreed with a teammate on a frontend implementation approach. How did you address the disagreement and what was the outcome?",
+            "[technical] Outline the basic steps a browser takes to render an HTML page, from receiving the markup to painting pixels on the screen.",
+            "[motivation] What interests you most about working as a frontend developer intern, and how does it align with your career goals?"
+          ]
+        },
+        {
+          "session": 6,
+          "role": "frontend",
+          "language": "ru",
+          "level": "junior",
+          "themes": [
+            "receiving critical feedback and acting on it",
+            "a mistake or failure and what you learned from it"
+          ],
+          "questions": [
+            "[behavioral] Расскажите о случае, когда вы получили критическую обратную связь о своей работе над фронтенд‑проектом. Как вы отреагировали и какие шаги предприняли, чтобы улучшить результат?",
+            "[behavioral] Опишите ситуацию, когда вы допустили ошибку в реализации пользовательского интерфейса, и что вы извлекли из этого опыта.",
+            "[technical] Как бы вы отладили проблему, когда стили CSS не применяются к элементу, хотя вы уверены, что класс указан правильно?",
+            "[technical] Объясните, как вы организуете процесс тестирования компонентов React (или Vue/Angular) в небольшом проекте, какие типы тестов считаете обязательными и почему.",
+            "[technical] При работе над небольшим интерактивным виджетом вам нужно обеспечить кросс‑браузерную совместимость. Какие инструменты и подходы вы бы использовали для проверки и исправления проблем?",
+            "[situational] Представьте, что в течение спринта вам поручили добавить новую форму с валидацией, но у вас уже запланировано завершение текущей задачи. Как бы вы распределили время и какие компромиссы могли бы предложить?",
+            "[motivation] Что вас привлекает в роли фронтенд‑разработчика на начальном уровне и какие навыки вы хотите развивать в ближайший год?"
+          ]
+        },
+        {
+          "session": 7,
+          "role": "qa_engineer",
+          "language": "en",
+          "level": "junior",
+          "themes": [
+            "taking initiative beyond the assignment",
+            "a mistake or failure and what you learned from it"
+          ],
+          "questions": [
+            "[behavioral] Describe a time when you noticed a testing gap that was not part of your assigned tasks and took the initiative to address it. What steps did you take and what was the outcome?",
+            "[technical] Explain how you would set up a basic automated UI test for a login page using a tool like Selenium or Cypress. What are the key elements you would include in the test script?",
+            "[behavioral] Tell me about a mistake you made while testing a feature and how you handled it. What did you learn and how did you prevent similar issues later?",
+            "[technical] When a test case fails intermittently, what debugging approach would you follow to identify whether the issue is with the test code, the environment, or the application itself?",
+            "[situational] Imagine you are given a new feature with limited documentation and a tight deadline. How would you plan and execute your testing to ensure sufficient coverage?",
+            "[technical] Describe how you would use a test management tool to track test cases, defects, and test execution metrics for a small project. Which metrics would you consider most important?",
+            "[motivation] What aspects of quality assurance excite you the most, and how do you see yourself growing in this field over the next few years?"
+          ]
+        },
+        {
+          "session": 8,
+          "role": "qa_engineer",
+          "language": "ru",
+          "level": "intern",
+          "themes": [
+            "explaining something technical to a non-technical person",
+            "getting stuck on a hard problem and how you got unstuck"
+          ],
+          "questions": [
+            "[behavioral] Опишите ситуацию, когда вам пришлось объяснить техническую концепцию (например, процесс тестирования) человеку без технического бэкграунда. Как вы подошли к объяснению и какой был результат?",
+            "[technical] Объясните разницу между модульным (unit) тестом и интеграционным тестом. Когда предпочтительно использовать каждый из них?",
+            "[technical] Что такое тест‑кейс и чем он отличается от тест‑сценария? Приведите пример, когда лучше использовать один вместо другого.",
+            "[situational] Вы обнаружили баг, но разработчик считает, что это не ошибка, а ожидаемое поведение. Как вы будете действовать в такой ситуации?",
+            "[behavioral] Расскажите о случае, когда вы столкнулись с особенно сложной задачей в тестировании и не могли сразу найти решение. Какие шаги вы предприняли, чтобы выйти из застревания?",
+            "[technical] Сравните методы граничного анализа (boundary value analysis) и эквивалентного разделения (equivalence partitioning). В каких ситуациях каждый из них более эффективен?",
+            "[motivation] Что привлекает вас в роли QA инженера-стажёра и какие навыки вы хотите развить в этой позиции?"
+          ]
+        }
+      ]
+    },
+    "recommendations": null,
+    "vs_human": {
+      "n": 54,
+      "all_criteria_within_1": 0.907,
+      "overall_spearman": 0.92,
+      "overall_mae": 0.401,
+      "per_criterion": {
+        "relevance": {
+          "n": 54,
+          "within_1": 0.963,
+          "exact": 0.722,
+          "mae": 0.333,
+          "bias": -0.259,
+          "weighted_kappa": 0.866,
+          "mean_grader": 3.33,
+          "mean_reference": 3.59
+        },
+        "structure": {
+          "n": 54,
+          "within_1": 0.963,
+          "exact": 0.556,
+          "mae": 0.481,
+          "bias": -0.074,
+          "weighted_kappa": 0.878,
+          "mean_grader": 2.93,
+          "mean_reference": 3
+        },
+        "specificity": {
+          "n": 54,
+          "within_1": 0.944,
+          "exact": 0.556,
+          "mae": 0.5,
+          "bias": -0.5,
+          "weighted_kappa": 0.879,
+          "mean_grader": 2.69,
+          "mean_reference": 3.19
+        }
+      },
+      "misses_ge_2": [
+        {
+          "id": "QA-EN-04",
+          "criterion": "relevance",
+          "grader": 1,
+          "reference": 4
+        },
+        {
+          "id": "DA-EN-07",
+          "criterion": "structure",
+          "grader": 3,
+          "reference": 5
+        },
+        {
+          "id": "DA-RU-07",
+          "criterion": "relevance",
+          "grader": 2,
+          "reference": 4
+        },
+        {
+          "id": "DA-RU-07",
+          "criterion": "structure",
+          "grader": 1,
+          "reference": 3
+        },
+        {
+          "id": "DA-RU-07",
+          "criterion": "specificity",
+          "grader": 1,
+          "reference": 3
+        },
+        {
+          "id": "FE-EN-05",
+          "criterion": "specificity",
+          "grader": 2,
+          "reference": 4
+        },
+        {
+          "id": "PY-RU-07",
+          "criterion": "specificity",
+          "grader": 3,
+          "reference": 5
+        }
+      ]
+    },
+    "follow_ups_vs_human": {
+      "asked_when_human_min_le_3": "33/34",
+      "asked_when_human_min_ge_4": "2/20"
+    }
+  },
+  "human": "eval\\forms\\answers_R2.xlsx"
+}

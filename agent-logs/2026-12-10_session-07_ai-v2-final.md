@@ -95,3 +95,20 @@ check diff, tests and secrets.
   session is readable, answerable, finishable, labelled). Backend 168 passed, eval 18 passed.
 - **Not committed:** `eval/results/v2-groq/` (the run is still in progress) and the git-ignored
   raw runs in `eval/runs/`.
+
+## Part 3 — evaluation optimisation, stop, release (2026-12-10 … 2026-12-13)
+- Dec 10: the remaining v2 runs were re-ordered (v1/v2 comparison and hold-out first) and stability
+  was reduced to 10 × 2 — documented in `eval/RUN_PLAN_v2.md` before any repeat result. Waiting on
+  429 changed from a fixed 15 min to the provider's retry-after + 30 s.
+- Dec 10 ~01:01 UTC: on the owner's request the chain was stopped between calls (no request in
+  flight). State: v2 grades 54/60, questions 8/8; hold-out, recommendations, stability not started.
+  Frozen code copies and a resume script were copied to the git-ignored `eval/runs/_resume/`;
+  a dry run confirmed 64 remaining calls and no repeats; snapshot fingerprints match the manifests.
+  Two leftover Vite servers from the agent's own clean-copy checks were found and stopped.
+- Dec 13 (code freeze): no new Groq calls. Published the actual partial v2 results: v1 and v2 on
+  the same 54 answers 0.833 → 0.907 within ±1 (technical 0.65 → 0.94; situational 0.93 → 0.79,
+  a regression: 2 situational answers graded stricter than the human), written up as a dev-set
+  result, not an independent check. README, REFLECTION (statuses only; personal sections left
+  empty), FINAL_AUDIT, DEFENSE updated; final tests, build and secret scan; release commit and tag
+  `v1.0` with the owner's permission.
+

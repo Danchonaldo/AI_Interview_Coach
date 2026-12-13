@@ -7,11 +7,11 @@ text or voice, get adaptive follow-up questions and rubric-based AI scoring (**R
 Finish for a report with personal recommendations; history, a progress chart, XP and levels track
 your practice. Pixel "cyber RPG" UI.
 
-> **Status (2026-12-10, before the Dec 13 code freeze):** full journey works with real AI on the
+> **Status (2026-12-13, code freeze, release v1.0):** full journey works with real AI on the
 > Groq free plan ($0) and in a labelled mock mode. AI evaluation against a human rater:
-> [eval/results/v1-groq/REPORT.md](eval/results/v1-groq/REPORT.md) (v1) and
-> [eval/results/v2-groq/REPORT.md](eval/results/v2-groq/REPORT.md) (after fixes, with a hold-out
-> set). Criteria checklist: [docs/FINAL_AUDIT.md](docs/FINAL_AUDIT.md). The Nov 16 checkpoint is
+> [eval/results/v1-groq/REPORT.md](eval/results/v1-groq/REPORT.md) (v1, complete) and
+> [eval/results/v2-groq/REPORT.md](eval/results/v2-groq/REPORT.md) (after fixes; **partial** — 54 of
+> 60 answers re-graded, hold-out set not run). Criteria checklist: [docs/FINAL_AUDIT.md](docs/FINAL_AUDIT.md). The Nov 16 checkpoint is
 > described in [CHECKPOINT_2026-11-16.md](CHECKPOINT_2026-11-16.md).
 
 ## Quick start (mock mode, no key needed)
@@ -177,16 +177,19 @@ as another AI, never as a human). Target: all three criteria within ±1 of the h
 answers; stability: spread ≤ 1 over 3 repeats on ≥ 95%.
 - **v1** (Dec 10): Groq 0.817 (49/60) within ±1; technical answers only 0.63 (STAR applied to
   explanations); stability 0.95. [Report](eval/results/v1-groq/REPORT.md).
-- **v2** (Dec 10–11): re-grade of the same 60 after the fixes (not an independent check) and a new
-  20-answer hold-out set fixed before the run. [Report](eval/results/v2-groq/REPORT.md),
-  [plan](eval/RUN_PLAN_v2.md). Human rating of the hold-out set is still to be done.
+- **v2** (Dec 10, **partial**): 54 of the same 60 answers re-graded after the fixes — 0.907 (49/54)
+  vs 0.833 for v1 on the same 54; technical answers 0.65 → 0.94; situational 0.93 → 0.79 (worse).
+  This is the set the fixes were based on, so it is **not an independent check**. The 20-answer
+  hold-out set, v2 recommendations and v2 stability were not run before the code freeze (free-plan
+  token quota). [Report](eval/results/v2-groq/REPORT.md), [plan](eval/RUN_PLAN_v2.md).
 
 ## Known limitations
 - Live AI verified with Groq (free plan, fictional data) since 2026-12-07; see `agent-logs/`.
 - Groq free plan: ~200K tokens/day for `gpt-oss-120b` (refills continuously), 8K tokens/min; one
   graded answer costs ~1.8K tokens, so a heavy day of practice or evaluation can hit 429
   (the app shows a retry message; nothing is lost).
-- AI evaluation has one human rater only; the hold-out set has no human rating yet.
+- AI evaluation has one human rater only; the v2 evaluation is partial and has no independent
+  (hold-out) result yet.
 - No authentication — local single-user demo only; do not deploy publicly as-is.
 - UI labels are English only; questions and feedback follow the selected language.
 - Only the latest attempt per question is stored.

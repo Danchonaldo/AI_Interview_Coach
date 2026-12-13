@@ -1,10 +1,10 @@
 # REFLECTION — AI Interview Coach (SkillQuest)
 
-> **DRAFT prepared by the coding agent on 2026-12-10 from the real agent logs, git history and
-> evaluation files.** Every factual statement below points to evidence in the repository. Personal
-> impressions, opinions and the split of work between the two team members are **not** written by
-> the agent: the sections marked `TODO (team)` must be written by the members themselves before
-> the code freeze. Delete this note when the draft is final.
+> **Factual part prepared by the coding agent (2026-12-10, statuses updated 2026-12-13 for the code
+> freeze) from the real agent logs, git history and evaluation files.** Every factual statement
+> points to evidence in the repository. Personal impressions, opinions and the split of work between
+> the two members are **not** written by the agent; section 5 is left for the members and was still
+> empty at the code freeze — nothing there was invented.
 
 ## 1. What we built (facts)
 - A local web app for IT students: profession (Python / Data Analyst / Frontend / QA; old
@@ -16,7 +16,8 @@
 - Real AI: Groq free plan (`openai/gpt-oss-120b` for text, `whisper-large-v3` for speech), $0
   budget. Mock provider for tests and offline demos, always labelled.
 - Evaluation: 60 fictional answers rated by one human (R2) and by ChatGPT (R1, reported as an AI),
-  Groq graded against the human; v2 re-measured after prompt fixes plus a 20-answer hold-out set
+  Groq graded against the human (v1); after the prompt fixes v2 re-graded 54 of the 60 before the
+  free quota and the deadline stopped the run; the 20-answer hold-out set was prepared but not run
   (`eval/results/`).
 
 ## 2. How we used AI coding agents (facts from `agent-logs/`)
@@ -28,7 +29,7 @@
 | 04 | Dec 8 | same | training / simulation modes, recommendations | `2026-12-08_session-04_*` |
 | 05 | Dec 8 | same | SkillQuest pixel UI, XP rules, voice answers, evaluation materials | `2026-12-08_session-05_*` |
 | 06 | Dec 10 | same | Evaluation v1 on Groq vs the human rater | `2026-12-10_session-06_*` |
-| 07 | Dec 10 | same | AI fixes, Evaluation v2, final checks, docs | `2026-12-10_session-07_*` |
+| 07 | Dec 10–13 | same | AI fixes, Evaluation v2 (partial), final checks, docs, release commit and tag | `2026-12-10_session-07_*` |
 
 The tool was Claude Code (Claude desktop app) in every session. Agents worked from long written
 task prompts with explicit constraints (no commit/push without permission, free tier only,
@@ -57,14 +58,20 @@ fictional data, never print keys) and wrote their own session logs at the end.
 - v1: Groq agreed with the human (all three criteria within ±1) on 49/60 answers (0.817); the main
   weakness was technical answers judged by STAR. ChatGPT agreed with the human on 60/60, which is
   unusually high and cannot be checked for independence.
-- One human rater means there is no human-vs-human ceiling; the hold-out set still needs the human
-  rating. v2 results and their limits: `eval/results/v2-groq/REPORT.md`.
+- v2 (54 of the 60 answers, the same answers the fixes were based on — not an independent check):
+  0.833 → 0.907 within ±1 on the same 54; technical answers 0.65 → 0.94; situational answers got
+  worse (0.93 → 0.79). `eval/results/v2-groq/REPORT.md`.
+- The independent hold-out check (20 answers) was not run: the Groq free plan refills about 200K
+  tokens a day, and the remaining runs needed ~13 h at the code freeze. Planning the evaluation
+  budget earlier (or splitting runs across both members' free keys) would have avoided this.
+- One human rater means there is no human-vs-human ceiling.
 
 ## 4. Process problems (facts)
 - The plan's milestones of Nov 23 / Nov 30 / Dec 7 were missed and compressed into Dec 7–13
   (PLAN v2).
-- Git: 2 commits (one per member) as of Dec 10; all v2 work (Dec 7–10) is uncommitted in one
-  working copy on branch `docs/plan-v2`. The plan's "one PR per task, daily merges" did not happen.
+- Git: few, large commits — Nov 16 (Daniyar Kekilbayev), Dec 8 (Daulet), then the v2 work of
+  Dec 7–10 in one commit on Dec 10 and the release commit on Dec 13, all on branch `docs/plan-v2`
+  (`git log`). The plan's "one PR per task, daily merges" did not happen.
 - The API contract was planned to be signed off by both developers on Dec 8; no record of the
   sign-off exists in the repository.
 - The planned two independent human raters became one human and one ChatGPT-assisted form.
